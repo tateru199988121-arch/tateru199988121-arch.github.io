@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>費用報銷稽核工具｜游覺輝作品專頁</title>
+<meta name="description" content="費用報銷稽核工具：串流驗證並去重三份報銷匯出檔，用 LLM 分類並於失敗時自動降級規則判斷，換算新台幣稽核違規，提供冪等 HTTP API。100 萬行記憶體從 1,453 MB 降至 117 MB。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#demo">跳到終端機示範</a>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TY</span>
+      <span>游覺輝</span>
+      <span class="brand-en">← 回首頁</span>
+    </a>
+    <div class="nav-right">
+      <nav aria-label="其他主打作品">
+        <a href="ai-intake.html">需求評估</a>
+        <a href="appliance-cs.html">家電客服</a>
+        <a href="partpilot.html">PartPilot</a>
+        <a href="sop-rag-eval.html">SOP 評測台</a>
+        <a href="meeting-actions.html">會議待辦</a>
+        <a href="expense-audit.html" aria-current="page">費用稽核</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 一句話 -->
+  <section class="project-hero" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="../index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#featured">主打作品</a>
+        <span aria-hidden="true">/</span>
+        <span>費用報銷稽核工具</span>
+      </div>
+      <div class="project-meta-row">
+        <span class="pill-status accent">主打作品 06</span>
+        <span class="pill-status">必做 4 條需求 33 分鐘全綠</span>
+        <span class="pill-status">純 CLI · HTTP API（無圖形介面）</span>
+      </div>
+      <h1 id="proj-title">費用報銷稽核工具（expense）</h1>
+      <p class="one-liner">給需要處理多來源報銷匯出檔的<strong>財會稽核與後端自動化流程</strong>：驗證並去重申請、員工與匯率三份檔案，用 LLM 分類費用（嚴格驗證、重試並在失敗時降級為規則判斷），換算新台幣後找出違規項目，並提供支援冪等鍵的單筆即時分類 HTTP API。</p>
+      <p class="notice-bar">說明：本作品為限時 2 小時模擬上機考練習，非正式上線給企業使用的系統；文中「261 項隱藏測試全數通過」為 AI 評審自寫隱藏測試結果，非正式考試成績。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/tateru199988121-arch/expense-audit">查看 GitHub 原始碼</a>
+        <a class="btn" href="#howto">三行本機重現</a>
+      </div>
+      <nav class="toc-bar" aria-label="本頁目錄">
+        <a href="#demo">終端機示範</a>
+        <a href="#howto">怎麼用</a>
+        <a href="#features">功能</a>
+        <a href="#stack">用了什麼</a>
+        <a href="#roles">我與 AI 的分工</a>
+        <a href="#challenges">難題與解法</a>
+        <a href="#github">GitHub 連結</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2. 示範（無畫面，以真實指令與輸出做成終端機樣式區塊） -->
+  <section id="demo" class="project-section" aria-labelledby="demo-title">
+    <div class="wrap">
+      <p class="section-kicker">01 / Terminal Demo</p>
+      <h2 id="demo-title">示範（真實 CLI 指令與輸出）</h2>
+      <p class="section-sub">本工具為純命令列與 HTTP API 設計、沒有圖形畫面。以下皆為 <code>sample-output/</code> 在 mock 模式下實際執行的真實指令與輸出（可逐位元組重現，並由 <code>tests/test_delivery.py</code> 自動比對）。</p>
+
+      <div class="terminal">
+        <div class="terminal-head">
+          <span>資料管線架構（CLI 與 HTTP API 共用核心邏輯）</span>
+          <span>Pipeline</span>
+        </div>
+        <pre class="terminal-body">expenses.jsonl ─┐
+employees.csv ──┼─&gt; load_all（單筆→跨檔→去重）─&gt; 有效申請 ─┬─&gt; categorize_claim（LLM ×3 → 規則降級）─&gt; categories.jsonl
+rates.csv ──────┘                                          └─&gt; build_report（換匯、違規、統計）&lt;─ categories.jsonl
+HTTP POST /v1/categorize ─&gt; 判定 404/405/413/415/400/冪等 ─&gt; check_claim ─&gt; categorize_claim ─&gt; 200</pre>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-head">
+          <span>功能 1：validate（驗證三份檔案、跨時區換日判定與去重 · 結束碼 3）</span>
+          <span>sample-output/validate.json</span>
+        </div>
+        <pre class="terminal-body"><span class="prompt">$ </span>.venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv
+<span class="comment"># 結束碼 3（範例資料故意含被拒紀錄，以下為輸出節錄）：</span>
+{"expenses":{"total_lines":24,"blank_lines":1,"records":23,"effective":10,"rejected":[{"line":5,"claim_id":"C0005","errors":["SUBMITTED_BEFORE_SPENT"]},{"line":7,"claim_id":"C0007","errors":["NO_RATE"]},...,{"line":24,"claim_id":"C0003","errors":["INVALID_FORMAT:spent_on"]}]},"employees":{"rows":9,"usable":5,"rejected":[{"row":6,"employee_id":"E005","errors":["EMP_INVALID_TZ"]},...]},"rates":{"rows":6,"usable":3,"rejected":[{"row":3,"errors":["RATE_DUPLICATE"]},{"row":4,"errors":["RATE_DUPLICATE"]},{"row":7,"errors":["RATE_INVALID_VALUE"]}]}}
+
+<span class="highlight"># 關鍵案例 C0005（時區換日）：</span>
+<span class="comment"># 2026-11-06T08:00:00+08:00 換算至員工時區 America/Los_Angeles 為 11/05，早於 spent_on 11/06，因此判定 SUBMITTED_BEFORE_SPENT。</span></pre>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-head">
+          <span>功能 2：categorize（mock 模式 LLM 分類、重試與規則降級 · 結束碼 5）</span>
+          <span>sample-output/categorize.json</span>
+        </div>
+        <pre class="terminal-body"><span class="prompt">$ </span>EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense categorize --expenses expenses.jsonl --employees employees.csv --rates rates.csv --out /tmp/categories.jsonl
+<span class="comment"># 結束碼 5（C0010、C0015 經重試仍不通過，安全降級為規則分類，不中斷批次）：</span>
+{"effective":10,"rejected":13,"llm":8,"fallback":2,"needs_review":3,"llm_calls":16}</pre>
+      </div>
+
+      <h3>四個子指令與結束碼契約</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>子指令</th>
+              <th>用途</th>
+              <th class="num">結束碼</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>CMD validate --expenses &lt;檔&gt; --employees &lt;檔&gt; --rates &lt;檔&gt;</code></td><td>驗證三份檔案、關聯與去重</td><td class="num">0、1、2、3</td></tr>
+            <tr><td><code>CMD categorize ... --out &lt;categories.jsonl&gt;</code></td><td>LLM 費用分類（重試＋規則降級）</td><td class="num">0、1、2、4、5</td></tr>
+            <tr><td><code>CMD audit ... --categories &lt;categories.jsonl&gt;</code></td><td>換算新台幣與違規稽核統計</td><td class="num">0、1、2、6</td></tr>
+            <tr><td><code>CMD serve --port &lt;N&gt; --employees &lt;檔&gt; --rates &lt;檔&gt; [--host]</code></td><td>即時分類單筆申請 HTTP API（支援冪等鍵）</td><td class="num">啟動失敗：1、2、4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 怎麼用 -->
+  <section id="howto" class="project-section alt" aria-labelledby="howto-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">02 / Quickstart</p>
+      <h2 id="howto-title">怎麼用</h2>
+      <p class="section-sub">測試與 mock 模式完全離線，不需要外部 API 金鑰即可在專案根目錄重現。</p>
+
+      <ol class="steps-list">
+        <li>
+          <strong>建立虛擬環境並安裝固定版本依賴</strong>
+          <div class="terminal">
+            <pre class="terminal-body"><span class="prompt">$ </span>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt</pre>
+          </div>
+        </li>
+        <li>
+          <strong>執行全部 378 項離線自動化測試</strong>
+          <div class="terminal">
+            <pre class="terminal-body"><span class="prompt">$ </span>.venv/bin/python -m pytest -q</pre>
+          </div>
+        </li>
+        <li>
+          <strong>執行範例資料驗證與 mock 分類</strong>
+          <p>範例資料故意含無效紀錄與降級案例，因此 <code>validate</code> 結束碼 3、<code>categorize</code> 結束碼 5 皆為預期結果。</p>
+          <div class="terminal">
+            <pre class="terminal-body"><span class="prompt">$ </span>.venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv
+<span class="prompt">$ </span>EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense categorize --expenses expenses.jsonl --employees employees.csv --rates rates.csv --out /tmp/categories.jsonl</pre>
+          </div>
+        </li>
+        <li>
+          <strong>（選用）匯出環境變數切換真實 LLM 或啟動 HTTP API</strong>
+          <p>程式<strong>只讀環境變數</strong>、不自動載入 <code>.env</code>；可使用 <code>set -a; . ./.env; set +a</code> 匯入 <code>LLM_API_KEY</code>、<code>LLM_MODEL</code>（選填 <code>LLM_PROVIDER</code>、<code>LLM_BASE_URL</code>）後執行 <code>audit</code> 或 <code>serve</code>。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. 功能 -->
+  <section id="features" class="project-section" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="section-kicker">03 / Capabilities</p>
+      <h2 id="features-title">功能</h2>
+      <ul class="feature-grid">
+        <li><strong>三檔驗證、關聯與串流去重（<code>validate</code>）</strong>處理全形半形混用、跨檔關聯、改版重送、同版本內容衝突全拒與重複匯出，逐筆挑出有效申請。</li>
+        <li><strong>跨平台一致的時區判定</strong>啟動時透過 <code>zoneinfo.reset_tzpath(to=[])</code> 強制採用 <code>tzdata</code> 套件，區分大小寫並正確處理 DST 邊界與時區換日。</li>
+        <li><strong>LLM 費用分類、重試與規則降級（<code>categorize</code>）</strong>嚴格驗證 LLM 回應，最多重試 3 次；仍失敗時自動降級為規則判斷，且每筆標明來源不拖垮整批流程。</li>
+        <li><strong>換匯與違規稽核統計（<code>audit</code>）</strong>依匯率檔換算新台幣，依員工所屬時區與報銷規則找出違規並輸出統計報表。</li>
+        <li><strong>單筆即時分類 HTTP API（<code>serve</code>）</strong>提供 <code>POST /v1/categorize</code>，完整處理 404／405／413／415／400 與冪等鍵衝突（保留原結果），並直接重用核心檢核與分類函式。</li>
+        <li><strong>嚴格輸出與錯誤碼契約（G1–G11）</strong>stdout 僅輸出 UTF-8、無多餘空白、結尾單一 LF 的 JSON；錯誤時 stdout 為空且 stderr 最後一行印出 <code>ERROR &lt;代碼&gt;: &lt;說明&gt;</code>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. 用了什麼 -->
+  <section id="stack" class="project-section alt" aria-labelledby="stack-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">04 / Tech Stack</p>
+      <h2 id="stack-title">用了什麼</h2>
+      <ul class="stack-list">
+        <li><strong>Python（3.9+ 與標準函式庫）</strong>拿它實作串流讀檔、文字正規化、三檔關聯去重、換匯稽核與內建 HTTP 伺服器。</li>
+        <li><strong>tzdata</strong>拿它統一跨作業系統的時區資料庫，確保時區換日與日光節約時間判定在任何機器上結果一致。</li>
+        <li><strong>openai、anthropic Python SDK</strong>拿它封裝 <code>RealLLM</code>／<code>MockLLM</code> 介面，支援 OpenAI 相容端點（含 OpenRouter）與 Anthropic。</li>
+        <li><strong>pytest</strong>拿它執行 378 項離線測試，涵蓋通用規格、時區換日、DST 邊界、同版本衝突、LLM 重試與冪等鍵衝突。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. 我做了什麼與 AI 做了什麼 -->
+  <section id="roles" class="project-section" aria-labelledby="roles-title">
+    <div class="wrap">
+      <p class="section-kicker">05 / Ownership &amp; AI Collaboration</p>
+      <h2 id="roles-title">我做了什麼與 AI 做了什麼</h2>
+      <p class="section-sub">本專案從開考到交件的每一步（<code>test:</code> 紅燈 → <code>feat:</code> 綠燈 → <code>fix:</code> 修正）皆留存在 git 歷史裡。程式主要由 AI 產生。</p>
+      <div class="split-grid">
+        <div class="split-card human">
+          <h3>我做了什麼（作者）</h3>
+          <ul>
+            <li>需求判斷：釐清三份檔案關聯、通用規範（G1–G11）、錯誤碼與 HTTP 狀態碼契約。</li>
+            <li>測試設計與效能檢驗：針對時區換日、同版本衝突、冪等鍵衝突與 100 萬行大檔記憶體表現把關驗證。</li>
+            <li>審查與驗收：主導兩次全新對話獨立驗收，確保交付物可逐位元組重現。</li>
+          </ul>
+        </div>
+        <div class="split-card ai">
+          <h3>AI 做了什麼</h3>
+          <ul>
+            <li><strong>Claude Code</strong>：拆需求、定介面、先寫測試、撰寫任務單（<code>handoff/</code>）並審查每次實作。</li>
+            <li><strong>Codex CLI</strong>：依任務單實作各核心模組（<code>claims</code>、<code>classify</code>、<code>audit</code>、<code>server</code> 等）讓測試變綠。</li>
+            <li><strong>兩次獨立驗收</strong>：另開全新 AI 對話，只看題目與交付包照 README 從零執行並挑錯，先補紅燈測試再修正。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 難題與解法 -->
+  <section id="challenges" class="project-section alt" aria-labelledby="challenges-title">
+    <div class="wrap">
+      <p class="section-kicker">06 / Challenges &amp; Solutions</p>
+      <h2 id="challenges-title">難題與解法</h2>
+      <div class="challenge-grid">
+        <article class="challenge-card">
+          <h3>難題 1：100 萬行大檔記憶體飆升至 1,453 MB</h3>
+          <dl class="challenge-dl">
+            <div class="challenge-row">
+              <dt>問題</dt>
+              <dd>若將整份 100 萬行的報銷匯出檔一次讀入記憶體再做關聯與去重，記憶體用量高達 1,453 MB，在資源有限的環境容易觸發 OOM。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>解法</dt>
+              <dd>觀察題目規格發現申請 ID 格式實際上只有 1 萬種，將讀檔與去重重構為逐行串流處理（<code>load_all</code>），邊讀邊追蹤各 ID 的有效版本與同版本衝突狀態，不保留無需留存的原始列。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>結果與依據</dt>
+              <dd>100 萬行資料的記憶體用量從 1,453 MB 降至 117 MB，且不改變任何驗證與去重語意。</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="challenge-card">
+          <h3>難題 2：時區換日、不穩定的 LLM 回應與嚴格交付規格</h3>
+          <dl class="challenge-dl">
+            <div class="challenge-row">
+              <dt>問題</dt>
+              <dd>跨國員工報銷牽涉時區換日與日光節約時間（DST）邊界；同時 LLM 分類若偶發格式錯誤或超時，不能拖垮整批稽核或破壞 API 冪等性。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>解法</dt>
+              <dd>鎖定 <code>tzdata</code> 套件做跨平台一致的時區運算；LLM 封裝為可注入介面（<code>MockLLM</code>／<code>RealLLM</code>），分類時嚴格驗證並最多重試 3 次，失敗自動降級為規則判斷並標註來源；HTTP API 直接重用 <code>check_claim</code>／<code>categorize_claim</code> 核心並鎖定冪等鍵衝突回傳原結果。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>結果與依據</dt>
+              <dd>必做 4 條需求於 33 分鐘全綠；AI 評審另寫的 261 項隱藏測試全數通過（非正式成績）；本 repo 自帶 378 項測試全過，並以 <code>tests/test_delivery.py</code> 確保 <code>sample-output/</code> 可逐位元組重現。</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GitHub 連結 -->
+  <section id="github" class="project-section" aria-labelledby="github-title">
+    <div class="wrap">
+      <p class="section-kicker">07 / Source Code</p>
+      <h2 id="github-title">GitHub 連結</h2>
+      <div class="repo-box">
+        <div>
+          <h3>tateru199988121-arch / expense-audit</h3>
+          <p>完整原始碼、378 項離線測試、逐位元組可重現的範例輸出與完整開發提交紀錄。</p>
+        </div>
+        <a class="btn primary" href="https://github.com/tateru199988121-arch/expense-audit">前往 GitHub Repo →</a>
+      </div>
+
+      <nav class="pager" aria-label="切換作品專頁">
+        <a href="meeting-actions.html">
+          <span>← 上一個作品</span>
+          <strong>會議待辦抽取工具</strong>
+        </a>
+        <a href="../index.html#featured">
+          <span>返回首頁 →</span>
+          <strong>主打作品總覽</strong>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 游覺輝 Tateru Yu</span>
+    <a href="../index.html">回作品集首頁</a>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

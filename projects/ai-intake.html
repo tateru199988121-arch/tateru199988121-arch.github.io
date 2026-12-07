@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 需求評估助理｜游覺輝作品專頁</title>
+<meta name="description" content="AI 需求評估助理：以確定性規則引擎與可選 LLM 輔助，將單一痛點或訪談逐字稿整理成風險分級、阻擋條件、會簽部門、合規檢查清單、工時效益試算與優先順序。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#demo">跳到示範</a>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TY</span>
+      <span>游覺輝</span>
+      <span class="brand-en">← 回首頁</span>
+    </a>
+    <div class="nav-right">
+      <nav aria-label="其他主打作品">
+        <a href="ai-intake.html" aria-current="page">需求評估</a>
+        <a href="appliance-cs.html">家電客服</a>
+        <a href="partpilot.html">PartPilot</a>
+        <a href="sop-rag-eval.html">SOP 評測台</a>
+        <a href="meeting-actions.html">會議待辦</a>
+        <a href="expense-audit.html">費用稽核</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 一句話 -->
+  <section class="project-hero" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="../index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#featured">主打作品</a>
+        <span aria-hidden="true">/</span>
+        <span>AI 需求評估助理</span>
+      </div>
+      <div class="project-meta-row">
+        <span class="pill-status accent">主打作品 01</span>
+        <span class="pill-status">線上離線展示版</span>
+        <span class="pill-status">Web · Python · 靜態展示</span>
+      </div>
+      <h1 id="proj-title">AI 需求評估助理（ai-intake-assistant）</h1>
+      <p class="one-liner">給規劃 AI 導入的<strong>業務單位與評估窗口</strong>使用的前期評估工具原型：將單一業務痛點或訪談逐字稿，以「確定性規則引擎＋可選 LLM 輔助」整理成風險分級、阻擋條件（<code>B1</code>）、會簽部門、合規檢查清單、工時效益試算、導入優先順序與可列印的一頁式主管摘要。</p>
+      <p class="notice-bar">說明：本作品為示範原型，所有風險條件、會簽觸發、每月 30 小時效益門檻、象限排序、10 條示範內規（<code>P01–P10</code>）與訪談紀錄皆為虛構資料與虛構內規，未訪談真人、未上線、未經正式合規審查；線上展示版在瀏覽器內以離線模式運算，不含 AI 功能，且本工具僅限輸入虛構資料。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://tateru199988121-arch.github.io/ai-intake-assistant/">看線上展示</a>
+        <a class="btn" href="https://github.com/tateru199988121-arch/ai-intake-assistant">查看 GitHub 原始碼</a>
+      </div>
+      <nav class="toc-bar" aria-label="本頁目錄">
+        <a href="#demo">示範</a>
+        <a href="#howto">怎麼用</a>
+        <a href="#features">功能</a>
+        <a href="#stack">用了什麼</a>
+        <a href="#roles">我與 AI 的分工</a>
+        <a href="#challenges">難題與解法</a>
+        <a href="#github">GitHub 連結</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2. 示範 -->
+  <section id="demo" class="project-section" aria-labelledby="demo-title">
+    <div class="wrap">
+      <p class="section-kicker">01 / Demo</p>
+      <h2 id="demo-title">示範</h2>
+      <p class="section-sub">以下影片與 5 組畫面皆對應離線展示版（在瀏覽器內以純 JavaScript 離線運算，不含 AI 功能）與虛構示範資料，也可直接開啟線上展示入口（首頁 <code>demo/index.html</code>、訪談頁 <code>demo/interview.html</code>、5 頁簡報 <code>slides.html</code>、規格書 <code>spec.html</code>）親自操作。</p>
+
+      <div class="video-card">
+        <video controls muted playsinline preload="metadata" poster="../assets/ai-intake/01.png">
+          <source src="../assets/ai-intake/demo.mp4" type="video/mp4">
+          您的瀏覽器不支援內嵌影片播放，請參考下方五張情境畫面與功能摘要。
+        </video>
+        <div class="video-caption">
+          <span>AI 需求評估助理離線展示操作錄影（單案追問評估、內規問答與訪談優先排序）</span>
+          <code>assets/ai-intake/demo.mp4</code>
+        </div>
+      </div>
+
+      <div class="shots-grid">
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/ai-intake/01.png" alt="AI 需求評估助理畫面 1：首頁輸入需求標題與痛點，或一鍵帶入虛構範例" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 01</span><span>demo/index.html</span></div>
+              <div class="media-placeholder-body"><strong>首頁建立評估需求或一鍵帶入虛構範例</strong>填入標題與痛點，或直接點選內建範例開始評估</div>
+              <div class="media-placeholder-path">assets/ai-intake/01.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>1. 首頁：輸入需求標題與痛點，或一鍵帶入虛構範例</h3>
+            <p>在首頁（<code>demo/index.html</code>）左側「建立評估需求」輸入標題與痛點，或直接點選內建虛構範例（「內部作業手冊與公告快速檢索助理」、「徵審資料摘要與初審意見建議」），按「開始評估」即可進入追問流程。</p>
+            <div class="shot-output">
+              範例二：標題「徵審資料摘要與初審意見建議」；痛點「每次審查需整理客戶資料與聯徵報告並撰寫摘要，重複文書負擔重」。
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/ai-intake/02.png" alt="AI 需求評估助理畫面 2：依序追問 9 項必填事實，缺資料時右側即時評估卡顯示資訊不足" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 02</span><span>9 項必填事實</span></div>
+              <div class="media-placeholder-body"><strong>依序追問 9 項必填事實，缺資料不臆測</strong>右側即時評估卡顯示「資訊不足」，不硬判低風險</div>
+              <div class="media-placeholder-path">assets/ai-intake/02.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>2. 追問：依序追問 9 項必填事實，缺資料不臆測</h3>
+            <p>依序追問部門、每月件數、每件分鐘數、預期節省比例、資料類型、是否送外部雲端模型、AI 角色、是否面向客戶、是否串接系統共 9 項必填事實；資料尚未補齊時，右側即時評估卡明示「資訊不足」，絕不臆測或硬判低風險。</p>
+            <div class="shot-output">
+              每題作答皆即時更新右側風險量表、優先順序矩陣、工時對比、資料流向圖、會簽流程與合規檢查清單。
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/ai-intake/03.png" alt="AI 需求評估助理畫面 3：內規問答以關鍵字檢索回傳條文原文與條號出處" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 03</span><span>P01–P10</span></div>
+              <div class="media-placeholder-body"><strong>內規問答：關鍵字檢索回傳條文原文與出處</strong>中文雙字詞＋BM25＋3 組同義詞表，無關問題直接回覆查不到</div>
+              <div class="media-placeholder-path">assets/ai-intake/03.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>3. 內規問答：關鍵字檢索回傳條文原文與條號出處</h3>
+            <p>收錄 10 條虛構示範內規（<code>P01–P10</code>），採「中文雙字詞＋BM25 關鍵字比對＋3 組同義詞表」檢索。離線模式與展示版直接回傳命中條文原文與條號出處，無關問題直接回覆查不到且不呼叫 LLM。</p>
+            <div class="shot-output">
+              範例 1：「聯徵資料可以送到外部雲端模型嗎？」→ 命中 <code>P05</code>。<br>
+              範例 2：「個資使用前要怎麼處理？」→ 透過同義詞 <code>個資=個人資料</code> 命中 <code>P06</code>。
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/ai-intake/04.png" alt="AI 需求評估助理畫面 4：訪談優先排序頁面的風險與月省時數矩陣（人工整理範例）" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 04</span><span>demo/interview.html</span></div>
+              <div class="media-placeholder-body"><strong>訪談 → 優先順序：風險 × 月省時數矩陣</strong>人工整理範例，呈現排序清單與補問項目</div>
+              <div class="media-placeholder-path">assets/ai-intake/04.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>4. 訪談 → 優先順序：風險 × 月省時數矩陣（人工整理範例）</h3>
+            <p>於訪談優先排序頁（<code>demo/interview.html</code>）點「看範例結果」，會載入 <code>knowledge/interview_sample.md</code> 虛構訪談全文與人工整理範例（畫面標示「人工整理範例，非 AI 即時輸出」），產出風險 × 月省時數矩陣與補問清單。</p>
+            <div class="shot-output">
+              財報登打：50 小時／月、中風險 → 優先試點；公開產業新聞整理：10 小時／月、低風險 → 小型快贏；<br>
+              初審意見起草：36 小時／月、高風險且觸發 <code>B1</code> → 需調整方案；內部授信規章查詢：未統計件數 → 資訊不足。
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/ai-intake/05.png" alt="AI 需求評估助理畫面 5：簡報說明觸發 B1 紅線即阻擋，紅線優先於效益" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 05</span><span>slides.html</span></div>
+              <div class="media-placeholder-body"><strong>簡報重點：紅線優先於效益，觸發阻擋即調整方案</strong>高工時效益仍無法繞過 B1 阻擋與五部門會簽</div>
+              <div class="media-placeholder-path">assets/ai-intake/05.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>5. 簡報重點：觸發紅線即時阻擋，紅線優先於效益</h3>
+            <p>線上展示收錄 5 頁簡報（<code>slides.html</code>）與系統規格書（<code>spec.html</code>）。以觸發阻擋示範為例：每月 200 件、每件 45 分鐘、預期節省比例 0.3，當個人資料與聯徵資料送外部雲端模型時，即使超過每月 30 小時效益門檻，仍觸發 <code>B1</code> 阻擋與五部門全會簽。</p>
+            <div class="shot-output">
+              觸發 <code>B1</code> 阻擋與五部門全會簽，象限強制判為「需調整方案」，不以工時效益覆蓋合規紅線。
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 怎麼用 -->
+  <section id="howto" class="project-section alt" aria-labelledby="howto-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">02 / Quickstart</p>
+      <h2 id="howto-title">怎麼用</h2>
+      <p class="section-sub">可直接開啟線上展示版免安裝體驗，或在本機使用 Python 3.11 以上版本以離線模式執行（不需外部 AI 金鑰）。</p>
+
+      <ol class="steps-list">
+        <li>
+          <strong>免安裝直接開啟線上展示版</strong>
+          <p>在瀏覽器開啟 <a href="https://tateru199988121-arch.github.io/ai-intake-assistant/">線上展示入口</a>，可直接使用單案評估與內規問答（<code>demo/index.html</code>）、訪談優先排序範例（<code>demo/interview.html</code>），以及 5 頁簡報（<code>slides.html</code>）與系統規格書（<code>spec.html</code>），不會發出外部網路請求。</p>
+        </li>
+        <li>
+          <strong>本機建立虛擬環境並啟動離線伺服器</strong>
+          <p>未設定 <code>.env</code> 金鑰時會自動以離線模式（未使用 AI）運行；伺服器僅綁定 <code>127.0.0.1:8765</code>，啟動後以瀏覽器開啟 <code>http://localhost:8765</code>。</p>
+          <div class="terminal">
+            <pre class="terminal-body"><span class="prompt">$ </span>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+<span class="prompt">$ </span>.venv/bin/python -m web.server</pre>
+          </div>
+        </li>
+        <li>
+          <strong>（選用）設定 AI 金鑰啟用語言輔助功能</strong>
+          <p>複製 <code>.env.example</code> 為 <code>.env</code>，填入 <code>LLM_PROVIDER</code>（支援 <code>openai</code> 或 <code>anthropic</code>）、<code>LLM_API_KEY</code> 與 <code>LLM_MODEL</code>，即可啟用自由補充欄位抽取、AI 撰寫摘要、AI 回答內規與以 AI 分析新訪談（僅限輸入虛構資料）。</p>
+        </li>
+        <li>
+          <strong>（選用）執行自動化測試或建置靜態展示網站</strong>
+          <p>可執行 <code>pytest</code> 驗證規則、查核與對照測試（展示版 JS 對照測試另需 Node.js）；建置腳本僅用 Python 標準庫且不讀取 <code>.env</code>，輸出至 <code>site/</code>。</p>
+          <div class="terminal">
+            <pre class="terminal-body"><span class="prompt">$ </span>.venv/bin/python -m pytest -q
+<span class="prompt">$ </span>.venv/bin/python scripts/build_site.py site</pre>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. 功能 -->
+  <section id="features" class="project-section" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="section-kicker">03 / Capabilities</p>
+      <h2 id="features-title">功能</h2>
+      <ul class="feature-grid">
+        <li><strong>單案 9 項事實在線追問</strong>依序收集部門、每月件數、每件分鐘數、預期節省比例、資料類型、外部雲端模型、AI 角色、面向客戶與系統整合，每題即時更新右側評估卡（對應示範 1–2）。</li>
+        <li><strong>確定性風險、阻擋與會簽判定</strong>所有風險條件（<code>H1–H4</code>、<code>M1–M3</code>）、阻擋條件（<code>B1</code>）、會簽名單、檢查清單、每月 30 小時效益門檻與四象限排序皆由確定性程式判定；缺資料明示「資訊不足」（對應示範 2、5）。</li>
+        <li><strong>可列印的一頁式主管摘要</strong>單案評估完成後產出完整決策摘要，支援「列印 / 另存 PDF」輸出；本機啟用 AI 後亦支援口語補充說明自動抽取未填欄位，且不覆寫已填欄位（對應示範 1–2）。</li>
+        <li><strong>內規關鍵字問答與出處查核</strong>收錄 10 條虛構內規（<code>P01–P10</code>），支援 1–500 字提問與中文雙字詞＋BM25＋3 組同義詞檢索；本機啟用 AI 後依前 3 條條文作答並檢查條號與條文外數字，逾時 20 秒或查核失敗自動退回原文（對應示範 3）。</li>
+        <li><strong>訪談紀錄轉導入優先順序</strong>離線／展示版可檢視虛構訪談與人工整理範例；本機啟用 AI 後可貼上 1–6,000 字虛構逐字稿抽取最多 6 個痛點與佐證原句，經程式驗證原句、數字與範圍後排序並列出補問清單，逾時上限 150 秒（對應示範 4）。</li>
+        <li><strong>瀏覽器離線靜態展示版</strong>將核心規則、離線工作階段與內規檢索移植為純 JavaScript，並以自動化對照測試驗證結果與 Python 版本一致，同時收錄 5 頁簡報與系統規格書（對應示範 1–5）。</li>
+        <li><strong>個資遮罩與失敗降級保護</strong>送出 LLM 前先遮罩台灣身分證號、手機號碼與 Email；金鑰不寫入日誌或例外訊息；API 失敗或離線時回傳空清單與提醒，不拿範例頂替。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. 用了什麼 -->
+  <section id="stack" class="project-section alt" aria-labelledby="stack-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">04 / Tech Stack</p>
+      <h2 id="stack-title">用了什麼</h2>
+      <ul class="stack-list">
+        <li><strong>Python（3.11 以上與標準函式庫）</strong>實作確定性核心（<code>core/</code>）、語言協調層（<code>agent/</code>）、本機標準庫伺服器（<code>web/server.py</code>）與靜態展示建置腳本（<code>scripts/build_site.py</code>）。</li>
+        <li><strong>純 JavaScript（展示版移植）</strong>將核心規則、離線工作階段與內規檢索移植至瀏覽器端（<code>web/demo/</code>），讓線上展示免後端即可離線運行。</li>
+        <li><strong>中文雙字詞＋BM25 關鍵字檢索</strong>實作內規檢索（<code>core/retrieval.py</code>），搭配 3 組同義詞表（<code>knowledge/synonyms.md</code>），不依賴向量檢索。</li>
+        <li><strong>OpenAI 相容與 Anthropic API（可選）</strong>透過 <code>.env</code> 設定 <code>openai</code>（<code>/chat/completions</code>）或 <code>anthropic</code>（<code>/v1/messages</code>），留空時自動切換為離線模式。</li>
+        <li><strong>pytest 與 Node.js 對照測試</strong>驗證確定性規則、個資遮罩、數字查核、Session 狀態機、Web 安全防護（<code>W1/W2</code>）、逾時重試、內規問答、訪談查核以及 Python／JavaScript 結果一致性。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. 我做了什麼與 AI 做了什麼 -->
+  <section id="roles" class="project-section" aria-labelledby="roles-title">
+    <div class="wrap">
+      <p class="section-kicker">05 / Ownership &amp; AI Collaboration</p>
+      <h2 id="roles-title">我做了什麼與 AI 做了什麼</h2>
+      <p class="section-sub">本專案採人類主導、多代理分工的協作流程，規則與腳本整理於公開儲存庫的 <code>ai-workflow/</code>。</p>
+      <div class="split-grid">
+        <div class="split-card human">
+          <h3>我做了什麼（作者）</h3>
+          <ul>
+            <li>方向與取捨：定義確定性規則與 LLM 的職責切分、設計原則與最終驗收標準。</li>
+            <li>手算與驗證：依 <code>docs/需求.md</code> 手算期望值，並搭配抽樣重算與瀏覽器實測收斂問題。</li>
+            <li>揭露系統邊界：於文件與介面明示虛構資料、示範假設與查核限制，避免誤當正式合規審查依據。</li>
+          </ul>
+        </div>
+        <div class="split-card ai">
+          <h3>AI 做了什麼</h3>
+          <ul>
+            <li><strong>規格拆解與紅燈測試</strong>：規劃規格拆解，由一方先依手算期望值撰寫紅燈驗收測試。</li>
+            <li><strong>功能實作與文件</strong>：由另一方實作核心規則、介面、靜態展示 JS 移植、5 頁簡報與系統規格書。</li>
+            <li><strong>驗證紀律把關</strong>：不允許為過測試修改判斷邏輯或簡化規則，並透過 Git Hook 阻擋紅燈提交。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 難題與解法 -->
+  <section id="challenges" class="project-section alt" aria-labelledby="challenges-title">
+    <div class="wrap">
+      <p class="section-kicker">06 / Challenges &amp; Solutions</p>
+      <h2 id="challenges-title">難題與解法</h2>
+      <div class="challenge-grid">
+        <article class="challenge-card">
+          <h3>難題 1：LLM 容易在風險評估與問答中臆測、漏紅線或編造數字</h3>
+          <dl class="challenge-dl">
+            <div class="challenge-row">
+              <dt>問題</dt>
+              <dd>前期需求評估同時牽涉合規紅線、跨部門會簽與工時試算；若全交給 LLM 判斷，缺資料時容易硬判低風險，也可能在內規問答與訪談抽取中編造條號或數字。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>解法</dt>
+              <dd>將判斷權完全收歸確定性程式（<code>core/rules.py</code>）：LLM 只負責自然語言抽取與撰寫說明文字，風險等級、阻擋判定（<code>B1</code>）、會簽名單、檢查清單、月／年省時數與象限排序皆由程式決定，缺資料就明示「資訊不足」。內規問答若逾時 20 秒、引用不實或出現條文以外的數字會自動退回原文；訪談分析先遮罩台灣身分證號、手機號碼與 Email，再由程式驗證佐證原句、數字與型別範圍。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>結果與依據</dt>
+              <dd>核心規則、個資遮罩、數字查核與訪談原句驗證皆納入 <code>pytest</code> 測試；同時誠實記錄邊界：內規檢索為關鍵字比對（僅 3 組同義詞）而非語意向量，小樣本抽查（未公開題目 10 題中 9 題符合，相關題 5/6、無關題 4/4）與單份虛構訪談免費模型實測（一次約 17 秒且四案欄位與手算一致）均不可宣稱準確率，所有結果仍須人工對照原句覆核。<br>依據：<code>core/rules.py</code>、<code>core/numbers.py</code>、<code>core/redact.py</code>、<code>core/retrieval.py</code>、<code>agent/qa.py</code>、<code>agent/interview.py</code>。</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="challenge-card">
+          <h3>難題 2：無本機環境與外部金鑰時，如何免安裝驗證同一套規則</h3>
+          <dl class="challenge-dl">
+            <div class="challenge-row">
+              <dt>問題</dt>
+              <dd>面試官與評估對象不方便為試用原型安裝 Python 環境或申請 API 金鑰；同時外部免費模型常有速率限制、較高延遲或偶發失敗，若處理不當會讓畫面無回應或誤導使用者。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>解法</dt>
+              <dd>將核心規則、離線工作階段與內規檢索移植為純 JavaScript（<code>web/demo/</code>），並以僅用 Python 標準庫的 <code>scripts/build_site.py</code> 建置靜態展示網站部署於 GitHub Pages，以 Node.js 自動化對照測試驗證 JS 與 Python 版本結果一致。畫面固定標示「展示版・在瀏覽器內以離線模式運算，沒有 AI 參與」與「人工整理範例，非 AI 即時輸出」；本機呼叫外部模型則內建重試與逾時降級，失敗時回傳空清單與提醒，不拿範例頂替。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>結果與依據</dt>
+              <dd>開啟線上展示入口即可免安裝體驗單案評估、內規問答、訪談範例、5 頁簡報與系統規格書，且不發出外部網路請求；免費模型實測訪談分析曾發生逾 60 秒逾時，後續將 API 逾時上限調至 150 秒並保留降級保護。<br>依據：<code>web/demo/</code>、<code>scripts/build_site.py</code>、<code>tests/</code>（Python／JavaScript 對照測試）。</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GitHub 連結 -->
+  <section id="github" class="project-section" aria-labelledby="github-title">
+    <div class="wrap">
+      <p class="section-kicker">07 / Source Code</p>
+      <h2 id="github-title">GitHub 連結</h2>
+      <div class="repo-box">
+        <div>
+          <h3>tateru199988121-arch / ai-intake-assistant</h3>
+          <p>完整程式碼、確定性規則引擎、靜態展示建置腳本、虛構內規與訪談範例、5 頁簡報、系統規格書與自動化測試。</p>
+        </div>
+        <a class="btn primary" href="https://github.com/tateru199988121-arch/ai-intake-assistant">前往 GitHub Repo →</a>
+      </div>
+
+      <nav class="pager" aria-label="切換作品專頁">
+        <a href="../index.html#featured">
+          <span>← 返回</span>
+          <strong>主打作品總覽</strong>
+        </a>
+        <a href="appliance-cs.html">
+          <span>下一個作品 →</span>
+          <strong>AI 家電客服（兩端 agent）</strong>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 游覺輝 Tateru Yu</span>
+    <a href="../index.html">回作品集首頁</a>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOP 檢索評測台（sop-rag-eval）｜游覺輝作品專頁</title>
+<meta name="description" content="SOP 檢索評測台：以虛構設備 SOP 比較 BM25、Gemini 向量與 RRF 混合檢索，檢索與生成分開計分並保留可核對的 trace、bootstrap CI 與 McNemar 檢定。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#demo">跳到示範</a>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TY</span>
+      <span>游覺輝</span>
+      <span class="brand-en">← 回首頁</span>
+    </a>
+    <div class="nav-right">
+      <nav aria-label="其他主打作品">
+        <a href="ai-intake.html">需求評估</a>
+        <a href="appliance-cs.html">家電客服</a>
+        <a href="partpilot.html">PartPilot</a>
+        <a href="sop-rag-eval.html" aria-current="page">SOP 評測台</a>
+        <a href="meeting-actions.html">會議待辦</a>
+        <a href="expense-audit.html">費用稽核</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 一句話 -->
+  <section class="project-hero" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="../index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#featured">主打作品</a>
+        <span aria-hidden="true">/</span>
+        <span>SOP 檢索評測台</span>
+      </div>
+      <div class="project-meta-row">
+        <span class="pill-status accent">主打作品 04</span>
+        <span class="pill-status amber">原始碼整理中</span>
+        <span class="pill-status">FastAPI · CLI · MCP</span>
+      </div>
+      <h1 id="proj-title">SOP 檢索評測台（sop-rag-eval）</h1>
+      <p class="one-liner">給需要挑選 SOP 檢索設定的<strong>工程師</strong>使用：用同一組 12 份虛構設備 SOP 與 40 題評測題，客觀比較 BM25、Gemini 向量與 RRF 混合檢索的召回率、排序與字串檢查通過率，而不只靠體感觀看聊天結果，同時將檢索與生成分開評分並留下可核對的統計與執行紀錄。</p>
+      <p class="notice-bar">說明：題目（32 可答＋8 不可答）與 12 份語料皆由 AI 產生且均為虛構資料，非正式上線給工廠使用的系統；下文真實模型結果為 2026-11-26 單次執行紀錄，不可推廣到真實工廠或未見問題。</p>
+      <nav class="toc-bar" aria-label="本頁目錄">
+        <a href="#demo">示範與實測數據</a>
+        <a href="#howto">怎麼用</a>
+        <a href="#features">功能</a>
+        <a href="#stack">用了什麼</a>
+        <a href="#roles">我與 AI 的分工</a>
+        <a href="#challenges">難題與解法</a>
+        <a href="#github">原始碼狀態</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2. 示範 -->
+  <section id="demo" class="project-section" aria-labelledby="demo-title">
+    <div class="wrap">
+      <p class="section-kicker">01 / Demo &amp; Benchmark</p>
+      <h2 id="demo-title">示範與實測結果</h2>
+      <p class="section-sub">以下 3 張截圖為離線示範模式（雜湊向量，非真實模型）的網頁介面與評測表；下方文字表格另列 2026-11-26 留存的真實模型單次評測紀錄（生成模型 <code>gemini-3.5-flash-lite</code>、向量模型 <code>gemini-embedding-001</code>）。</p>
+
+      <div class="video-card">
+        <video controls muted playsinline preload="metadata" poster="../assets/sop-rag-eval/01.png">
+          <source src="../assets/sop-rag-eval/demo.mp4" type="video/mp4">
+          您的瀏覽器不支援內嵌影片播放，請參考下方展示截圖與實測統計表格。
+        </video>
+        <div class="video-caption">
+          <span>SOP 檢索評測台離線示範操作錄影（問答介面、文件出處展開與離線檢索評測表）</span>
+          <code>assets/sop-rag-eval/demo.mp4</code>
+        </div>
+      </div>
+
+      <div class="shots-grid cols-3">
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/sop-rag-eval/01.png" alt="SOP 檢索評測台畫面 1：離線示範模式的問答頁與範例題目" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 01</span><span>OFFLINE DEMO</span></div>
+              <div class="media-placeholder-body"><strong>離線示範模式的問答頁與範例題目</strong>免 API 金鑰即可在網頁點選範例題目進行查詢</div>
+              <div class="media-placeholder-path">assets/sop-rag-eval/01.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>1. 離線示範模式的問答頁與範例題目</h3>
+            <p>呈現離線示範模式的問答介面與內建範例題目，無需外部 API 金鑰即可在瀏覽器中實際點選查詢。</p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/sop-rag-eval/03.png" alt="SOP 檢索評測台畫面 2：回答附上文件出處，可展開原文核對" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 02</span><span>CITATIONS</span></div>
+              <div class="media-placeholder-body"><strong>回答附上文件出處，可展開原文核對</strong>每則回答皆附來源文件並可展開對應片段</div>
+              <div class="media-placeholder-path">assets/sop-rag-eval/03.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>2. 回答附上文件出處，可展開原文核對</h3>
+            <p>查詢結果除了顯示回答文字，也一併附上對應的文件出處，並可展開原文片段讓使用者直接核對。</p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-frame">
+            <img src="../assets/sop-rag-eval/05.png" alt="SOP 檢索評測台畫面 3：離線示範模式（雜湊向量，非真實模型）的三種檢索評測表 recall@k、95% CI、MRR@k" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top"><span>SHOT 03</span><span>OFFLINE METRICS</span></div>
+              <div class="media-placeholder-body"><strong>離線示範模式三種檢索評測表</strong>雜湊向量（非真實模型）的 recall@k、95% CI 與 MRR@k</div>
+              <div class="media-placeholder-path">assets/sop-rag-eval/05.png</div>
+            </div>
+          </div>
+          <div class="shot-body">
+            <h3>3. 離線示範模式的三種檢索評測表</h3>
+            <p>呈現離線示範模式（雜湊向量，非真實模型）下三種檢索策略的 <code>recall@k</code>、<code>95% CI</code> 與 <code>MRR@k</code> 評測表（真實模型單次評測數字請見下方文字表格）。</p>
+          </div>
+        </article>
+      </div>
+
+      <h3>真實模型單次評測紀錄（2026-11-26，檢索只評 32 題可答題）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>k</th>
+              <th>模式</th>
+              <th class="num">recall@k</th>
+              <th class="num">95% CI（bootstrap 2000 次）</th>
+              <th class="num">MRR@k</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td>bm25</td><td class="num">0.8438</td><td class="num">[0.7188, 0.9531]</td><td class="num">0.8750</td></tr>
+            <tr><td class="num">1</td><td>vector</td><td class="num">0.8750</td><td class="num">[0.7656, 0.9688]</td><td class="num">0.9062</td></tr>
+            <tr><td class="num">1</td><td>hybrid</td><td class="num">0.9062</td><td class="num">[0.8121, 0.9844]</td><td class="num">0.9375</td></tr>
+            <tr><td class="num">3</td><td>bm25</td><td class="num">0.9688</td><td class="num">[0.9062, 1.0000]</td><td class="num">0.9167</td></tr>
+            <tr><td class="num">3</td><td>vector</td><td class="num">0.9844</td><td class="num">[0.9531, 1.0000]</td><td class="num">0.9531</td></tr>
+            <tr><td class="num">3</td><td>hybrid</td><td class="num">0.9844</td><td class="num">[0.9531, 1.0000]</td><td class="num">0.9635</td></tr>
+            <tr><td class="num">5</td><td>bm25</td><td class="num">1.0000</td><td class="num">[1.0000, 1.0000]</td><td class="num">0.9229</td></tr>
+            <tr><td class="num">5</td><td>vector</td><td class="num">0.9844</td><td class="num">[0.9531, 1.0000]</td><td class="num">0.9531</td></tr>
+            <tr><td class="num">5</td><td>hybrid</td><td class="num">1.0000</td><td class="num">[1.0000, 1.0000]</td><td class="num">0.9635</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-sub">配對 McNemar 檢定（每題 recall=1 算成功）：9 項比較全部不顯著（k=1 bm25 vs hybrid p=0.500000，其餘皆為 1.000000），不可據此宣稱方法等效或普遍優劣。</p>
+
+      <h3>生成評測紀錄（2026-11-26，k=5、全部 40 題）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模式</th>
+              <th class="num">pass_rate（字串檢查）</th>
+              <th class="num">95% CI</th>
+              <th class="num">可答題通過率</th>
+              <th class="num">refusal_accuracy</th>
+              <th class="num">evidence_rate</th>
+              <th class="num">errors</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>bm25</td><td class="num">0.9500</td><td class="num">[0.8750, 1.0000]</td><td class="num">0.9375</td><td class="num">1.0000</td><td class="num">0.9688</td><td class="num">1</td></tr>
+            <tr><td>vector</td><td class="num">0.9500</td><td class="num">[0.8750, 1.0000]</td><td class="num">0.9375</td><td class="num">1.0000</td><td class="num">0.9688</td><td class="num">0</td></tr>
+            <tr><td>hybrid</td><td class="num">0.9750</td><td class="num">[0.9250, 1.0000]</td><td class="num">0.9688</td><td class="num">1.0000</td><td class="num">0.9688</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-sub">三項生成 McNemar p 值均為 1.000000。字串檢查要求必要事實字串與合法引用，不等於語意正確率；<code>evidence_rate</code> 只檢查引用是否覆蓋 gold，不保證整句受支持。</p>
+    </div>
+  </section>
+
+  <!-- 3. 怎麼用 -->
+  <section id="howto" class="project-section alt" aria-labelledby="howto-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">02 / Quickstart</p>
+      <h2 id="howto-title">怎麼用</h2>
+      <p class="section-sub">以下步驟可在專案根目錄（已備妥 <code>.venv</code> 與相依套件）啟動離線展示，或依需求切換備援模式。</p>
+
+      <ol class="steps-list">
+        <li>
+          <strong>啟動全離線展示模式（不需任何 API 金鑰）</strong>
+          <p>將六項模型變數明確設空，以 <code>HashEmbedder</code> 與 <code>DemoLLM</code> 啟動 API 與展示網頁（離線雜湊向量不具語意，頁面仍會列出歷史真實模型評測）。</p>
+          <div class="terminal">
+            <pre class="terminal-body"><span class="prompt">$ </span>LLM_API_KEY='' LLM_BASE_URL='' LLM_MODEL='' \
+  EMBED_API_KEY='' EMBED_BASE_URL='' EMBED_MODEL='' \
+  .venv/bin/python -m api --corpus data/corpus \
+  --questions data/eval/questions.jsonl --host 127.0.0.1 --port 18080</pre>
+          </div>
+        </li>
+        <li>
+          <strong>在瀏覽器開啟介面並檢查離線與歷史結果</strong>
+          <p>打開 <code>http://127.0.0.1:18080/</code> 互動查詢、檢視引用段落與歷史評測紀錄；按 <code>Ctrl+C</code> 停止服務。</p>
+        </li>
+        <li>
+          <strong>向量額度用完時，切換「離線向量＋真實 LLM」備援</strong>
+          <p>若 Gemini 免費 embedding 額度耗盡，保留完整真實 <code>LLM_*</code> 設定，並將三項 <code>EMBED_*</code> 明確覆蓋為空字串即可繼續啟動（API 啟動失敗時 stdout 也會印出一行可直接執行的備援指令）。</p>
+          <div class="terminal">
+            <pre class="terminal-body"><span class="prompt">$ </span>EMBED_API_KEY='' EMBED_BASE_URL='' EMBED_MODEL='' \
+  .venv/bin/python -m api --corpus data/corpus \
+  --questions data/eval/questions.jsonl --host 127.0.0.1 --port 18080</pre>
+          </div>
+        </li>
+        <li>
+          <strong>執行離線自動化回歸測試</strong>
+          <p>使用 <code>pytest</code>（搭配 <code>TestClient</code>、<code>MockTransport</code> 與本機 stdio MCP）驗證檢索、快取、LRU 容量與評測統計，不呼叫外部服務。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. 功能 -->
+  <section id="features" class="project-section" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="section-kicker">03 / Capabilities</p>
+      <h2 id="features-title">功能</h2>
+      <ul class="feature-grid">
+        <li><strong>三種檢索與離線基線對照</strong>支援 BM25（中文字元 bigram）、向量（numpy cosine）與 RRF 混合檢索，另保留 <code>HashEmbedder</code> 離線雜湊向量對照。</li>
+        <li><strong>不綁定 chunk id 的正解標記</strong>正解記錄「文件名稱＋原文片段」，避免切塊策略改變時整個題庫失效。</li>
+        <li><strong>檢索與生成分離評測</strong>檢索量測 <code>recall@k</code> 與 <code>MRR@k</code>；生成量測必要事實字串檢查、合法引用覆蓋與不可答題拒答率（約 20% 題目不可答）。</li>
+        <li><strong>統計檢定與完整留存</strong>計算逐題 bootstrap 95% 信賴區間（seed=0、2000 次）與配對 McNemar 檢定，並保留 manifest（commit、語料與題庫 SHA256）與逐題 JSONL trace。</li>
+        <li><strong>API、CLI、MCP 共用組裝</strong>透過 <code>ragbench/config.py</code> 共用真實向量器設定，線上任意查詢走上限 256 筆的記憶體 LRU，不污染磁碟快取。</li>
+        <li><strong>可續傳磁碟向量快取與備援提示</strong>文件切塊與評測題向量分批（每批最多 64 筆）落盤於 <code>.cache/embeddings/</code>，遇 429 可續傳，失敗時自動印出備援啟動指令。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. 用了什麼 -->
+  <section id="stack" class="project-section alt" aria-labelledby="stack-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">04 / Tech Stack</p>
+      <h2 id="stack-title">用了什麼</h2>
+      <ul class="stack-list">
+        <li><strong>Python 與 NumPy</strong>拿它實作中文字元 bigram BM25、餘弦相似度向量檢索、RRF 混合排序與統計檢定。</li>
+        <li><strong>FastAPI</strong>拿它提供線上查詢 API 與同時呈現離線展示與歷史評測紀錄的網頁介面。</li>
+        <li><strong>Gemini API（<code>gemini-3.5-flash-lite</code>、<code>gemini-embedding-001</code>）</strong>拿它執行真實模型的文本向量化與帶引用生成評測。</li>
+        <li><strong>MCP（本機 stdio）</strong>拿它把 SOP 檢索能力封裝成標準 MCP 工具介面，與 API／CLI 共用同一套設定與 LRU。</li>
+        <li><strong>pytest（TestClient、MockTransport）</strong>拿它跑全離線回歸測試，驗證檢索計算、快取續傳、LRU 上限、錯誤退避與歷史產物核對。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. 我做了什麼與 AI 做了什麼 -->
+  <section id="roles" class="project-section" aria-labelledby="roles-title">
+    <div class="wrap">
+      <p class="section-kicker">05 / Ownership &amp; AI Collaboration</p>
+      <h2 id="roles-title">我做了什麼與 AI 做了什麼</h2>
+      <p class="section-sub">程式主要由 AI 產生；12 份虛構設備 SOP 語料與 40 題評測題亦由 AI 產生，並明確標示樣本限制。</p>
+      <div class="split-grid">
+        <div class="split-card human">
+          <h3>我做了什麼（作者）</h3>
+          <ul>
+            <li>需求定義：制定檢索對照、分離評測、不綁 chunk id 正解與離線可重現等核心規格。</li>
+            <li>實測與核對：實際在外部免費額度下跑完真實評測、記錄額度撞牆現象，並逐筆核對 trace 中的失敗案例。</li>
+            <li>審查與驗收：把關統計解讀不過度推論，確認離線網頁、手機寬度、深色模式與回歸測試結果。</li>
+          </ul>
+        </div>
+        <div class="split-card ai">
+          <h3>AI 做了什麼</h3>
+          <ul>
+            <li><strong>Claude Code</strong>：拆解任務、撰寫測試規劃、審查指標定義與做最終驗收。</li>
+            <li><strong>Codex／Gemini</strong>：依任務單實作 BM25／向量／RRF 檢索、快取與備援機制、FastAPI、MCP 與離線回歸測試。</li>
+            <li><strong>資料生成</strong>：產生 12 份虛構 SOP 文件與 32 可答＋8 不可答評測題集。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 難題與解法 -->
+  <section id="challenges" class="project-section alt" aria-labelledby="challenges-title">
+    <div class="wrap">
+      <p class="section-kicker">06 / Challenges &amp; Solutions</p>
+      <h2 id="challenges-title">難題與解法</h2>
+      <div class="challenge-grid">
+        <article class="challenge-card">
+          <h3>難題 1：免費 Embedding 額度受限，每次重啟真實模式直接失敗</h3>
+          <dl class="challenge-dl">
+            <div class="challenge-row">
+              <dt>問題</dt>
+              <dd>2026-11-26 實測 Gemini 免費 embedding 額度為每分鐘 100 筆、每天 1000 筆（每個 input 算 1 筆）；每次啟動真實模式約送 119 筆，當日用完額度後啟動便直接失敗。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>解法</dt>
+              <dd>實作 <code>.cache/embeddings/</code> 磁碟快取（鍵為 <code>sha256(base_url + 模型名 + 文字)</code>，只存向量不含金鑰與原文），每批最多 64 筆並以暫存檔再改名落盤，遇 429 下次啟動可續傳，壞檔或維度不符自動重抓；線上任意查詢改走上限 256 筆的記憶體 LRU；啟動遇向量錯誤時，stdout 另印一行保留本次參數的備援指令（三項 <code>EMBED_*</code> 設空）。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>結果與依據</dt>
+              <dd>重啟時只抓缺少或損壞項目，大幅減少重複消耗額度，並在額度歸零時仍能以離線向量＋真實 LLM 或全離線模式展示。依據：<code>ragbench/config.py</code>、<code>tests/test_review2.py</code>、<code>logs/test-task15-green.txt</code>。</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="challenge-card">
+          <h3>難題 2：單一總分掩蓋真實失敗原因，且小樣本容易過度解讀</h3>
+          <dl class="challenge-dl">
+            <div class="challenge-row">
+              <dt>問題</dt>
+              <dd>只看生成 pass rate 時，無法分辨失敗究竟是檢索漏掉段落、字串規則太嚴格，還是外部模型呼叫出錯；而且在 40 題小樣本上，表面分數差 1 題就可能被誤讀成顯著優勢。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>解法</dt>
+              <dd>把檢索（recall@k、MRR@k）與生成（pass_rate、refusal_accuracy、evidence_rate）拆開評分，留存逐題 JSONL trace，並加上 bootstrap 95% CI（2000 次）與配對 McNemar 檢定。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>結果與依據</dt>
+              <dd>從 trace 清楚定位 4 類觀察：bm25 的 q08 與 hybrid 的 q38 屬模型回傳錯誤（<code>LLMError</code>）；q14 引用命中 gold 但因缺少精確字串 <code>5.0 MPa</code> 或 <code>檢漏仍不可省略</code> 而判失敗（屬字串檢查偏嚴）；vector 的 q27 則是漏檢索 <code>sop-11-spare-parts#1</code> 導致缺少 <code>2 號倉儲櫃</code>、<code>B 區</code>（屬檢索缺證據）。同時確認 9 項檢索與 3 項生成 McNemar 檢定皆不顯著，不把單次觀察分數當作普遍結論。依據：<code>logs/eval-gemini-generate-trace.jsonl</code>、<code>results/2026-11-26/manifest.json</code>。</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GitHub 連結（尚無 repo，標原始碼整理中） -->
+  <section id="github" class="project-section" aria-labelledby="github-title">
+    <div class="wrap">
+      <p class="section-kicker">07 / Source Code</p>
+      <h2 id="github-title">原始碼狀態</h2>
+      <div class="repo-box">
+        <div>
+          <h3>原始碼整理中</h3>
+          <p>本專案尚無公開 GitHub Repository，目前正在整理文件與範例環境；面試時可於本機現場示範離線與歷史評測紀錄。</p>
+        </div>
+        <span class="pill-status amber">原始碼整理中</span>
+      </div>
+
+      <nav class="pager" aria-label="切換作品專頁">
+        <a href="partpilot.html">
+          <span>← 上一個作品</span>
+          <strong>PartPilot：製造業料件智慧問答助理</strong>
+        </a>
+        <a href="meeting-actions.html">
+          <span>下一個作品 →</span>
+          <strong>會議待辦抽取工具</strong>
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 游覺輝 Tateru Yu</span>
+    <a href="../index.html">回作品集首頁</a>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

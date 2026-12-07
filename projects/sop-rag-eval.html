@@ -55,6 +55,7 @@
       <p class="one-liner">給需要挑選 SOP 檢索設定的<strong>工程師</strong>使用：用同一組 12 份虛構設備 SOP 與 40 題評測題，客觀比較 BM25、Gemini 向量與 RRF 混合檢索的召回率、排序與字串檢查通過率，而不只靠體感觀看聊天結果，同時將檢索與生成分開評分並留下可核對的統計與執行紀錄。</p>
       <p class="notice-bar">說明：題目（32 可答＋8 不可答）與 12 份語料皆由 AI 產生且均為虛構資料，非正式上線給工廠使用的系統；下文真實模型結果為 2026-11-26 單次執行紀錄，不可推廣到真實工廠或未見問題。</p>
       <nav class="toc-bar" aria-label="本頁目錄">
+        <a href="#intro">一分鐘介紹</a>
         <a href="#demo">示範與實測數據</a>
         <a href="#howto">怎麼用</a>
         <a href="#features">功能</a>
@@ -63,6 +64,31 @@
         <a href="#challenges">難題與解法</a>
         <a href="#github">原始碼狀態</a>
       </nav>
+    </div>
+  </section>
+
+  <!-- 一分鐘介紹 -->
+  <section id="intro" class="intro-section" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="intro-head">
+          <p class="intro-kicker">00 / ONE-MINUTE BRIEF</p>
+          <h2 id="intro-title">一分鐘介紹</h2>
+        </div>
+        <div class="intro-body">
+          <p class="intro-lead">用同一組 12 份虛構設備 SOP 與 40 題評測題，客觀比較三種檢索方式，而不是靠體感挑設定。</p>
+          <ol class="intro-points">
+            <li><span class="intro-idx" aria-hidden="true">01</span><span>比較關鍵字檢索（BM25）、向量檢索與兩者混合，量召回率與排序品質，並附 95% 信賴區間。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">02</span><span>檢索與生成分開評分；40 題裡有 8 題故意是「文件裡沒有答案」，測試系統會不會亂答。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">03</span><span>真實模型單次紀錄：只取第 1 筆時，混合檢索召回率 0.906，高於關鍵字檢索的 0.844。</span></li>
+          </ol>
+          <dl class="intro-impact">
+            <dt>對企業的意義</dt>
+            <dd>導入知識庫問答前，先用數字比較設定的好壞，而不是看幾個聊天結果就上線。</dd>
+          </dl>
+          <p class="intro-footnote">題目與語料由 AI 產生且皆為虛構；真實模型結果為單次執行，不可推廣。原始碼整理中。</p>
+        </div>
+      </div>
     </div>
   </section>
 

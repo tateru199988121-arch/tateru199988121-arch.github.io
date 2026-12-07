@@ -59,6 +59,7 @@
         <a class="btn" href="#howto">本機離線試跑</a>
       </div>
       <nav class="toc-bar" aria-label="本頁目錄">
+        <a href="#intro">一分鐘介紹</a>
         <a href="#demo">示範</a>
         <a href="#howto">怎麼用</a>
         <a href="#features">功能</a>
@@ -67,6 +68,31 @@
         <a href="#challenges">難題與解法</a>
         <a href="#github">GitHub 連結</a>
       </nav>
+    </div>
+  </section>
+
+  <!-- 一分鐘介紹 -->
+  <section id="intro" class="intro-section" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="intro-head">
+          <p class="intro-kicker">00 / ONE-MINUTE BRIEF</p>
+          <h2 id="intro-title">一分鐘介紹</h2>
+        </div>
+        <div class="intro-body">
+          <p class="intro-lead">讓採購、生管、產品線經理用自然語言查 BOM、庫存、在途採購與替代料，並試算缺料。</p>
+          <ol class="intro-points">
+            <li><span class="intro-idx" aria-hidden="true">01</span><span>LLM 只負責理解問題與選工具，數字一律由 Python 計算，避免模型算錯。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">02</span><span>權限在工具層先過濾：產品線帳號查別條產品線的資料會被直接拒絕，LLM 看不到權限外的資料。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">03</span><span>缺料試算可切換「只看現有庫存」或「納入在途與替代料」，範例中從最多 53 台變成可做 100 台。</span></li>
+          </ol>
+          <dl class="intro-impact">
+            <dt>對企業的意義</dt>
+            <dd>把要翻多張報表、請工程師寫查詢的事，變成一句話問得到、而且不會越權。</dd>
+          </dl>
+          <p class="intro-footnote">離線示範模式＋自產範例資料，非正式上線系統。</p>
+        </div>
+      </div>
     </div>
   </section>
 

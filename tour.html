@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品導覽｜游覺輝 Tateru Yu</title>
+<meta name="description" content="每個作品一分鐘看懂：做什麼、怎麼設計、對企業的意義。涵蓋 AI 需求評估助理、AI 家電客服、PartPilot、SOP 檢索評測台、會議待辦抽取工具與費用報銷稽核工具。">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tour-page">
+<a class="skip" href="#tour-list">跳到作品列表</a>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">TY</span>
+      <span>游覺輝</span>
+      <span class="brand-en">Tateru Yu</span>
+    </a>
+    <div class="nav-right">
+      <nav aria-label="頁面導覽">
+        <a href="index.html">首頁</a>
+        <a href="tour.html" aria-current="page">作品導覽</a>
+        <a href="index.html#featured">主打作品</a>
+        <a href="index.html#contact">聯絡</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <header class="tour-header">
+    <div class="wrap">
+      <div class="tour-header-grid">
+        <div>
+          <p class="tour-kicker">PORTFOLIO TOUR / 01–06</p>
+          <h1>作品導覽</h1>
+        </div>
+        <p class="tour-lead">每個作品一分鐘看懂：做什麼、怎麼設計、對企業的意義。點作品名進專頁，點「一分鐘介紹」直接跳到介紹段落。</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="tour-section" aria-label="六個主打作品導覽">
+    <div class="wrap">
+      <ol id="tour-list" class="tour-list">
+        <li class="tour-row">
+          <span class="tour-num" aria-hidden="true">01</span>
+          <div class="tour-main">
+            <h2><a href="projects/ai-intake.html">AI 需求評估助理</a></h2>
+            <p class="tour-summary">把業務單位提出的 AI 需求，追問成事實，再判定風險、會簽單位與優先順序，產出一頁式主管摘要。</p>
+            <p class="tour-footnote">示範原型，風險條件、內規與訪談皆為虛構資料，未上線。</p>
+          </div>
+          <nav class="tour-links" aria-label="AI 需求評估助理相關連結">
+            <a class="tour-link-primary" href="projects/ai-intake.html#intro">一分鐘介紹</a>
+            <a href="projects/ai-intake.html">作品專頁</a>
+            <a href="https://github.com/tateru199988121-arch/ai-intake-assistant">GitHub</a>
+            <a href="https://tateru199988121-arch.github.io/ai-intake-assistant/">線上展示</a>
+          </nav>
+        </li>
+
+        <li class="tour-row">
+          <span class="tour-num" aria-hidden="true">02</span>
+          <div class="tour-main">
+            <h2><a href="projects/appliance-cs.html">AI 家電客服（兩端 agent）</a></h2>
+            <p class="tour-summary">冷氣客服的兩端示範：顧客端用對話追問、自助排解與急件轉人工；客服端由 AI 起草回覆。</p>
+            <p class="tour-footnote">品牌、知識庫與案件皆為虛構資料，僅在本機執行。</p>
+          </div>
+          <nav class="tour-links" aria-label="AI 家電客服相關連結">
+            <a class="tour-link-primary" href="projects/appliance-cs.html#intro">一分鐘介紹</a>
+            <a href="projects/appliance-cs.html">作品專頁</a>
+            <a href="https://github.com/tateru199988121-arch/appliance-cs-agent">GitHub</a>
+            <a href="projects/appliance-cs.html#howto">本機離線試跑</a>
+          </nav>
+        </li>
+
+        <li class="tour-row">
+          <span class="tour-num" aria-hidden="true">03</span>
+          <div class="tour-main">
+            <h2><a href="projects/partpilot.html">PartPilot：料件智慧問答</a></h2>
+            <p class="tour-summary">讓採購、生管、產品線經理用自然語言查 BOM、庫存、在途採購與替代料，並試算缺料。</p>
+            <p class="tour-footnote">離線示範模式＋自產範例資料，非正式上線系統。</p>
+          </div>
+          <nav class="tour-links" aria-label="PartPilot 相關連結">
+            <a class="tour-link-primary" href="projects/partpilot.html#intro">一分鐘介紹</a>
+            <a href="projects/partpilot.html">作品專頁</a>
+            <a href="https://github.com/tateru199988121-arch/partpilot">GitHub</a>
+            <a href="projects/partpilot.html#howto">本機離線試跑</a>
+          </nav>
+        </li>
+
+        <li class="tour-row">
+          <span class="tour-num" aria-hidden="true">04</span>
+          <div class="tour-main">
+            <h2><a href="projects/sop-rag-eval.html">SOP 檢索評測台</a></h2>
+            <p class="tour-summary">用同一組 12 份虛構設備 SOP 與 40 題評測題，客觀比較三種檢索方式，而不是靠體感挑設定。</p>
+            <p class="tour-footnote">題目與語料由 AI 產生且皆為虛構；真實模型結果為單次執行，不可推廣。原始碼整理中。</p>
+          </div>
+          <nav class="tour-links" aria-label="SOP 檢索評測台相關連結">
+            <a class="tour-link-primary" href="projects/sop-rag-eval.html#intro">一分鐘介紹</a>
+            <a href="projects/sop-rag-eval.html">作品專頁</a>
+          </nav>
+        </li>
+
+        <li class="tour-row">
+          <span class="tour-num" aria-hidden="true">05</span>
+          <div class="tour-main">
+            <h2><a href="projects/meeting-actions.html">會議待辦抽取工具</a></h2>
+            <p class="tour-summary">把自由格式的中文會議紀錄，整理成「誰、做什麼、什麼時候交」的待辦清單，並依負責人統計逾期與 7 天內到期。</p>
+            <p class="tour-footnote">限時 2 小時模擬上機考練習（75 分鐘完成），非正式上線系統。</p>
+          </div>
+          <nav class="tour-links" aria-label="會議待辦抽取工具相關連結">
+            <a class="tour-link-primary" href="projects/meeting-actions.html#intro">一分鐘介紹</a>
+            <a href="projects/meeting-actions.html">作品專頁</a>
+            <a href="https://github.com/tateru199988121-arch/meeting-actions-extractor">GitHub</a>
+          </nav>
+        </li>
+
+        <li class="tour-row">
+          <span class="tour-num" aria-hidden="true">06</span>
+          <div class="tour-main">
+            <h2><a href="projects/expense-audit.html">費用報銷稽核工具</a></h2>
+            <p class="tour-summary">把報銷申請、員工、匯率三份檔案對起來去重，用 AI 分類費用，換算新台幣後找出違規項目。</p>
+            <p class="tour-footnote">限時 2 小時模擬上機考練習，非正式上線系統。</p>
+          </div>
+          <nav class="tour-links" aria-label="費用報銷稽核工具相關連結">
+            <a class="tour-link-primary" href="projects/expense-audit.html#intro">一分鐘介紹</a>
+            <a href="projects/expense-audit.html">作品專頁</a>
+            <a href="https://github.com/tateru199988121-arch/expense-audit">GitHub</a>
+          </nav>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer tour-footer">
+  <div class="wrap footer-inner">
+    <p class="tour-footer-note">程式多由 AI 產生；我負責需求、架構、測試設計，並審查每一次改動。</p>
+    <span><a href="index.html">回首頁</a></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

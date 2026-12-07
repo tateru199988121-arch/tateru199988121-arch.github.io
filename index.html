@@ -4,166 +4,558 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>游覺輝 Tateru Yu｜AI 應用工程師</title>
-<meta name="description" content="游覺輝：半導體設備工程背景，用多 AI 協作把需求做成可測試、可驗收的 LLM 工具。作品：PartPilot、會議待辦抽取、費用報銷稽核、NQ 交易紀律日誌、麻將有帳。">
+<meta name="description" content="游覺輝：用多 AI 協作把需求做成可測試、可驗收的 LLM 工具與檢索評測系統。主打作品：AI 需求評估助理、AI 家電客服（兩端 agent）、PartPilot、SOP 檢索評測台、會議待辦抽取工具、費用報銷稽核工具。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="游覺輝 Tateru Yu｜AI 應用工程師">
-<meta property="og:description" content="半導體設備工程背景，用多 AI 協作把需求做成可測試、可驗收的 LLM 工具。">
+<meta property="og:description" content="用多 AI 協作把需求做成可測試、可驗收的 LLM 工具與檢索評測系統。">
 <meta property="og:url" content="https://tateru199988121-arch.github.io/">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#works">跳到作品</a>
+<a class="skip" href="#featured">跳到主打作品</a>
+
 <header class="site-nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">游覺輝</a>
-    <nav aria-label="頁面導覽">
-      <a href="#works">作品</a>
-      <a href="#method">做法</a>
-      <a href="#skills">技能</a>
-      <a href="#contact">聯絡</a>
-    </nav>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">TY</span>
+      <span>游覺輝</span>
+      <span class="brand-en">Tateru Yu</span>
+    </a>
+    <div class="nav-right">
+      <nav aria-label="頁面導覽">
+        <a href="#featured">主打作品</a>
+        <a href="#other-works">其他作品</a>
+        <a href="#method">做法</a>
+        <a href="#skills">技能</a>
+        <a href="#experience">經歷</a>
+        <a href="#contact">聯絡</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+    </div>
   </div>
 </header>
 
 <main id="top">
+  <!-- 定位 -->
   <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">AI 應用工程師／AI Agent 工程師</p>
+        <h1 id="hero-title">游覺輝<span class="en">Tateru Yu</span></h1>
+        <p class="lead">用多 AI 協作把需求做成可測試、可離線重現、可驗收的 LLM 工具與檢索評測系統。</p>
+        <ul class="hero-meta" aria-label="基本資訊">
+          <li>新北市</li>
+          <li>求職方向：AI 應用／Agent 工程</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="#featured">看主打作品</a>
+          <a class="btn" href="resume.pdf">履歷 PDF</a>
+          <a class="btn" href="https://github.com/tateru199988121-arch">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/%E8%A6%BA%E8%BC%9D-%E6%B8%B8-8871b5451/">LinkedIn</a>
+          <button type="button" class="btn copy-email" data-email="tateru199988121@gmail.com" aria-label="複製 Email 地址">tateru199988121@gmail.com　複製</button>
+        </div>
+      </div>
+
+      <aside class="dossier" aria-label="一分鐘速覽">
+        <div class="dossier-head">
+          <span class="dossier-label">Recruiter Snapshot</span>
+          <span class="dossier-tag">1 分鐘速覽</span>
+        </div>
+        <ul class="dossier-list">
+          <li>
+            <span class="dossier-k">工程核心原則</span>
+            <span class="dossier-v">算數、規則、權限交給確定性程式；LLM 專責理解語言、挑選工具與整理回覆。</span>
+          </li>
+          <li>
+            <span class="dossier-k">主打方向</span>
+            <span class="dossier-v">AI 需求評估助理、AI 家電客服兩端 Agent、料件權限問答 Agent、SOP 混合檢索評測台、會議待辦抽取、報銷稽核管線。</span>
+          </li>
+          <li>
+            <span class="dossier-k">協作與驗收方式</span>
+            <span class="dossier-v">Claude Code 拆任務與驗收，Codex／Gemini 實作；先寫測試，另開全新 AI 做兩次獨立驗收。</span>
+          </li>
+          <li>
+            <span class="dossier-k">誠實分工</span>
+            <span class="dossier-v">程式主要由 AI 產生；本人負責需求判斷、測試設計、審查與驗證。</span>
+          </li>
+        </ul>
+        <div class="dossier-foot">
+          所有主打作品皆附離線示範或 mock 模式，沒有外部 API 金鑰也能在本機重現驗證。
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 關於我 -->
+  <section id="about" class="section" aria-labelledby="about-title">
     <div class="wrap">
-      <p class="eyebrow">AI 應用工程師／AI Agent 工程師</p>
-      <h1 id="hero-title">游覺輝 <span class="en">Tateru Yu</span></h1>
-      <p class="lead">半導體設備工程背景，用多 AI 協作把需求做成可測試、可驗收的 LLM 工具。</p>
-      <p class="loc">新北市</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/tateru199988121-arch">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/%E8%A6%BA%E8%BC%9D-%E6%B8%B8-8871b5451/">LinkedIn</a>
-        <button type="button" class="btn copy-email" data-email="tateru199988121@gmail.com" aria-label="複製 Email 地址">tateru199988121@gmail.com　複製</button>
-        <a class="btn" href="resume.pdf">履歷 PDF</a>
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 / About</p>
+          <h2 id="about-title">關於我</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-prose">
+          <p>我是國立東華大學物理系畢業。</p>
+          <p>過去一年，我以多 AI 協作開發，完成多個個人 Web 應用、公開的 LLM 工程工具與檢索評測台。我希望把這份興趣變成職業，投入 AI 應用工程，把製造現場與工作流程裡反覆出現的問題做成可用、可檢查的工具。</p>
+          <p>對我來說，AI 應用最難的不是接通 API，而是怎麼在 AI 會算錯、格式會飄、額度會用完的現實條件下，靠介面抽象、權限邊界、自動測試與可核對的評測紀錄，讓工具真的可靠。</p>
+        </div>
+        <div class="honest-box">
+          <h3>關於 AI 協作的誠實說明</h3>
+          <p><strong>程式主要由 AI 產生，本人負責需求判斷、測試設計、審查與驗證。</strong></p>
+          <p>站內所有作品皆為個人練習、模擬上機考題或展示用途，均以自產範例或虛構資料實測，並非已上線給企業使用的正式系統。</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="about" class="section" aria-labelledby="about-title">
-    <div class="wrap narrow">
-      <h2 id="about-title">關於我</h2>
-      <p>我是國立東華大學物理系畢業，現任南亞科技薄膜設備工程師，負責 DRAM 製程薄膜設備的日常維護與異常處理。</p>
-      <p>下班後都在用 AI 做東西：過去一年以 AI 工具協作開發，完成多個上線的 Web 應用與 3 個公開的 LLM 作品。我希望把這份興趣變成職業，投入 AI 應用工程，把製造現場的問題做成可用、可檢查的工具。</p>
-      <p class="honest">程式主要由 AI 產生，我負責需求、測試、審查與驗證。</p>
+  <!-- 主打作品 -->
+  <section id="featured" class="section alt" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 / Featured Works</p>
+          <h2 id="featured-title">主打作品</h2>
+          <p class="section-sub">六個聚焦 LLM 工程實作與評測的作品，每頁皆附示範、操作步驟、人機分工與難題解法。</p>
+        </div>
+      </div>
+
+      <p class="notice-bar">說明：下列測試分數皆為 AI 評審自寫的隱藏測試結果，非正式成績；展示皆於範例或虛構資料實測，非正式企業上線系統。</p>
+
+      <div class="featured-grid">
+        <!-- 1. AI 需求評估助理 -->
+        <article class="featured-card">
+          <a class="featured-media" href="projects/ai-intake.html" aria-label="查看 AI 需求評估助理作品專頁">
+            <img src="assets/ai-intake/01.png" alt="AI 需求評估助理首頁輸入需求標題與痛點或一鍵帶入虛構範例畫面" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top">
+                <span>AI-INTAKE / DEMO 01</span>
+                <span>瀏覽器離線展示</span>
+              </div>
+              <div class="media-placeholder-body">
+                <strong>AI 導入前期評估、內規問答與訪談排序</strong>
+                確定性規則引擎 · 9 項必填事實追問 · 線上免安裝展示
+              </div>
+              <div class="media-placeholder-path">assets/ai-intake/01.png</div>
+            </div>
+          </a>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="featured-num">FEATURED 01</span>
+              <span class="pill-status accent">線上展示可操作</span>
+            </div>
+            <h3><a href="projects/ai-intake.html">AI 需求評估助理（ai-intake-assistant）</a></h3>
+            <p class="featured-one">給規劃 AI 導入的業務單位與評估窗口：將單一痛點或訪談逐字稿整理成風險分級、阻擋條件、會簽部門、合規檢查清單、工時效益試算與導入優先順序。</p>
+            <ul class="featured-points">
+              <li>確定性規則決定風險、阻擋（<code>B1</code>）、會簽與象限排序，缺資料明示「資訊不足」不臆測。</li>
+              <li>含單案 9 項事實在線追問、10 條虛構內規關鍵字問答與訪談風險 × 月省時數矩陣。</li>
+              <li>核心規則移植為純 JS 線上離線展示（不含 AI），並以對照測試驗證與 Python 一致。</li>
+            </ul>
+            <p class="tags"><span>Python</span><span>規則引擎</span><span>BM25</span><span>JavaScript 移植</span><span>離線展示</span></p>
+            <div class="featured-foot">
+              <a class="link-primary" href="projects/ai-intake.html">看完整專頁 →</a>
+              <a class="link-secondary" href="https://tateru199988121-arch.github.io/ai-intake-assistant/">線上展示</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. AI 家電客服（兩端 agent） -->
+        <article class="featured-card">
+          <a class="featured-media" href="projects/appliance-cs.html" aria-label="查看 AI 家電客服（兩端 agent）作品專頁">
+            <img src="assets/appliance-cs/05.jpg" alt="客服工作台同一案的 AI 草稿（固定流程・建議）與讓 AI 選工具（agent 試驗）雙按鈕及產出草稿畫面" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top">
+                <span>APPLIANCE-CS / DEMO 05</span>
+                <span>兩端 AGENT · 雙策略</span>
+              </div>
+              <div class="media-placeholder-body">
+                <strong>顧客端追問攔截 × 客服工作台雙按鈕草稿</strong>
+                安全閘門 · 固定流程與 agent 消融對照 · AI 處理過程面板
+              </div>
+              <div class="media-placeholder-path">assets/appliance-cs/05.jpg</div>
+            </div>
+          </a>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="featured-num">FEATURED 02</span>
+              <span class="pill-status accent">本機離線可重現</span>
+            </div>
+            <h3><a href="projects/appliance-cs.html">AI 家電客服（兩端 agent）</a></h3>
+            <p class="featured-one">冷氣客服示範網站（虛構資料）：顧客端對話追問、安全檢查與急件轉人工；客服工作台並存「固定流程（建議）」與「agent 試驗」雙按鈕，並可展開 AI 處理過程核對。</p>
+            <ul class="featured-points">
+              <li>程式把關急件安全閘門、保固期限計算、資料權限隔離與對外公開引用（<code>citable_ids</code>）。</li>
+              <li>消融對照（非盲測、小樣本單次）顯示固定流程較模型選工具少約六成 token（61.47%／60.04%）且更快，故客服預設固定流程。</li>
+              <li>附不需網路的離線決策表與真實模型盲測／消融評測紀錄（本機示範，無登入）。</li>
+            </ul>
+            <p class="tags"><span>Python</span><span>兩端 Agent</span><span>安全閘門</span><span>BM25</span><span>消融評測</span></p>
+            <div class="featured-foot">
+              <a class="link-primary" href="projects/appliance-cs.html">看完整專頁 →</a>
+              <a class="link-secondary" href="https://github.com/tateru199988121-arch/appliance-cs-agent">GitHub: appliance-cs-agent</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. PartPilot -->
+        <article class="featured-card">
+          <a class="featured-media" href="projects/partpilot.html" aria-label="查看 PartPilot 作品專頁">
+            <img src="assets/partpilot/02.png" alt="PartPilot 輸入 SA100101 的 BOM 展開 1 台需 5 種原料與用量畫面" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top">
+                <span>PARTPILOT / DEMO 02</span>
+                <span>LLM_MODE=demo</span>
+              </div>
+              <div class="media-placeholder-body">
+                <strong>自然語言查 BOM、缺料試算與權限攔截</strong>
+                12 個受控查詢工具 · 5 種角色權限 · 工具層先過濾資料
+              </div>
+              <div class="media-placeholder-path">assets/partpilot/02.png</div>
+            </div>
+          </a>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="featured-num">FEATURED 03</span>
+              <span class="pill-status accent">離線 Demo 可重現</span>
+            </div>
+            <h3><a href="projects/partpilot.html">PartPilot｜製造業料件智慧問答助理</a></h3>
+            <p class="featured-one">給製造業採購、生管、產品線經理與零件工程師：用自然語言查 BOM、庫存、在途採購、替代料與缺料試算，並嚴守角色與廠區權限。</p>
+            <ul class="featured-points">
+              <li>LLM 只負責理解問題與選工具，所有數字由固定規則的 Python 引擎計算。</li>
+              <li>權限過濾與敏感欄位遮罩在工具層完成，LLM 看不到越權資料。</li>
+              <li>含離線示範模式（不呼叫外部 LLM）與 Docker 一鍵啟動。</li>
+            </ul>
+            <p class="tags"><span>Python</span><span>Tool Calling</span><span>Agent Loop</span><span>權限過濾</span><span>Docker</span></p>
+            <div class="featured-foot">
+              <a class="link-primary" href="projects/partpilot.html">看完整專頁 →</a>
+              <a class="link-secondary" href="https://github.com/tateru199988121-arch/partpilot">GitHub: partpilot</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. SOP 檢索評測台 -->
+        <article class="featured-card">
+          <a class="featured-media" href="projects/sop-rag-eval.html" aria-label="查看 SOP 檢索評測台作品專頁">
+            <img src="assets/sop-rag-eval/01.png" alt="SOP 檢索評測台比較 BM25、Gemini 向量與 RRF 混合檢索畫面" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top">
+                <span>SOP-RAG-EVAL / DEMO 01</span>
+                <span>BM25 · VECTOR · RRF</span>
+              </div>
+              <div class="media-placeholder-body">
+                <strong>SOP 混合檢索與生成評測台</strong>
+                12 份虛構 SOP · 32 可答 + 8 不可答題 · 檢索與生成分開計分
+              </div>
+              <div class="media-placeholder-path">assets/sop-rag-eval/01.png</div>
+            </div>
+          </a>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="featured-num">FEATURED 04</span>
+              <span class="pill-status amber">原始碼整理中</span>
+            </div>
+            <h3><a href="projects/sop-rag-eval.html">SOP 檢索評測台（sop-rag-eval）</a></h3>
+            <p class="featured-one">給需要挑選檢索設定的工程師：用同一組虛構設備 SOP 題庫客觀比較 BM25、Gemini 向量與 RRF 混合檢索，並將檢索與生成分開計分。</p>
+            <ul class="featured-points">
+              <li>正解標記「文件名稱＋原文片段」，不綁定切塊編號，方便跨切塊與策略比較。</li>
+              <li>含 FastAPI、CLI、MCP 介面、磁碟向量快取與額度耗盡時的離線雜湊向量備援。</li>
+              <li>完整留存逐題 trace、95% bootstrap CI 與 McNemar 檢定，誠實呈現樣本限制。</li>
+            </ul>
+            <p class="tags"><span>Python</span><span>FastAPI</span><span>BM25 / RRF</span><span>Gemini Embeddings</span><span>MCP</span></p>
+            <div class="featured-foot">
+              <a class="link-primary" href="projects/sop-rag-eval.html">看完整專頁 →</a>
+              <span class="status-muted">原始碼整理中</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 會議待辦抽取工具 -->
+        <article class="featured-card">
+          <a class="featured-media" href="projects/meeting-actions.html" aria-label="查看會議待辦抽取工具作品專頁">
+            <img src="assets/meeting-actions/01.png" alt="會議待辦抽取工具從中文會議紀錄抽取負責人與期限示範畫面" data-asset-preview>
+            <div class="media-placeholder" aria-hidden="true">
+              <div class="media-placeholder-top">
+                <span>MEETING-ACTIONS / DEMO 01</span>
+                <span>CLI + HTTP API</span>
+              </div>
+              <div class="media-placeholder-body">
+                <strong>中文會議待辦抽取與逾期統計</strong>
+                JSON 嚴格驗證重試 · 程式換算相對期限 · 快取與並行抽取
+              </div>
+              <div class="media-placeholder-path">assets/meeting-actions/01.png</div>
+            </div>
+          </a>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="featured-num">FEATURED 05</span>
+              <span class="pill-status">限時 2 小時模擬考（75 分鐘完成）</span>
+            </div>
+            <h3><a href="projects/meeting-actions.html">會議待辦抽取工具</a></h3>
+            <p class="featured-one">用 LLM 從自由格式的中文會議紀錄抽出待辦事項（負責人、內容、期限、優先度），提供 CLI、HTTP API 與簡易網頁，並依負責人統計逾期工作。</p>
+            <ul class="featured-points">
+              <li>不信任 LLM 輸出：嚴格驗證 JSON，錯就重試；「下週五」等相對期限由程式換算。</li>
+              <li>含結果快取、並行抽取（<code>--workers</code>）、token 用量紀錄與 <code>diff</code> 比對。</li>
+              <li>157 項隱藏測試通過 156 項（AI 評審的隱藏測試，非正式成績）；自帶 268 項測試全過。</li>
+            </ul>
+            <p class="tags"><span>Python</span><span>pytest</span><span>LLM API</span><span>HTTP API</span><span>CLI</span></p>
+            <div class="featured-foot">
+              <a class="link-primary" href="projects/meeting-actions.html">看完整專頁 →</a>
+              <a class="link-secondary" href="https://github.com/tateru199988121-arch/meeting-actions-extractor">GitHub: meeting-actions-extractor</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. 費用報銷稽核工具 -->
+        <article class="featured-card">
+          <a class="featured-media" href="projects/expense-audit.html" aria-label="查看費用報銷稽核工具作品專頁">
+            <div class="terminal-preview" role="img" aria-label="費用報銷稽核工具終端機真實指令與輸出預覽">
+              <div class="term-chrome">
+                <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>expense CLI · mock 模式真實輸出</span>
+              </div>
+              <div class="term-cmd">$ .venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv</div>
+              <pre class="term-out">{"expenses":{"total_lines":24,"blank_lines":1,"records":23,"effective":10,"rejected":[{"line":5,"claim_id":"C0005","errors":["SUBMITTED_BEFORE_SPENT"]},...]}}</pre>
+              <div class="term-cmd">$ EXPENSE_LLM=mock ... -m expense categorize ... --out /tmp/categories.jsonl</div>
+              <pre class="term-out">{"effective":10,"rejected":13,"llm":8,"fallback":2,"needs_review":3,"llm_calls":16}</pre>
+              <div class="term-note">串流去重：100 萬行記憶體 1,453 MB → 117 MB</div>
+            </div>
+          </a>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="featured-num">FEATURED 06</span>
+              <span class="pill-status">CLI + HTTP API（無畫面）</span>
+            </div>
+            <h3><a href="projects/expense-audit.html">費用報銷稽核工具</a></h3>
+            <p class="featured-one">驗證並去重申請、員工、匯率三份報銷匯出檔，用 LLM 分類費用並於失敗時自動降級為規則判斷，換算新台幣後稽核違規並提供冪等 HTTP API。</p>
+            <ul class="featured-points">
+              <li>處理全形半形混用、跨時區換日（<code>tzdata</code>）與改版重送去重。</li>
+              <li>串流去重將 100 萬行記憶體從 1,453 MB 降至 117 MB。</li>
+              <li>261 項隱藏測試全數通過（AI 評審的隱藏測試，非正式成績）；自帶 378 項測試全過。</li>
+            </ul>
+            <p class="tags"><span>Python</span><span>pytest</span><span>LLM API</span><span>資料清理</span><span>串流去重</span></p>
+            <div class="featured-foot">
+              <a class="link-primary" href="projects/expense-audit.html">看完整專頁 →</a>
+              <a class="link-secondary" href="https://github.com/tateru199988121-arch/expense-audit">GitHub: expense-audit</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="works" class="section alt" aria-labelledby="works-title">
+  <!-- 其他作品 -->
+  <section id="other-works" class="section" aria-labelledby="other-title">
     <div class="wrap">
-      <h2 id="works-title">作品</h2>
-      <p class="sub">文中的分數都是 AI 評審的隱藏測試，非正式成績。</p>
-      <div class="cards">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03 / Other Works</p>
+          <h2 id="other-title">其他作品與原型</h2>
+          <p class="section-sub">除了六個主打 LLM 工程專案，也包含個人 Web 應用、交易工具與整理中的原型。</p>
+        </div>
+      </div>
 
-        <article class="card">
-          <h3>PartPilot</h3>
-          <p class="one">LLM 料件智慧問答 Agent：用自然語言依角色權限查 BOM、庫存、在途與替代料，並試算缺料。</p>
-          <ul>
-            <li>LLM 只負責理解問題與選工具，所有數字由 Python 引擎計算。</li>
-            <li>權限在工具層先過濾，LLM 看不到權限外的資料。</li>
-            <li>提供 CLI、網頁與 Docker 一鍵啟動，另有不需 API key 的 demo 模式。</li>
-          </ul>
-          <p class="tags"><span>Python</span><span>tool calling</span><span>Agent loop</span><span>Docker</span></p>
-          <a class="repo" href="https://github.com/tateru199988121-arch/partpilot">GitHub：partpilot</a>
-        </article>
-
-        <article class="card">
-          <h3>會議待辦抽取工具</h3>
-          <p class="one">用 LLM 從中文會議紀錄抽出待辦、負責人與期限，提供 CLI 與 HTTP API。</p>
-          <ul>
-            <li>LLM 輸出不信任：嚴格驗證 JSON，格式錯就重試；「下週五」這類相對期限由程式換算。</li>
-            <li>含結果快取與並行處理，LLM 包成單一介面，測試用 mock 不需金鑰。</li>
-            <li>157 項隱藏測試通過 156 項（AI 評審的隱藏測試，非正式成績）。</li>
-          </ul>
-          <p class="tags"><span>Python</span><span>pytest</span><span>LLM API</span><span>HTTP API</span></p>
-          <a class="repo" href="https://github.com/tateru199988121-arch/meeting-actions-extractor">GitHub：meeting-actions-extractor</a>
-        </article>
-
-        <article class="card">
-          <h3>費用報銷稽核工具</h3>
-          <p class="one">驗證並去重三份報銷匯出檔，用 LLM 分類費用，換算匯率後找出違規。</p>
-          <ul>
-            <li>LLM 分類失敗時重試，最後改用規則判斷，每筆標明來源。</li>
-            <li>改成串流去重，大檔處理記憶體從 1,453 MB 降到 117 MB。</li>
-            <li>261 項隱藏測試全數通過（AI 評審的隱藏測試，非正式成績）。</li>
-          </ul>
-          <p class="tags"><span>Python</span><span>pytest</span><span>LLM API</span><span>資料清理</span></p>
-          <a class="repo" href="https://github.com/tateru199988121-arch/expense-audit">GitHub：expense-audit</a>
-        </article>
-
-        <article class="card">
-          <h3>NQ 交易紀律日誌</h3>
-          <p class="one">記錄交易前檢查、進出場計畫、實際損益與交易後復盤的個人日誌網站。</p>
+      <div class="other-grid">
+        <article class="other-card">
+          <div class="other-top">
+            <h3>NQ 交易紀律日誌</h3>
+            <span class="pill-status">Web 應用</span>
+          </div>
+          <p>記錄交易前檢查、進出場計畫、實際損益與交易後復盤的個人日誌網站。</p>
           <ul>
             <li>提供 6 個 WebMCP 工具，讓 AI 查詢與建立紀錄。</li>
-            <li>四組可編輯的交易策略、交易補登與修改、月曆統計，以及觀看／編輯協作者管理。</li>
+            <li>四組可編輯的交易策略、補登與修改、月曆統計，以及觀看／編輯協作者管理。</li>
           </ul>
           <p class="tags"><span>React</span><span>TypeScript</span><span>Cloudflare Workers／D1</span><span>WebMCP</span></p>
-          <a class="repo" href="https://github.com/tateru199988121-arch/nq-entry-journal">GitHub：nq-entry-journal</a>
+          <div class="other-links">
+            <a class="link-primary" href="https://github.com/tateru199988121-arch/nq-entry-journal">GitHub: nq-entry-journal</a>
+          </div>
         </article>
 
-        <article class="card">
-          <h3>麻將有帳</h3>
-          <p class="one">家人共用的麻將記帳網站，記錄每日輸贏並統計。</p>
+        <article class="other-card">
+          <div class="other-top">
+            <h3>麻將有帳</h3>
+            <span class="pill-status">Web 應用</span>
+          </div>
+          <p>家人共用的麻將記帳網站，記錄每日輸贏並統計。</p>
           <ul>
             <li>家庭編輯碼登入與 HMAC 簽章工作階段。</li>
-            <li>資料版本衝突檢查，避免多人同時更新互相覆蓋；保留修改歷程。</li>
-            <li>單日唯讀分享連結，讓朋友查看結果。</li>
+            <li>資料版本衝突檢查避免覆蓋並保留修改歷程；提供單日唯讀分享連結。</li>
           </ul>
           <p class="tags"><span>React</span><span>TypeScript</span><span>Cloudflare Workers／D1</span></p>
-          <a class="repo" href="https://github.com/tateru199988121-arch/mahjong-ledger-family">GitHub：mahjong-ledger-family</a>
+          <div class="other-links">
+            <a class="link-primary" href="https://github.com/tateru199988121-arch/mahjong-ledger-family">GitHub: mahjong-ledger-family</a>
+          </div>
         </article>
 
+        <article class="other-card">
+          <div class="other-top">
+            <h3>MNQ ATM Core Pine 回測策略</h3>
+            <span class="pill-status">本人撰寫</span>
+          </div>
+          <p>本人撰寫的 TradingView Pine Script 回測策略程式碼，用於整理進出場規則與參數研究（不宣稱任何交易績效）。</p>
+          <p class="tags"><span>Pine Script</span><span>TradingView</span><span>規則回測</span></p>
+          <div class="other-links">
+            <a class="link-primary" href="https://github.com/tateru199988121-arch/mnq-atm-core-tradingview">GitHub: mnq-atm-core-tradingview</a>
+          </div>
+        </article>
+
+        <article class="other-card">
+          <div class="other-top">
+            <h3>海可愛工作室網站</h3>
+            <span class="pill-status">Manus 協作</span>
+          </div>
+          <p>擔任海可愛工作室專案經理期間，用 Manus 協作製作的工作室對外網站，用於介紹體驗營與展覽活動。</p>
+          <p class="tags"><span>Manus 協作</span><span>活動網站</span></p>
+          <div class="other-links">
+            <a class="link-primary" href="https://sea-able-ai.com/">前往網站</a>
+            <a class="link-secondary" href="https://github.com/tateru199988121-arch/sea-able-ai">GitHub: sea-able-ai</a>
+          </div>
+        </article>
+
+        <article class="other-card">
+          <div class="other-top">
+            <h3>空耳練歌室（Chrome 擴充功能）</h3>
+            <span class="pill-status">Chrome 擴充功能</span>
+          </div>
+          <p>在 YouTube 旁的側欄把日文、韓文歌詞轉成中文空耳，跟著播放時間逐字變色；轉換全部在使用者瀏覽器完成，沒有自建伺服器。</p>
+          <p class="tags"><span>Chrome 擴充功能</span><span>YouTube 側欄</span><span>純瀏覽器轉換</span></p>
+          <div class="other-links">
+            <a class="link-primary" href="https://github.com/tateru199988121-arch/kusomimi">GitHub: kusomimi</a>
+          </div>
+        </article>
+
+        <article class="other-card">
+          <div class="other-top">
+            <h3>客服流程輔助工具</h3>
+            <span class="pill-status amber">原型・未公開</span>
+          </div>
+          <p>顧客先用對話描述問題，系統分辨急件並查詢知識庫；客服人員拿到附引用來源的 AI 回覆草稿，確認後再使用。目的是減少查資料和打字的時間。</p>
+          <p class="tags"><span>急件辨識</span><span>知識庫引用</span><span>人審草稿</span></p>
+          <div class="other-links">
+            <span class="status-muted">原型階段，未公開</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="method" class="section" aria-labelledby="method-title">
+  <!-- 做法 -->
+  <section id="method" class="section alt" aria-labelledby="method-title">
     <div class="wrap">
-      <h2 id="method-title">我的做法：多 AI 協作開發</h2>
-      <p class="sub">我自己設計的流程：先定義需求與完成條件，由 AI 分工實作，再親自審查與驗證。</p>
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04 / Workflow</p>
+          <h2 id="method-title">我的做法：多 AI 協作開發</h2>
+          <p class="section-sub">先定義需求與完成條件，把任務切小並寫下測試，再交由不同 AI 分工實作與獨立驗收。</p>
+        </div>
+      </div>
+
       <ol class="flow">
-        <li><span class="who">Claude</span><strong>主管拆任務</strong><span>定完成條件、最後驗收</span></li>
-        <li><span class="who">Codex／Grok</span><strong>員工實作</strong><span>依任務單寫程式與文件</span></li>
-        <li><span class="who">測試</span><strong>先寫測試</strong><span>紅燈 → 綠燈 → 重構</span></li>
-        <li><span class="who">Hook</span><strong>擋下沒過的 commit</strong><span>測試沒過就不能提交</span></li>
-        <li><span class="who">驗收</span><strong>兩次獨立驗收</strong><span>另開全新 AI 對話照 README 從零執行</span></li>
+        <li>
+          <span class="flow-step">01</span>
+          <span class="who">Claude Code</span>
+          <strong>拆任務與驗收</strong>
+          <p>拆解需求、定義介面與完成條件、寫任務單，最後把關審查與驗收。</p>
+        </li>
+        <li>
+          <span class="flow-step">02</span>
+          <span class="who">Codex／Gemini</span>
+          <strong>依單實作</strong>
+          <p>依任務單實作程式與文件；早期作品當時使用 Codex／Grok 協作，依專案紀錄保留原貌。</p>
+        </li>
+        <li>
+          <span class="flow-step">03</span>
+          <span class="who">測試先行</span>
+          <strong>紅燈 → 綠燈 → 重構</strong>
+          <p>先寫測試鎖定邊界條件、權限與資料異常，所有改動必須讓測試通過。</p>
+        </li>
+        <li>
+          <span class="flow-step">04</span>
+          <span class="who">Git Hook</span>
+          <strong>擋下未過測試的提交</strong>
+          <p>透過自動化檢查機制，測試沒過就不能 commit，維持每一步可追溯。</p>
+        </li>
+        <li>
+          <span class="flow-step">05</span>
+          <span class="who">獨立驗收</span>
+          <strong>兩次從零挑錯</strong>
+          <p>另開全新 AI 對話，只看題目與 README 從零執行，抓到的問題先補紅燈測試再修。</p>
+        </li>
       </ol>
-      <p class="note">計算、規則、權限交給程式；LLM 只負責理解與組織語言。</p>
+
+      <div class="principle-banner">
+        <strong>設計原則：計算、規則、權限交給程式；LLM 只負責理解與組織語言。</strong>
+        <span>本人負責需求判斷、測試設計、審查與驗證。</span>
+      </div>
     </div>
   </section>
 
-  <section id="skills" class="section alt" aria-labelledby="skills-title">
+  <!-- 技能 -->
+  <section id="skills" class="section" aria-labelledby="skills-title">
     <div class="wrap">
-      <h2 id="skills-title">技能</h2>
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">05 / Skills</p>
+          <h2 id="skills-title">技能</h2>
+        </div>
+      </div>
+
       <div class="skill-groups">
-        <div>
+        <div class="skill-box">
           <h3>AI 協作開發</h3>
-          <p class="tags"><span>Claude Code</span><span>Codex CLI</span><span>Grok 多 AI 分工</span><span>任務單派工與驗收</span><span>Hook 自動化檢查</span></p>
+          <p class="tags">
+            <span>Claude Code</span>
+            <span>Codex CLI</span>
+            <span>Gemini</span>
+            <span>早期 Grok 協作</span>
+            <span>任務單派工與驗收</span>
+            <span>Hook 自動化檢查</span>
+          </p>
         </div>
-        <div>
-          <h3>LLM 應用</h3>
-          <p class="tags"><span>Anthropic／OpenAI API</span><span>tool calling</span><span>Agent loop</span><span>WebMCP</span><span>Prompt 設計</span></p>
+        <div class="skill-box">
+          <h3>LLM 與 RAG 應用</h3>
+          <p class="tags">
+            <span>Anthropic／OpenAI／Gemini API</span>
+            <span>Tool Calling</span>
+            <span>Agent Loop</span>
+            <span>BM25／向量／RRF 混合檢索</span>
+            <span>WebMCP／MCP</span>
+            <span>Prompt 設計與結構驗證</span>
+          </p>
         </div>
-        <div>
-          <h3>開發與測試</h3>
-          <p class="tags"><span>Python</span><span>pytest</span><span>Docker</span><span>TypeScript</span><span>React</span><span>Git</span><span>Cloudflare Workers／D1</span></p>
+        <div class="skill-box">
+          <h3>開發、測試與部署</h3>
+          <p class="tags">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>pytest</span>
+            <span>Docker</span>
+            <span>TypeScript</span>
+            <span>React</span>
+            <span>Pine Script</span>
+            <span>Git</span>
+            <span>Cloudflare Workers／D1</span>
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="experience" class="section" aria-labelledby="exp-title">
+  <!-- 經歷 -->
+  <section id="experience" class="section alt" aria-labelledby="exp-title">
     <div class="wrap narrow">
-      <h2 id="exp-title">經歷與學歷</h2>
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">06 / Experience</p>
+          <h2 id="exp-title">經歷與學歷</h2>
+        </div>
+      </div>
       <ol class="timeline">
         <li>
-          <p class="when">2026/11 – 至今</p>
+          <p class="when">2026/11 – 2026/12</p>
           <h3>南亞科技｜薄膜設備工程師</h3>
           <p>負責 DRAM 製程薄膜設備的日常維護與異常處理</p>
         </li>
@@ -180,32 +572,56 @@
     </div>
   </section>
 
-  <section id="contact" class="section alt" aria-labelledby="contact-title">
+  <!-- 聯絡 -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
     <div class="wrap narrow">
-      <h2 id="contact-title">聯絡</h2>
-      <p>正在找 AI 應用工程師、AI Agent 工程師的工作，歡迎來信。</p>
-      <ul class="contact">
-        <li><span>Email</span><a href="mailto:tateru199988121@gmail.com">tateru199988121@gmail.com</a></li>
-        <li><span>GitHub</span><a href="https://github.com/tateru199988121-arch">github.com/tateru199988121-arch</a></li>
-        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/%E8%A6%BA%E8%BC%9D-%E6%B8%B8-8871b5451/">LinkedIn 個人頁</a></li>
-      </ul>
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">07 / Contact</p>
+          <h2 id="contact-title">聯絡</h2>
+        </div>
+      </div>
+      <div class="contact-card">
+        <p>正在找 AI 應用工程師、AI Agent 工程師的工作，歡迎來信聊聊作品細節或面試機會。</p>
+        <ul class="contact">
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">Email</span>
+              <a href="mailto:tateru199988121@gmail.com">tateru199988121@gmail.com</a>
+            </div>
+            <button type="button" class="btn copy-email" data-email="tateru199988121@gmail.com" aria-label="複製 Email 地址">複製信箱</button>
+          </li>
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/tateru199988121-arch">github.com/tateru199988121-arch</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/%E8%A6%BA%E8%BC%9D-%E6%B8%B8-8871b5451/">LinkedIn 個人頁</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">履歷</span>
+              <a href="resume.pdf">下載履歷 PDF</a>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">© 2026 游覺輝 Tateru Yu</div>
+  <div class="wrap footer-inner">
+    <span>© 2026 游覺輝 Tateru Yu</span>
+    <span>純靜態網站 · GitHub Pages</span>
+  </div>
 </footer>
-<script>
-document.querySelectorAll('.copy-email').forEach(function(b){
-  var label=b.textContent;
-  b.addEventListener('click',function(){
-    var e=b.dataset.email;
-    function done(ok){b.textContent=ok?'已複製 ✓':e;setTimeout(function(){b.textContent=label},1800);}
-    if(navigator.clipboard){navigator.clipboard.writeText(e).then(function(){done(true)},function(){done(false)});}
-    else{done(false);}
-  });
-});
-</script>
+
+<script src="script.js"></script>
 </body>
 </html>

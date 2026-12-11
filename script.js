@@ -168,7 +168,7 @@
   var liveSyncEl = document.querySelector("[data-digest-live-sync]");
   var liveHeadlineEl = document.querySelector("[data-digest-live-headline]");
   if ((liveSyncEl || liveHeadlineEl) && window.fetch) {
-    fetch("https://tateru199988121-arch.github.io/ai-daily-digest/feed.json?t=" + Date.now(), {
+    fetch("https://aidailycast.com/feed.json?t=" + Date.now(), {
       cache: "no-store",
     })
       .then(function (resp) {

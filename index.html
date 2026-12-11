@@ -4,18 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>游覺輝 Tateru Yu｜AI 應用工程師</title>
-<meta name="description" content="游覺輝：用多 AI 協作把需求做成可測試、可驗收的 LLM 工具與檢索評測系統。主打作品：AI 需求評估助理、AI 家電客服（兩端 agent）、PartPilot、SOP 檢索評測台、會議待辦抽取工具、費用報銷稽核工具。">
+<meta name="description" content="游覺輝：用多 AI 協作把需求做成可測試、可驗收的 LLM 工具與自動化系統。主打作品：AI 每日日報（24/7 情報引擎與 4 國 Podcast）、AI 需求評估助理、AI 家電客服（兩端 agent）、PartPilot、SOP 檢索評測台、會議待辦抽取工具、費用報銷稽核工具。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="游覺輝 Tateru Yu｜AI 應用工程師">
-<meta property="og:description" content="用多 AI 協作把需求做成可測試、可驗收的 LLM 工具與檢索評測系統。">
+<meta property="og:description" content="用多 AI 協作把需求做成可測試、可驗收的 LLM 工具、自動化系統與檢索評測台。">
 <meta property="og:url" content="https://tateru199988121-arch.github.io/">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="fx-layer" aria-hidden="true">
+  <div class="fx-grid"></div>
+  <div class="fx-aurora"></div>
+  <div class="fx-spotlight"></div>
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+</div>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 <a class="skip" href="#featured">跳到主打作品</a>
 
 <header class="site-nav">
@@ -29,13 +36,15 @@
       <nav aria-label="頁面導覽">
         <a href="tour.html">作品導覽</a>
         <a href="#featured">主打作品</a>
+        <a href="#podcast">Podcast</a>
         <a href="#other-works">其他作品</a>
         <a href="#method">做法</a>
         <a href="#skills">技能</a>
         <a href="#experience">經歷</a>
         <a href="#contact">聯絡</a>
       </nav>
-      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+      <button type="button" class="fx-toggle" aria-pressed="true" title="切換滑鼠互動光場特效">✨ 光場</button>
+      <button type="button" class="theme-toggle" aria-pressed="true">淺色模式</button>
     </div>
   </div>
 </header>
@@ -54,6 +63,8 @@
         </ul>
         <div class="actions">
           <a class="btn primary" href="#featured">看主打作品</a>
+          <a class="btn btn-live" href="https://tateru199988121-arch.github.io/ai-daily-digest/" target="_blank" rel="noopener"><span class="pulse-dot" aria-hidden="true"></span>AI 每日日報（Live）</a>
+          <a class="btn" href="#podcast">🎙️ 聽 Podcast</a>
           <a class="btn" href="resume.pdf">履歷 PDF</a>
           <a class="btn" href="https://github.com/tateru199988121-arch">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/%E8%A6%BA%E8%BC%9D-%E6%B8%B8-8871b5451/">LinkedIn</a>
@@ -61,7 +72,11 @@
         </div>
       </div>
 
-      <aside class="dossier" aria-label="一分鐘速覽">
+      <aside class="dossier" data-glow-card data-tilt-card aria-label="一分鐘速覽">
+        <span class="hud-corner hud-tl" aria-hidden="true"></span>
+        <span class="hud-corner hud-tr" aria-hidden="true"></span>
+        <span class="hud-corner hud-bl" aria-hidden="true"></span>
+        <span class="hud-corner hud-br" aria-hidden="true"></span>
         <div class="dossier-head">
           <span class="dossier-label">Recruiter Snapshot</span>
           <span class="dossier-tag">1 分鐘速覽</span>
@@ -73,7 +88,7 @@
           </li>
           <li>
             <span class="dossier-k">主打方向</span>
-            <span class="dossier-v">AI 需求評估助理、AI 家電客服兩端 Agent、料件權限問答 Agent、SOP 混合檢索評測台、會議待辦抽取、報銷稽核管線。</span>
+            <span class="dossier-v">24/7 AI 每日日報與 4 國 Podcast 系統、AI 需求評估助理、AI 家電客服兩端 Agent、料件權限問答 Agent、SOP 混合檢索評測台、會議待辦抽取、報銷稽核管線。</span>
           </li>
           <li>
             <span class="dossier-k">協作與驗收方式</span>
@@ -122,15 +137,59 @@
         <div>
           <p class="section-kicker">02 / Featured Works</p>
           <h2 id="featured-title">主打作品</h2>
-          <p class="section-sub">六個聚焦 LLM 工程實作與評測的作品，每頁皆附示範、操作步驟、人機分工與難題解法。</p>
+          <p class="section-sub">七個聚焦 LLM 工程實作、24/7 自動化與評測的作品，每頁皆附示範、操作步驟、人機分工與難題解法。</p>
         </div>
       </div>
 
-      <p class="notice-bar">說明：下列測試分數皆為 AI 評審自寫的隱藏測試結果，非正式成績；展示皆於範例或虛構資料實測，非正式企業上線系統。</p>
+      <p class="notice-bar">說明：AI 每日日報為 24/7 公開運行中的個人產品；其餘原型之測試分數皆為 AI 評審自寫的隱藏測試結果，展示皆於範例或虛構資料實測，非正式企業上線系統。</p>
 
       <div class="featured-grid">
-        <!-- 1. AI 需求評估助理 -->
-        <article class="featured-card">
+        <!-- 1. AI 每日日報 -->
+        <article class="featured-card featured-hero-card" data-glow-card data-tilt-card>
+          <a class="featured-media" href="https://tateru199988121-arch.github.io/ai-daily-digest/" target="_blank" rel="noopener" aria-label="前往 AI 每日日報線上網站">
+            <div class="live-digest-preview" role="img" aria-label="AI 每日日報 24/7 雲端自動化管線與四語 Podcast 預覽">
+              <div class="ldp-top">
+                <span class="ldp-live"><span class="pulse-dot" aria-hidden="true"></span>24/7 LIVE · $0/月 SERVERLESS</span>
+                <span class="ldp-sync" data-digest-live-sync>每 30 分鐘自動更新</span>
+              </div>
+              <div class="ldp-main">
+                <img class="ldp-cover" src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-zh.jpg" alt="AI 每日日報 Podcast 封面" loading="lazy">
+                <div class="ldp-info">
+                  <strong>AI 每日日報 × 4 國雙人 Podcast</strong>
+                  <span>27 個全球 AI 來源 · Gemini 摘要與 Native Audio TTS</span>
+                  <div class="ldp-stats">
+                    <span><code>282</code> pytest 守門</span>
+                    <span><code>4 語</code> 同步上架</span>
+                    <span><code>503</code> 自動備援</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ldp-headline" data-digest-live-headline>⚡ Google Apps Script 整點排程 → GitHub Actions → Apple / Spotify / Pocket Casts</div>
+            </div>
+          </a>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="featured-num">FEATURED 01</span>
+              <span class="pill-status live">🟢 線上 24/7 運行中</span>
+            </div>
+            <h3><a href="projects/ai-daily-digest.html">AI 每日日報（ai-daily-digest）</a></h3>
+            <p class="featured-one">完全免費、全自動運行的全球 AI 情報入口與四語通勤 Podcast 工廠：每 30 分鐘增量抓取 27 個 AI 來源，每天 07:00 產出精選日報與中／日／韓／英雙人對談音檔並自動分發至三大 Podcast 平台。</p>
+            <ul class="featured-points">
+              <li>嚴格分層架構（282 項單元＋AST 邊界測試）：確定性模組負責網址去重、時間窗、配額與同事件合併，Gemini 專責中文摘要、評分與多語口語腳本。</li>
+              <li>針對整點尖峰 503 實作模型自動切換（<code>3.5-flash-lite → 2.5-flash-lite → 2.5-flash</code>）與語音降級備援，確保無人值守穩定產出。</li>
+              <li>Google Apps Script 對齊整點／半點觸發 GitHub Actions 與 GitHub Pages，零月費自動化部署，同步上架 Spotify、Apple Podcasts 與 Pocket Casts。</li>
+            </ul>
+            <p class="tags"><span>Python</span><span>Gemini API &amp; Native Audio</span><span>GitHub Actions</span><span>Google Apps Script</span><span>Podcast RSS</span><span>282 Tests</span></p>
+            <div class="featured-foot">
+              <a class="link-primary" href="https://tateru199988121-arch.github.io/ai-daily-digest/" target="_blank" rel="noopener">🌐 前往線上網站 ↗</a>
+              <a class="link-secondary" href="projects/ai-daily-digest.html">看架構專頁 →</a>
+              <a class="link-secondary" href="https://github.com/tateru199988121-arch/ai-daily-digest" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. AI 需求評估助理 -->
+        <article class="featured-card" data-glow-card data-tilt-card>
           <a class="featured-media" href="projects/ai-intake.html" aria-label="查看 AI 需求評估助理作品專頁">
             <img src="assets/ai-intake/01.png" alt="AI 需求評估助理首頁輸入需求標題與痛點或一鍵帶入虛構範例畫面" data-asset-preview>
             <div class="media-placeholder" aria-hidden="true">
@@ -147,7 +206,7 @@
           </a>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="featured-num">FEATURED 01</span>
+              <span class="featured-num">FEATURED 02</span>
               <span class="pill-status accent">線上展示可操作</span>
             </div>
             <h3><a href="projects/ai-intake.html">AI 需求評估助理（ai-intake-assistant）</a></h3>
@@ -165,8 +224,8 @@
           </div>
         </article>
 
-        <!-- 2. AI 家電客服（兩端 agent） -->
-        <article class="featured-card">
+        <!-- 3. AI 家電客服（兩端 agent） -->
+        <article class="featured-card" data-glow-card data-tilt-card>
           <a class="featured-media" href="projects/appliance-cs.html" aria-label="查看 AI 家電客服（兩端 agent）作品專頁">
             <img src="assets/appliance-cs/05.jpg" alt="客服工作台同一案的 AI 草稿（固定流程・建議）與讓 AI 選工具（agent 試驗）雙按鈕及產出草稿畫面" data-asset-preview>
             <div class="media-placeholder" aria-hidden="true">
@@ -183,7 +242,7 @@
           </a>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="featured-num">FEATURED 02</span>
+              <span class="featured-num">FEATURED 03</span>
               <span class="pill-status accent">本機離線可重現</span>
             </div>
             <h3><a href="projects/appliance-cs.html">AI 家電客服（兩端 agent）</a></h3>
@@ -201,8 +260,8 @@
           </div>
         </article>
 
-        <!-- 3. PartPilot -->
-        <article class="featured-card">
+        <!-- 4. PartPilot -->
+        <article class="featured-card" data-glow-card data-tilt-card>
           <a class="featured-media" href="projects/partpilot.html" aria-label="查看 PartPilot 作品專頁">
             <img src="assets/partpilot/02.png" alt="PartPilot 輸入 SA100101 的 BOM 展開 1 台需 5 種原料與用量畫面" data-asset-preview>
             <div class="media-placeholder" aria-hidden="true">
@@ -219,7 +278,7 @@
           </a>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="featured-num">FEATURED 03</span>
+              <span class="featured-num">FEATURED 04</span>
               <span class="pill-status accent">離線 Demo 可重現</span>
             </div>
             <h3><a href="projects/partpilot.html">PartPilot｜製造業料件智慧問答助理</a></h3>
@@ -237,8 +296,8 @@
           </div>
         </article>
 
-        <!-- 4. SOP 檢索評測台 -->
-        <article class="featured-card">
+        <!-- 5. SOP 檢索評測台 -->
+        <article class="featured-card" data-glow-card data-tilt-card>
           <a class="featured-media" href="projects/sop-rag-eval.html" aria-label="查看 SOP 檢索評測台作品專頁">
             <img src="assets/sop-rag-eval/01.png" alt="SOP 檢索評測台比較 BM25、Gemini 向量與 RRF 混合檢索畫面" data-asset-preview>
             <div class="media-placeholder" aria-hidden="true">
@@ -255,7 +314,7 @@
           </a>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="featured-num">FEATURED 04</span>
+              <span class="featured-num">FEATURED 05</span>
               <span class="pill-status amber">原始碼整理中</span>
             </div>
             <h3><a href="projects/sop-rag-eval.html">SOP 檢索評測台（sop-rag-eval）</a></h3>
@@ -273,8 +332,8 @@
           </div>
         </article>
 
-        <!-- 5. 會議待辦抽取工具 -->
-        <article class="featured-card">
+        <!-- 6. 會議待辦抽取工具 -->
+        <article class="featured-card" data-glow-card data-tilt-card>
           <a class="featured-media" href="projects/meeting-actions.html" aria-label="查看會議待辦抽取工具作品專頁">
             <img src="assets/meeting-actions/01.png" alt="會議待辦抽取工具從中文會議紀錄抽取負責人與期限示範畫面" data-asset-preview>
             <div class="media-placeholder" aria-hidden="true">
@@ -291,7 +350,7 @@
           </a>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="featured-num">FEATURED 05</span>
+              <span class="featured-num">FEATURED 06</span>
               <span class="pill-status">限時 2 小時模擬考（75 分鐘完成）</span>
             </div>
             <h3><a href="projects/meeting-actions.html">會議待辦抽取工具</a></h3>
@@ -309,8 +368,8 @@
           </div>
         </article>
 
-        <!-- 6. 費用報銷稽核工具 -->
-        <article class="featured-card">
+        <!-- 7. 費用報銷稽核工具 -->
+        <article class="featured-card" data-glow-card data-tilt-card>
           <a class="featured-media" href="projects/expense-audit.html" aria-label="查看費用報銷稽核工具作品專頁">
             <div class="terminal-preview" role="img" aria-label="費用報銷稽核工具終端機真實指令與輸出預覽">
               <div class="term-chrome">
@@ -326,7 +385,7 @@
           </a>
           <div class="featured-body">
             <div class="featured-meta">
-              <span class="featured-num">FEATURED 06</span>
+              <span class="featured-num">FEATURED 07</span>
               <span class="pill-status">CLI + HTTP API（無畫面）</span>
             </div>
             <h3><a href="projects/expense-audit.html">費用報銷稽核工具</a></h3>
@@ -347,6 +406,106 @@
     </div>
   </section>
 
+  <!-- Podcast -->
+  <section id="podcast" class="section podcast-section" aria-labelledby="podcast-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Podcast / AI Daily Digest</p>
+          <h2 id="podcast-title">AI 每日日報 · 四語 Podcast</h2>
+          <p class="section-sub">每天自動更新的 AI 科技日報，通勤雙人對談形式，中文、日文、韓文、英文四個版本同步上架。網站與 Podcast 由 GitHub Actions + Google Apps Script 每 30 分鐘自動觸發更新。</p>
+        </div>
+        <span class="podcast-badge">每日更新 · 4 語言</span>
+      </div>
+
+      <div class="podcast-grid">
+        <article class="podcast-card" data-glow-card>
+          <div class="podcast-head-media">
+            <img class="podcast-cover" src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-zh.jpg" alt="AI 每日日報 中文封面" loading="lazy">
+            <div class="podcast-head-copy">
+              <div class="podcast-top">
+                <span class="podcast-lang">中文 · zh-TW</span>
+                <span class="podcast-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </div>
+              <h3>AI 每日日報 · 通勤雙人 Podcast</h3>
+            </div>
+          </div>
+          <p>每天通勤路上聽的 AI 科技日報，雙人對談拆解最新 AI 動態與亞洲科技消息。</p>
+          <div class="podcast-links">
+            <a class="btn primary" href="https://podcasts.apple.com/podcast/id6845448336" target="_blank" rel="noopener">Apple Podcasts</a>
+            <a class="btn" href="https://open.spotify.com/show/3vPeNPZL1DPqoxuaNOhAq9" target="_blank" rel="noopener">Spotify</a>
+            <a class="btn" href="https://pca.st/65v4aou9" target="_blank" rel="noopener">Pocket Casts</a>
+            <a class="link-secondary" href="https://tateru199988121-arch.github.io/ai-daily-digest/podcast.xml" target="_blank" rel="noopener">RSS</a>
+          </div>
+        </article>
+
+        <article class="podcast-card" data-glow-card>
+          <div class="podcast-head-media">
+            <img class="podcast-cover" src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-ja.jpg" alt="AI デイリー速報 日文封面" loading="lazy">
+            <div class="podcast-head-copy">
+              <div class="podcast-top">
+                <span class="podcast-lang">日本語 · ja</span>
+                <span class="podcast-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </div>
+              <h3>AI デイリー速報 · 通勤AIポッドキャスト</h3>
+            </div>
+          </div>
+          <p>通勤時間に聴く AI デイリー速報。最新の AI ニュースを二人でわかりやすく解説します。</p>
+          <div class="podcast-links">
+            <a class="btn primary" href="https://podcasts.apple.com/podcast/id6845451182" target="_blank" rel="noopener">Apple Podcasts</a>
+            <a class="btn" href="https://open.spotify.com/show/4nj9H27TEg6J7uYamAebCq" target="_blank" rel="noopener">Spotify</a>
+            <a class="btn" href="https://pca.st/4083oasm" target="_blank" rel="noopener">Pocket Casts</a>
+            <a class="link-secondary" href="https://tateru199988121-arch.github.io/ai-daily-digest/podcast-ja.xml" target="_blank" rel="noopener">RSS</a>
+          </div>
+        </article>
+
+        <article class="podcast-card" data-glow-card>
+          <div class="podcast-head-media">
+            <img class="podcast-cover" src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-ko.jpg" alt="AI 데일리 브리핑 韓文封面" loading="lazy">
+            <div class="podcast-head-copy">
+              <div class="podcast-top">
+                <span class="podcast-lang">한국어 · ko</span>
+                <span class="podcast-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </div>
+              <h3>AI 데일리 브리핑 · 출근길 AI 팟캐스트</h3>
+            </div>
+          </div>
+          <p>출근길에 듣는 AI 데일리 브리핑. 최신 AI 소식을 두 사람이 쉽게 풀어 설명합니다.</p>
+          <div class="podcast-links">
+            <a class="btn primary" href="https://podcasts.apple.com/podcast/id6845451775" target="_blank" rel="noopener">Apple Podcasts</a>
+            <a class="btn" href="https://open.spotify.com/show/19Jkx6hXA3RGfncuAYrW8Z" target="_blank" rel="noopener">Spotify</a>
+            <a class="btn" href="https://pca.st/hu98pf7g" target="_blank" rel="noopener">Pocket Casts</a>
+            <a class="link-secondary" href="https://tateru199988121-arch.github.io/ai-daily-digest/podcast-ko.xml" target="_blank" rel="noopener">RSS</a>
+          </div>
+        </article>
+
+        <article class="podcast-card" data-glow-card>
+          <div class="podcast-head-media">
+            <img class="podcast-cover" src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-en.jpg" alt="AI Daily Briefing 英文封面" loading="lazy">
+            <div class="podcast-head-copy">
+              <div class="podcast-top">
+                <span class="podcast-lang">English · en</span>
+                <span class="podcast-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </div>
+              <h3>AI Daily Briefing · Global &amp; Asia Tech Podcast</h3>
+            </div>
+          </div>
+          <p>A daily AI briefing on global and Asia tech, in a two-host commute format — the newest AI developments, explained in plain language.</p>
+          <div class="podcast-links">
+            <a class="btn primary" href="https://podcasts.apple.com/podcast/id6845451821" target="_blank" rel="noopener">Apple Podcasts</a>
+            <a class="btn" href="https://open.spotify.com/show/2zkmV9pxyEPgr4Mcg6KsT1" target="_blank" rel="noopener">Spotify</a>
+            <a class="btn" href="https://pca.st/4prjchlk" target="_blank" rel="noopener">Pocket Casts</a>
+            <a class="link-secondary" href="https://tateru199988121-arch.github.io/ai-daily-digest/podcast-en.xml" target="_blank" rel="noopener">RSS</a>
+          </div>
+        </article>
+      </div>
+      <div class="podcast-cta-bar">
+        <p class="podcast-note">四個版本皆由 AI 自動抓取生成並上架 Apple Podcasts、Spotify 與 Pocket Casts；意見回饋信箱：<a href="mailto:aipodcast19991231@gmail.com">aipodcast19991231@gmail.com</a>。</p>
+        <a class="btn primary" href="https://tateru199988121-arch.github.io/ai-daily-digest/" target="_blank" rel="noopener">🌐 前往 AI 每日日報線上播放器 →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- 其他作品 -->
   <section id="other-works" class="section" aria-labelledby="other-title">
     <div class="wrap">
@@ -354,7 +513,7 @@
         <div>
           <p class="section-kicker">03 / Other Works</p>
           <h2 id="other-title">其他作品與原型</h2>
-          <p class="section-sub">除了六個主打 LLM 工程專案，也包含個人 Web 應用、交易工具與整理中的原型。</p>
+          <p class="section-sub">除了七個主打 LLM 工程與自動化專案，也包含個人 Web 應用、交易工具與整理中的原型。</p>
         </div>
       </div>
 
@@ -424,7 +583,8 @@
           <p>在 YouTube 旁的側欄把日文、韓文歌詞轉成中文空耳，跟著播放時間逐字變色；轉換全部在使用者瀏覽器完成，沒有自建伺服器。</p>
           <p class="tags"><span>Chrome 擴充功能</span><span>YouTube 側欄</span><span>純瀏覽器轉換</span></p>
           <div class="other-links">
-            <a class="link-primary" href="https://github.com/tateru199988121-arch/kusomimi">GitHub: kusomimi</a>
+            <a class="link-primary" href="projects/kusomimi.html">下載安裝 →</a>
+            <a class="link-secondary" href="https://github.com/tateru199988121-arch/kusomimi">GitHub: kusomimi</a>
           </div>
         </article>
 
@@ -520,6 +680,7 @@
           <h3>LLM 與 RAG 應用</h3>
           <p class="tags">
             <span>Anthropic／OpenAI／Gemini API</span>
+            <span>Gemini Native Audio TTS</span>
             <span>Tool Calling</span>
             <span>Agent Loop</span>
             <span>BM25／向量／RRF 混合檢索</span>
@@ -536,6 +697,9 @@
             <span>Docker</span>
             <span>TypeScript</span>
             <span>React</span>
+            <span>GitHub Actions CI/CD</span>
+            <span>Google Apps Script</span>
+            <span>Podcast RSS / JSON Feed</span>
             <span>Pine Script</span>
             <span>Git</span>
             <span>Cloudflare Workers／D1</span>

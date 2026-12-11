@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每日日報（ai-daily-digest）｜游覺輝作品專頁</title>
+<meta name="description" content="AI 每日日報：24/7 零伺服器成本全自動 AI 情報引擎與 4 國語言雙人 Podcast 工廠，串接 27 個全球來源、Gemini 摘要與 Native Audio 語音合成，同步上架 Apple Podcasts、Spotify 與 Pocket Casts。">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="fx-layer" aria-hidden="true">
+  <div class="fx-grid"></div>
+  <div class="fx-aurora"></div>
+  <div class="fx-spotlight"></div>
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+</div>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+<a class="skip" href="#demo">跳到示範</a>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TY</span>
+      <span>游覺輝</span>
+      <span class="brand-en">← 回首頁</span>
+    </a>
+    <div class="nav-right">
+      <nav aria-label="其他主打作品">
+        <a href="ai-daily-digest.html" aria-current="page">AI 每日日報</a>
+        <a href="ai-intake.html">需求評估</a>
+        <a href="appliance-cs.html">家電客服</a>
+        <a href="partpilot.html">PartPilot</a>
+        <a href="sop-rag-eval.html">SOP 評測台</a>
+        <a href="meeting-actions.html">會議待辦</a>
+        <a href="expense-audit.html">費用稽核</a>
+      </nav>
+      <button type="button" class="fx-toggle" aria-pressed="true" title="切換滑鼠光場特效">✨ 光場</button>
+      <button type="button" class="theme-toggle" aria-pressed="true">淺色模式</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 一句話 -->
+  <section class="project-hero" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="../index.html">首頁</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#featured">主打作品</a>
+        <span aria-hidden="true">/</span>
+        <span>AI 每日日報</span>
+      </div>
+      <div class="project-meta-row">
+        <span class="pill-status live">🟢 線上 24/7 運行中</span>
+        <span class="pill-status accent">主打作品 01</span>
+        <span class="pill-status">Python · Gemini Native Audio · GitHub Actions</span>
+      </div>
+      <h1 id="proj-title">AI 每日日報（ai-daily-digest）</h1>
+      <p class="one-liner"><strong>24/7 全自動、零伺服器月費（$0/月）</strong>的全球 AI 情報聚合網站與 <strong>4 國語言雙人 Podcast 工廠</strong>：整點／半點自動抓取 27 個全球 AI 來源，每天台灣時間 07:00 產出精選中文日報與中／日／韓／英四語真人感通勤 Podcast，並同步自動上架至 Apple Podcasts、Spotify 與 Pocket Casts。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://tateru199988121-arch.github.io/ai-daily-digest/" target="_blank" rel="noopener">🌐 開啟線上網站</a>
+        <a class="btn" href="https://open.spotify.com/show/3vPeNPZL1DPqoxuaNOhAq9" target="_blank" rel="noopener">🎧 Spotify 中文版</a>
+        <a class="btn" href="https://github.com/tateru199988121-arch/ai-daily-digest" target="_blank" rel="noopener">查看 GitHub 原始碼</a>
+      </div>
+      <nav class="toc-bar" aria-label="本頁目錄">
+        <a href="#intro">一分鐘介紹</a>
+        <a href="#demo">線上成果與架構</a>
+        <a href="#features">核心工程設計</a>
+        <a href="#stack">技術棧</a>
+        <a href="#roles">我與 AI 的分工</a>
+        <a href="#challenges">實戰難題與解法</a>
+        <a href="#github">線上連結與 RSS</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 一分鐘介紹 -->
+  <section id="intro" class="intro-section" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="intro-head">
+          <p class="intro-kicker">00 / ONE-MINUTE BRIEF</p>
+          <h2 id="intro-title">一分鐘介紹</h2>
+        </div>
+        <div class="intro-body">
+          <p class="intro-lead">不是只有「寫程式跑一次」，而是完整打通「資料抓取 → 去重評分 → 多語音檔生成 → 自動化測試把關 → 雲端排程部署 → 跨國 Podcast 平台分發」的真實線上產品。</p>
+          <ol class="intro-points">
+            <li><span class="intro-idx" aria-hidden="true">01</span><span><strong>確定性核心 × LLM 分工</strong>：網址正規化去重、24 小時時間窗、來源配額、同事件合併由純 Python（無網路依賴、282 項測試鎖定）把關；Gemini 專責中文摘要、分類、評分與多語口語改寫。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">02</span><span><strong>動態長度 4 國雙人 Podcast</strong>：每天 07:00 依高分新聞量動態調整片長（3～8 分鐘），以 Gemini Native Audio TTS 合成中／日／韓／英四語自然雙人對談，並具備 <code>edge-tts</code> 自動降級與 HTTP 503 模型切換備援。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">03</span><span><strong>$0/月 Serverless 自動運維</strong>：Google Apps Script 精準對齊整點／半點觸發 GitHub Actions，每次部署前強制通過全部單元測試，產出靜態網站、JSON Feed 與 4 條標準 iTunes RSS 推送至 GitHub Pages。</span></li>
+          </ol>
+          <dl class="intro-impact">
+            <dt>作品亮點</dt>
+            <dd>已正式公開運行並上架至 Apple Podcasts、Spotify、Pocket Casts，具備真實的自動化運維、監控容錯與零人工干預更新能力。</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 線上成果與架構 -->
+  <section id="demo" class="project-section" aria-labelledby="demo-title">
+    <div class="wrap">
+      <p class="section-kicker">01 / Live System &amp; Architecture</p>
+      <h2 id="demo-title">系統架構與四語 Podcast 成果</h2>
+      <p class="section-sub">嚴格分層架構（<code>core/</code> 純計算層不可依賴網路與 LLM、<code>sources/</code> 統一由 <code>http.py</code> 管理網路邊界、<code>site_builder/</code> 純靜態建置），並以邊界測試鎖死依賴方向。</p>
+
+      <div class="arch-box" data-glow-card>
+        <pre class="arch-diagram"><code>Google Apps Script (對齊 :00 / :30 精準觸發)
+        │  POST workflow_dispatch (最小權限 Fine-grained PAT)
+        ▼
+GitHub Actions (ubuntu-latest · $0/月)
+  ├── 1. pytest -q (282 tests 守門：邊界測試 / 去重 / 時間窗 / RSS / 容錯)
+  ├── 2. 27 個免費 AI 來源收集 (部落格 / 論文 / GitHub / HF / Bluesky / 科技媒體)
+  ├── 3. core/ 確定性處理 (URL 正規化去重 / 24h 時間窗 / 來源配額 / 同事件合併)
+  ├── 4. Gemini REST API (批次摘要評分 · HTTP 503 自動切換 2.5-flash-lite / 2.5-flash)
+  ├── 5. 每日 07:00 產出 4 國動態長度雙人 Podcast (Gemini Native Audio + ffmpeg)
+  └── 6. 靜態建置 HTML + feed.json + 4 條 Podcast RSS → 部署 GitHub Pages
+        │
+        ├──▶ 公開網站（首頁即時快訊 + 60fps 互動光場 + 4 語播放器）
+        └──▶ 自動同步至 Spotify / Apple Podcasts / Pocket Casts</code></pre>
+      </div>
+
+      <div class="cover-showcase">
+        <a class="cover-tile" href="https://open.spotify.com/show/3vPeNPZL1DPqoxuaNOhAq9" target="_blank" rel="noopener" data-glow-card>
+          <img src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-zh.jpg" alt="AI 每日日報 中文 Podcast 封面" loading="lazy">
+          <span>🇹🇼 繁體中文 · Spotify / Apple</span>
+        </a>
+        <a class="cover-tile" href="https://open.spotify.com/show/4nj9H27TEg6J7uYamAebCq" target="_blank" rel="noopener" data-glow-card>
+          <img src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-ja.jpg" alt="AI デイリー速報 日文 Podcast 封面" loading="lazy">
+          <span>🇯🇵 日本語 · Spotify / Apple</span>
+        </a>
+        <a class="cover-tile" href="https://open.spotify.com/show/19Jkx6hXA3RGfncuAYrW8Z" target="_blank" rel="noopener" data-glow-card>
+          <img src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-ko.jpg" alt="AI 데일리 브리핑 韓文 Podcast 封面" loading="lazy">
+          <span>🇰🇷 한국어 · Spotify / Apple</span>
+        </a>
+        <a class="cover-tile" href="https://open.spotify.com/show/2zkmV9pxyEPgr4Mcg6KsT1" target="_blank" rel="noopener" data-glow-card>
+          <img src="https://tateru199988121-arch.github.io/ai-daily-digest/assets/cover-en.jpg" alt="AI Daily Briefing 英文 Podcast 封面" loading="lazy">
+          <span>🇺🇸 English · Spotify / Apple</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 核心工程設計 -->
+  <section id="features" class="project-section alt" aria-labelledby="feat-title">
+    <div class="wrap">
+      <p class="section-kicker">02 / Engineering Highlights</p>
+      <h2 id="feat-title">核心工程設計</h2>
+      <div class="other-grid">
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>嚴格分層與架構邊界測試</h3>
+            <span class="pill-status accent">282 tests</span>
+          </div>
+          <p><code>tests/test_boundaries.py</code> 與 <code>tests/test_http_boundary.py</code> 以 AST 自動檢查匯入邊界，確保 <code>core/</code> 絕不依賴網路與 LLM、<code>sources/</code> 僅能透過統一的 <code>http.py</code> 發請求。</p>
+        </article>
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>多層 API 容錯與自動降級</h3>
+            <span class="pill-status accent">高可用</span>
+          </div>
+          <p>針對雲端免費額度與尖峰 HTTP 503：摘要器內建退避重試與 <code>gemini-3.5-flash-lite → 2.5-flash-lite → 2.5-flash</code> 自動切換；語音端內建 Gemini Native Audio 失敗自動降級至雙聲線 <code>edge-tts</code>。</p>
+        </article>
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>動態選題與四語口語生成</h3>
+            <span class="pill-status accent">4 語言</span>
+          </div>
+          <p>依當天高分新聞數量自動決定播報篇幅（清淡日精簡不灌水、大新聞日深入聊滿 9 則），並分別針對台／日／韓／美聽眾撰寫在地化雙人對談腳本與專屬 <code>1600×1600</code> 封面。</p>
+        </article>
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>零成本合規社群情報源</h3>
+            <span class="pill-status accent">27 來源</span>
+          </div>
+          <p>涵蓋 OpenAI、DeepMind、Google AI、NVIDIA、GitHub AI、Hugging Face、Bluesky AI 研究員公開 API，以及支援硬性月預算上限帳本（<code>Decimal</code> 精確記帳）的可選 X API 與免費 Grok IMAP 排程信解析。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 技術棧 -->
+  <section id="stack" class="project-section" aria-labelledby="stack-title">
+    <div class="wrap">
+      <p class="section-kicker">03 / Tech Stack</p>
+      <h2 id="stack-title">用了什麼</h2>
+      <div class="skill-groups">
+        <div class="skill-box" data-glow-card>
+          <h3>後端與管線</h3>
+          <p class="tags">
+            <span>Python 3.12</span>
+            <span>httpx</span>
+            <span>pytest (282 tests)</span>
+            <span>AST 邊界測試</span>
+            <span>ffmpeg</span>
+            <span>RSS 2.0 / iTunes XML</span>
+            <span>JSON Feed 1.1</span>
+          </p>
+        </div>
+        <div class="skill-box" data-glow-card>
+          <h3>LLM 與語音生成</h3>
+          <p class="tags">
+            <span>Gemini REST API</span>
+            <span>Gemini Native Audio TTS</span>
+            <span>edge-tts 雙聲線備援</span>
+            <span>503 自動模型切換</span>
+            <span>動態長度選題引擎</span>
+          </p>
+        </div>
+        <div class="skill-box" data-glow-card>
+          <h3>前端與雲端自動化</h3>
+          <p class="tags">
+            <span>Vanilla HTML / CSS / JS</span>
+            <span>60fps Canvas 互動光場</span>
+            <span>GitHub Actions CI/CD</span>
+            <span>Google Apps Script 整點排程</span>
+            <span>GitHub Pages</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 分工 -->
+  <section id="roles" class="project-section alt" aria-labelledby="roles-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">04 / Collaboration</p>
+      <h2 id="roles-title">我與 AI 的分工</h2>
+      <div class="honest-box" data-glow-card>
+        <h3>誠實分工說明</h3>
+        <p><strong>程式主要由 AI 協作產生；本人負責產品目標定義、視覺風格挑選、合規與零成本策略決策、真實線上驗證與跨國 Podcast 平台上架驗收。</strong></p>
+        <p>過程中透過實地觀測線上運作（發現 GitHub 排程延遲、Gemini 整點 503 尖峰、首頁與即時快訊時間差、Podcast 語音自然度與片長問題）持續迭代，直到整套系統能 24/7 無人值守穩定運行。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 難題與解法 -->
+  <section id="challenges" class="project-section" aria-labelledby="chal-title">
+    <div class="wrap">
+      <p class="section-kicker">05 / Challenges &amp; Solutions</p>
+      <h2 id="chal-title">真實上線遇到的難題與解法</h2>
+      <div class="other-grid">
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>GitHub 免費排程延遲／丟包</h3>
+            <span class="pill-status">已實測解決</span>
+          </div>
+          <p>實測發現 GitHub Actions 免費版內建 <code>schedule</code> 在新倉庫容易被延遲數小時。改由 Google Apps Script 以自我排程函式對齊每小時 <code>:00</code> 與 <code>:30</code> 呼叫 <code>workflow_dispatch</code>，達到 24/7 電腦關機也準時更新。</p>
+        </article>
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>Gemini 整點尖峰 HTTP 503</h3>
+            <span class="pill-status">已實測解決</span>
+          </div>
+          <p>觀測夜間 23:00 與 00:00 紀錄發現單一模型於整點易出現短暫 503。在摘要器與 Podcast 腳本生成器雙雙加入退避重試＋備援模型自動切換，且讓 CI 單步異常不中斷後續 Podcast 產出。</p>
+        </article>
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>雲端音檔轉檔與多語自然度</h3>
+            <span class="pill-status">已實測解決</span>
+          </div>
+          <p>將機器感較重的單聲線 TTS 升級為 Gemini Native Audio 雙人對談，修正 Ubuntu runner 缺少 <code>ffmpeg</code> 與暫存檔名副檔名判定錯誤（<code>.mp3.tmp → .tmp.mp3</code>），並將封面轉成符合 Apple 規範的 <code>1600×1600</code> RGB JPEG。</p>
+        </article>
+        <article class="other-card" data-glow-card>
+          <div class="other-top">
+            <h3>靜態測試契約與首頁即時化</h3>
+            <span class="pill-status">已實測解決</span>
+          </div>
+          <p>為兼顧既有靜態建置測試契約（<code>index.html</code> 靜態輸出僅含 07:00 日報）與讀者一進首頁就想看即時新聞的需求，改以客戶端非同步讀取 <code>feed.json</code> 動態渲染即時快訊與跑馬燈，每 5 分鐘自動背景同步。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 連結 -->
+  <section id="github" class="project-section alt" aria-labelledby="links-title">
+    <div class="wrap narrow">
+      <p class="section-kicker">06 / Links</p>
+      <h2 id="links-title">線上網站、原始碼與 Podcast 連結</h2>
+      <div class="contact-card" data-glow-card>
+        <ul class="contact">
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">公開網站</span>
+              <a href="https://tateru199988121-arch.github.io/ai-daily-digest/" target="_blank" rel="noopener">tateru199988121-arch.github.io/ai-daily-digest/</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/tateru199988121-arch/ai-daily-digest" target="_blank" rel="noopener">github.com/tateru199988121-arch/ai-daily-digest</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">Spotify</span>
+              <a href="https://open.spotify.com/show/3vPeNPZL1DPqoxuaNOhAq9" target="_blank" rel="noopener">中文版</a> ·
+              <a href="https://open.spotify.com/show/4nj9H27TEg6J7uYamAebCq" target="_blank" rel="noopener">日文版</a> ·
+              <a href="https://open.spotify.com/show/19Jkx6hXA3RGfncuAYrW8Z" target="_blank" rel="noopener">韓文版</a> ·
+              <a href="https://open.spotify.com/show/2zkmV9pxyEPgr4Mcg6KsT1" target="_blank" rel="noopener">英文版</a>
+            </div>
+          </li>
+          <li>
+            <div class="contact-left">
+              <span class="contact-label">Apple</span>
+              <a href="https://podcasts.apple.com/podcast/id6845448336" target="_blank" rel="noopener">中文版</a> ·
+              <a href="https://podcasts.apple.com/podcast/id6845451182" target="_blank" rel="noopener">日文版</a> ·
+              <a href="https://podcasts.apple.com/podcast/id6845451775" target="_blank" rel="noopener">韓文版</a> ·
+              <a href="https://podcasts.apple.com/podcast/id6845451821" target="_blank" rel="noopener">英文版</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 游覺輝 Tateru Yu</span>
+    <a href="../index.html">← 返回個人作品集首頁</a>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

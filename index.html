@@ -177,9 +177,9 @@
             <h3><a href="projects/ai-daily-digest.html">AI 每日日報（ai-daily-digest）</a></h3>
             <p class="featured-one">完全免費、全自動運行的全球 AI 情報入口與四語通勤 Podcast 工廠：每 30 分鐘增量抓取 33 個 AI 來源，每天 07:00 產出精選日報與中／日／韓／英雙人對談音檔並自動分發至四大 Podcast 平台。</p>
             <ul class="featured-points">
-              <li>嚴格分層架構（全部 487 項測試，含邊界、整合、品質測試）：確定性模組負責網址去重、時間窗、配額與同事件合併，Gemini 專責中文摘要、評分與多語口語腳本。</li>
+              <li>嚴格分層架構（全部 487 項測試，含邊界、整合、品質測試；另有 1 項需真實 API 的測試預設不執行）：確定性模組負責網址去重、時間窗、配額與同事件合併，Gemini 專責中文摘要、評分與多語口語腳本。</li>
               <li>針對整點尖峰 503 實作模型自動切換（<code>3.5-flash-lite → 3.1-flash-lite → 3.5-flash → 3.6-flash</code>）與語音降級備援，確保無人值守穩定產出。</li>
-              <li>GitHub Actions 排程每 30 分鐘（:13／:43）更新 GitHub Pages（另有 Google Apps Script 對齊整點觸發，腳本不在該 repo），零月費自動化部署，同步上架 Spotify、Apple Podcasts、YouTube 與 Pocket Casts。</li>
+              <li>GitHub Actions 排程每 30 分鐘（:13／:43）更新 GitHub Pages（另有 Google Apps Script 對齊整點觸發，觸發腳本另存於 Google 帳號、不在 repo 內），零月費自動化部署，同步上架 Spotify、Apple Podcasts、YouTube 與 Pocket Casts。</li>
             </ul>
             <p class="tags"><span>Python</span><span>Gemini API &amp; Native Audio</span><span>GitHub Actions</span><span>Google Apps Script</span><span>Podcast RSS</span><span>487 Tests</span></p>
             <div class="featured-foot">
@@ -252,7 +252,7 @@
             <ul class="featured-points">
               <li>程式把關急件安全閘門、保固期限計算、資料權限隔離與對外公開引用（<code>citable_ids</code>）。</li>
               <li>消融對照（非盲測、小樣本單次）顯示固定流程較模型選工具少約六成 token（61.47%／60.04%）且更快，故客服預設固定流程。</li>
-              <li>附不需網路的離線決策表與真實模型盲測／消融評測紀錄（本機示範，無登入）。</li>
+              <li>附不需網路的離線決策表與真實模型盲測／消融評測紀錄（本機示範；有 Host／Origin 檢查與 session cookie／token，沒有使用者帳號登入）。</li>
             </ul>
             <p class="tags"><span>Python</span><span>兩端 Agent</span><span>安全閘門</span><span>BM25</span><span>消融評測</span></p>
             <div class="featured-foot">
@@ -360,7 +360,7 @@
             <ul class="featured-points">
               <li>不信任 LLM 輸出：嚴格驗證 JSON，錯就重試；「下週五」等相對期限由程式換算。</li>
               <li>含結果快取、並行抽取（<code>--workers</code>）、token 用量紀錄與 <code>diff</code> 比對。</li>
-              <li>157 項隱藏測試通過 156 項（AI 評審的隱藏測試，非正式成績）；自帶 311 項測試全過。</li>
+              <li>157 項隱藏測試通過 156 項（AI 評審的隱藏測試，非正式成績）；自帶 311 項測試全過（另有 1 項需真實 API 的測試預設不執行）。</li>
             </ul>
             <p class="tags"><span>Python</span><span>pytest</span><span>LLM API</span><span>HTTP API</span><span>CLI</span></p>
             <div class="featured-foot">

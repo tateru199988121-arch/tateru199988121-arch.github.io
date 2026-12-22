@@ -98,9 +98,9 @@
         <div class="intro-body">
           <p class="intro-lead">不是只有「寫程式跑一次」，而是完整打通「資料抓取 → 去重評分 → 多語音檔生成 → 自動化測試把關 → 雲端排程部署 → 跨國 Podcast 平台分發」的真實線上產品。</p>
           <ol class="intro-points">
-            <li><span class="intro-idx" aria-hidden="true">01</span><span><strong>確定性核心 × LLM 分工</strong>：網址正規化去重、24 小時時間窗、來源配額、同事件合併由純 Python（無網路依賴、全部 487 項測試（含邊界、整合、品質測試）鎖定）把關；Gemini 專責中文摘要、分類、評分與多語口語改寫。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">01</span><span><strong>確定性核心 × LLM 分工</strong>：網址正規化去重、24 小時時間窗、來源配額、同事件合併由純 Python（無網路依賴、全部 487 項測試（含邊界、整合、品質測試；另有 1 項需真實 API 的測試預設不執行）鎖定）把關；Gemini 專責中文摘要、分類、評分與多語口語改寫。</span></li>
             <li><span class="intro-idx" aria-hidden="true">02</span><span><strong>動態長度 4 國雙人 Podcast</strong>：每天 07:00 依高分新聞量動態調整片長（3～8 分鐘），以 Gemini Native Audio TTS 合成中／日／韓／英四語自然雙人對談，並具備 <code>edge-tts</code> 自動降級與 HTTP 503 模型切換備援。</span></li>
-            <li><span class="intro-idx" aria-hidden="true">03</span><span><strong>$0/月 Serverless 自動運維</strong>：GitHub Actions 排程每 30 分鐘（:13／:43）執行；另有 Google Apps Script 對齊整點觸發（腳本不在本 repo，無法於此核對）；每次部署前強制通過全部測試，產出靜態網站、JSON Feed 與 4 條標準 iTunes RSS 推送至 GitHub Pages。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">03</span><span><strong>$0/月 Serverless 自動運維</strong>：GitHub Actions 排程每 30 分鐘（:13／:43）執行；另有 Google Apps Script 對齊整點觸發（觸發腳本另存於 Google 帳號，不在 repo 內）；每次部署前強制通過全部測試，產出靜態網站、JSON Feed 與 4 條標準 iTunes RSS 推送至 GitHub Pages。</span></li>
           </ol>
           <dl class="intro-impact">
             <dt>作品亮點</dt>
@@ -284,7 +284,7 @@
       </div>
       <div class="arch-summary">
         <ul>
-          <li><strong>資料怎麼流</strong>：GitHub Actions 排程每 30 分鐘（<code>:13</code>／<code>:43</code>）執行（$0/月；另有 Google Apps Script 對齊整點觸發，腳本不在本 repo，無法於此核對），先跑全部 487 項 <code>pytest</code> 守門，再由 <code>sources/</code> 收集 33 個 AI 來源、經 <code>core/</code> 去重配額與 Gemini 摘要語音生成，最後由 <code>site_builder/</code> 發布至 GitHub Pages 與四大 Podcast 平台。</li>
+          <li><strong>資料怎麼流</strong>：GitHub Actions 排程每 30 分鐘（<code>:13</code>／<code>:43</code>）執行（$0/月；另有 Google Apps Script 對齊整點觸發，觸發腳本另存於 Google 帳號、不在 repo 內），先跑全部 487 項 <code>pytest</code> 守門（另有 1 項需真實 API 的測試預設不執行），再由 <code>sources/</code> 收集 33 個 AI 來源、經 <code>core/</code> 去重配額與 Gemini 摘要語音生成，最後由 <code>site_builder/</code> 發布至 GitHub Pages 與四大 Podcast 平台。</li>
           <li><strong>哪些由程式算</strong>：AST 邊界檢查（<code>tests/test_boundaries.py</code>、<code>test_http_boundary.py</code>）、統一 HTTP 邊界（<code>http.py</code>）、URL 正規化去重、24 小時時間窗、來源配額、同事件合併、<code>Decimal</code> 預算帳本與 <code>ffmpeg</code> 音訊／RSS 封裝全由 Python 確定性處理。</li>
           <li><strong>哪些交給 LLM</strong>：Gemini REST API 負責批次摘要、分類、評分與在地化四語雙人對談腳本，Gemini Native Audio 負責合成語音；遇 HTTP 503 自動降級切換模型（<code>3.5-flash-lite → 3.1-flash-lite → 3.5-flash → 3.6-flash</code>），語音失敗自動退回 <code>edge-tts</code>。</li>
         </ul>
@@ -394,9 +394,9 @@
         <article class="other-card" data-glow-card>
           <div class="other-top">
             <h3>GitHub 免費排程延遲／丟包</h3>
-            <span class="pill-status">已實測解決</span>
+            <span class="pill-status">持續觀察</span>
           </div>
-          <p>實測發現 GitHub Actions 免費版內建 <code>schedule</code> 在新倉庫容易被延遲數小時。repo 內的排程改為避開尖峰的 <code>:13</code>／<code>:43</code>（每 30 分鐘一次）；另有 Google Apps Script 對齊整點呼叫 <code>workflow_dispatch</code>（腳本不在本 repo，無法於此核對），目標是 24/7 電腦關機也準時更新。</p>
+          <p>實測發現 GitHub Actions 免費版內建 <code>schedule</code> 在新倉庫容易被延遲數小時。repo 內的排程改為避開尖峰的 <code>:13</code>／<code>:43</code>（每 30 分鐘一次）；另有 Google Apps Script 對齊整點呼叫 <code>workflow_dispatch</code>（觸發腳本另存於 Google 帳號，不在 repo 內），藉此降低延遲的影響；GitHub 排程仍可能延遲，並非保證準時。</p>
         </article>
         <article class="other-card" data-glow-card>
           <div class="other-top">

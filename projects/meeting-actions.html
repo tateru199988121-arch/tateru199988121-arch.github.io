@@ -348,7 +348,7 @@ M026 attempt 3: empty response</pre>
           </div>
         </li>
         <li>
-          <strong>執行全部 311 項離線自動化測試</strong>
+          <strong>執行全部 311 項離線自動化測試（另有 1 項需真實 API 的測試預設不執行）</strong>
           <div class="terminal">
             <pre class="terminal-body"><span class="prompt">$ </span>.venv/bin/python -m pytest -q</pre>
           </div>
@@ -465,7 +465,7 @@ M026 attempt 3: empty response</pre>
             </div>
             <div class="challenge-row">
               <dt>結果與依據</dt>
-              <dd>75 分鐘內完成全部需求與 B1–B5 加分項；真實 API 批次抽取以 <code>--workers 4</code> 從單執行緒約 63 秒縮短至約 22 秒；AI 評審另寫的 157 項隱藏測試通過 156 項（非正式成績），本 repo 自帶 311 項測試全過。</dd>
+              <dd>75 分鐘內完成全部需求與 B1–B5 加分項；真實 API 批次抽取以 <code>--workers 4</code> 從單執行緒約 63 秒縮短至約 22 秒；AI 評審另寫的 157 項隱藏測試通過 156 項（非正式成績），本 repo 自帶 311 項測試全過（另有 1 項需真實 API 的測試預設不執行）。</dd>
             </div>
           </dl>
         </article>

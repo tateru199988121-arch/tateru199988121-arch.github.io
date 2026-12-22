@@ -343,3 +343,26 @@ def test_external_link_status_classification(monkeypatch):
     assert ns["external_error"]("https://example.com/bot-403")[0] == "警告"
     assert ns["external_error"]("https://www.linkedin.com/in/demo")[0] == "警告"
     assert ns["external_error"]("https://example.com/missing")[0] == "壞連結"
+
+
+ALL_PROJECT_PAGES = sorted((ROOT / "projects").glob("*.html"))
+
+
+@pytest.mark.parametrize("path", ALL_PROJECT_PAGES, ids=lambda path: path.name)
+def test_og_image_belongs_to_own_project(path):
+    """2026-12 Opus 複審：og:image 不得借用其他作品截圖。
+    規則：檔案必須位於 assets/<該頁檔名去掉 .html>/，或是中性站方圖 assets/og-default.png，且檔案存在。"""
+    page = Page(path)
+    values = [
+        element.attrs.get("content", "")
+        for element in page.root.descendants("meta")
+        if element.attrs.get("property") == "og:image"
+    ]
+    assert len(values) == 1, "每頁需恰有一個 og:image"
+    url = urlsplit(values[0])
+    rel = PurePosixPath(unquote(url.path).lstrip("/"))
+    own = PurePosixPath("assets") / path.stem
+    assert rel == PurePosixPath("assets/og-default.png") or rel.parent == own, (
+        f"og:image {rel} 不屬於 {own}/ 也不是 assets/og-default.png"
+    )
+    assert (ROOT / rel).is_file(), f"og:image 檔案不存在：{rel}"

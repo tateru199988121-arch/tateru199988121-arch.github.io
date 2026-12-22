@@ -160,13 +160,13 @@
                   <strong>AI 每日日報 × 4 國雙人 Podcast</strong>
                   <span>33 個全球 AI 來源 · Gemini 摘要與 Native Audio TTS</span>
                   <div class="ldp-stats">
-                    <span><code>282</code> pytest 守門</span>
+                    <span><code>487</code> pytest 守門</span>
                     <span><code>4 語</code> 同步上架</span>
                     <span><code>503</code> 自動備援</span>
                   </div>
                 </div>
               </div>
-              <div class="ldp-headline" data-digest-live-headline>⚡ Google Apps Script 整點排程 → GitHub Actions → Apple / Spotify / YouTube / Pocket Casts</div>
+              <div class="ldp-headline" data-digest-live-headline>⚡ GitHub Actions 每 30 分鐘排程 → Apple / Spotify / YouTube / Pocket Casts</div>
             </div>
           </a>
           <div class="featured-body">
@@ -177,11 +177,11 @@
             <h3><a href="projects/ai-daily-digest.html">AI 每日日報（ai-daily-digest）</a></h3>
             <p class="featured-one">完全免費、全自動運行的全球 AI 情報入口與四語通勤 Podcast 工廠：每 30 分鐘增量抓取 33 個 AI 來源，每天 07:00 產出精選日報與中／日／韓／英雙人對談音檔並自動分發至四大 Podcast 平台。</p>
             <ul class="featured-points">
-              <li>嚴格分層架構（282 項單元＋AST 邊界測試）：確定性模組負責網址去重、時間窗、配額與同事件合併，Gemini 專責中文摘要、評分與多語口語腳本。</li>
-              <li>針對整點尖峰 503 實作模型自動切換（<code>3.5-flash-lite → 2.5-flash-lite → 2.5-flash</code>）與語音降級備援，確保無人值守穩定產出。</li>
-              <li>Google Apps Script 對齊整點／半點觸發 GitHub Actions 與 GitHub Pages，零月費自動化部署，同步上架 Spotify、Apple Podcasts、YouTube 與 Pocket Casts。</li>
+              <li>嚴格分層架構（全部 487 項測試，含邊界、整合、品質測試）：確定性模組負責網址去重、時間窗、配額與同事件合併，Gemini 專責中文摘要、評分與多語口語腳本。</li>
+              <li>針對整點尖峰 503 實作模型自動切換（<code>3.5-flash-lite → 3.1-flash-lite → 3.5-flash → 3.6-flash</code>）與語音降級備援，確保無人值守穩定產出。</li>
+              <li>GitHub Actions 排程每 30 分鐘（:13／:43）更新 GitHub Pages（另有 Google Apps Script 對齊整點觸發，腳本不在該 repo），零月費自動化部署，同步上架 Spotify、Apple Podcasts、YouTube 與 Pocket Casts。</li>
             </ul>
-            <p class="tags"><span>Python</span><span>Gemini API &amp; Native Audio</span><span>GitHub Actions</span><span>Google Apps Script</span><span>Podcast RSS</span><span>282 Tests</span></p>
+            <p class="tags"><span>Python</span><span>Gemini API &amp; Native Audio</span><span>GitHub Actions</span><span>Google Apps Script</span><span>Podcast RSS</span><span>487 Tests</span></p>
             <div class="featured-foot">
               <a class="link-primary" href="https://aidailycast.com/" target="_blank" rel="noopener">📰 看每日 AI 新聞 ↗</a>
               <a class="link-secondary" href="projects/ai-daily-digest.html">看架構專頁 →</a>
@@ -360,7 +360,7 @@
             <ul class="featured-points">
               <li>不信任 LLM 輸出：嚴格驗證 JSON，錯就重試；「下週五」等相對期限由程式換算。</li>
               <li>含結果快取、並行抽取（<code>--workers</code>）、token 用量紀錄與 <code>diff</code> 比對。</li>
-              <li>157 項隱藏測試通過 156 項（AI 評審的隱藏測試，非正式成績）；自帶 268 項測試全過。</li>
+              <li>157 項隱藏測試通過 156 項（AI 評審的隱藏測試，非正式成績）；自帶 311 項測試全過。</li>
             </ul>
             <p class="tags"><span>Python</span><span>pytest</span><span>LLM API</span><span>HTTP API</span><span>CLI</span></p>
             <div class="featured-foot">
@@ -395,7 +395,7 @@
             <ul class="featured-points">
               <li>處理全形半形混用、跨時區換日（<code>tzdata</code>）與改版重送去重。</li>
               <li>串流去重將 100 萬行記憶體從 1,453 MB 降至 117 MB。</li>
-              <li>261 項隱藏測試全數通過（AI 評審的隱藏測試，非正式成績）；自帶 378 項測試全過。</li>
+              <li>261 項隱藏測試全數通過（AI 評審的隱藏測試，非正式成績）；自帶 414 項離線測試通過。</li>
             </ul>
             <p class="tags"><span>Python</span><span>pytest</span><span>LLM API</span><span>資料清理</span><span>串流去重</span></p>
             <div class="featured-foot">
@@ -430,7 +430,7 @@
             <p class="featured-one">完全跑在本機的求職助理：用 Ollama 跑對話與向量模型、Chroma 存本機索引、LangGraph 路由問答與履歷條件差距比對，資料全程不出電腦。</p>
             <ul class="featured-points">
               <li>問答必附原文摘句與檔案段落出處；資料裡找不到就直接回答「資料裡沒有」。</li>
-              <li>履歷逐項比對標示「符合／缺少」與履歷原句，年資與分數門檻交由程式驗證。</li>
+              <li>履歷逐項比對標示「符合／缺少」與履歷原句，程式用原句覆核數字門檻，模型與原句矛盾時標「待人工確認」。</li>
               <li>僅綁 <code>127.0.0.1</code> 並關閉遙測；本機私有資料不公開，網站只放虛構示範資料說明。</li>
             </ul>
             <p class="tags"><span>Ollama</span><span>Chroma</span><span>LangGraph</span><span>Streamlit</span><span>全地端隱私</span></p>
@@ -451,7 +451,7 @@
         <div>
           <p class="section-kicker">Podcast / AI Daily Digest</p>
           <h2 id="podcast-title">AI 每日日報 · 四語 Podcast</h2>
-          <p class="section-sub">每天自動更新的 AI 科技日報，通勤雙人對談形式，中文、日文、韓文、英文四個版本同步上架。網站與 Podcast 由 GitHub Actions + Google Apps Script 每 30 分鐘自動觸發更新。</p>
+          <p class="section-sub">每天自動更新的 AI 科技日報，通勤雙人對談形式，中文、日文、韓文、英文四個版本同步上架。網站與 Podcast 由 GitHub Actions 每 30 分鐘（:13／:43）排程更新（另有 Google Apps Script 對齊整點觸發）。</p>
         </div>
         <span class="podcast-badge">每日更新 · 4 語言</span>
       </div>

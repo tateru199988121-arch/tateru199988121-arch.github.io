@@ -10,7 +10,7 @@
 <meta property="og:title" content="費用報銷稽核工具｜游覺輝作品專頁">
 <meta property="og:description" content="費用報銷稽核工具：串流驗證並去重三份報銷匯出檔，用 LLM 分類並於失敗時自動降級規則判斷，換算新台幣稽核違規，提供冪等 HTTP API。100 萬行記憶體從 1,453 MB 降至 117 MB。">
 <meta property="og:url" content="https://tateru199988121-arch.github.io/projects/expense-audit.html">
-<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/meeting-actions/01.png">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/og-default.png">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +93,7 @@
           <ol class="intro-points">
             <li><span class="intro-idx" aria-hidden="true">01</span><span>AI 分類最多重試 3 次，仍失敗就改用規則判斷，每筆標明來源，整批不中斷。</span></li>
             <li><span class="intro-idx" aria-hidden="true">02</span><span>抓得到人工容易漏的細節，例如跨時區換日造成「先申請、後消費」。</span></li>
-            <li><span class="intro-idx" aria-hidden="true">03</span><span>改成串流處理後，大檔記憶體從 1,453 MB 降到 117 MB；378 項離線自動化測試。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">03</span><span>改成串流處理後，大檔記憶體從 1,453 MB 降到 117 MB；414 項離線自動化測試通過。</span></li>
           </ol>
           <dl class="intro-impact">
             <dt>對企業的意義</dt>
@@ -304,7 +304,7 @@
           </div>
         </li>
         <li>
-          <strong>執行全部 378 項離線自動化測試</strong>
+          <strong>執行全部離線自動化測試（414 項通過）</strong>
           <div class="terminal">
             <pre class="terminal-body"><span class="prompt">$ </span>.venv/bin/python -m pytest -q</pre>
           </div>
@@ -350,7 +350,7 @@
         <li><strong>Python（3.9+ 與標準函式庫）</strong>拿它實作串流讀檔、文字正規化、三檔關聯去重、換匯稽核與內建 HTTP 伺服器。</li>
         <li><strong>tzdata</strong>拿它統一跨作業系統的時區資料庫，確保時區換日與日光節約時間判定在任何機器上結果一致。</li>
         <li><strong>openai、anthropic Python SDK</strong>拿它封裝 <code>RealLLM</code>／<code>MockLLM</code> 介面，支援 OpenAI 相容端點（含 OpenRouter）與 Anthropic。</li>
-        <li><strong>pytest</strong>拿它執行 378 項離線測試，涵蓋通用規格、時區換日、DST 邊界、同版本衝突、LLM 重試與冪等鍵衝突。</li>
+        <li><strong>pytest</strong>拿它執行 414 項離線測試，涵蓋通用規格、時區換日、DST 邊界、同版本衝突、LLM 重試與冪等鍵衝突。</li>
       </ul>
     </div>
   </section>
@@ -419,7 +419,7 @@
             </div>
             <div class="challenge-row">
               <dt>結果與依據</dt>
-              <dd>必做 4 條需求於 33 分鐘全綠；AI 評審另寫的 261 項隱藏測試全數通過（非正式成績）；本 repo 自帶 378 項測試全過，並以 <code>tests/test_delivery.py</code> 確保 <code>sample-output/</code> 可逐位元組重現。</dd>
+              <dd>必做 4 條需求於 33 分鐘全綠；AI 評審另寫的 261 項隱藏測試全數通過（非正式成績）；本 repo 自帶 414 項離線測試通過，並以 <code>tests/test_delivery.py</code> 確保 <code>sample-output/</code> 可逐位元組重現。</dd>
             </div>
           </dl>
         </article>
@@ -435,7 +435,7 @@
       <div class="repo-box">
         <div>
           <h3>tateru199988121-arch / expense-audit</h3>
-          <p>完整原始碼、378 項離線測試、逐位元組可重現的範例輸出與完整開發提交紀錄。</p>
+          <p>完整原始碼、414 項離線測試、逐位元組可重現的範例輸出與完整開發提交紀錄。</p>
         </div>
         <a class="btn primary" href="https://github.com/tateru199988121-arch/expense-audit">前往 GitHub Repo →</a>
       </div>

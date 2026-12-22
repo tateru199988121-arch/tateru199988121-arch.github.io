@@ -61,7 +61,7 @@
       </div>
       <h1 id="proj-title">AI 家電客服（兩端 agent）</h1>
       <p class="one-liner">面向<strong>家電顧客與客服人員</strong>的冷氣客服示範網站（AI家電網）：顧客端提供對話式追問、自助排解與急件轉人工；客服工作台提供「AI 草稿（固定流程・建議）」與「讓 AI 選工具（agent 試驗）」雙按鈕，工具清單、急件分流、資料權限、保固計算與對外引用皆由程式把關，並可於「AI 處理過程」面板核對每一步、理由與耗時。</p>
-      <p class="notice-bar">說明：這是一份 AI 客服兩端 agent 的示範專案，所有品牌、知識庫（虛構家電公司知識庫，如 AI家電網、晴居家電）、文件與案件皆為虛構資料；原為實作練習題，出題原文與面試準備資料不公開。本系統僅綁本機執行、沒有登入與身分驗證、案件僅存記憶體，不可直接對外部署。</p>
+      <p class="notice-bar">說明：這是一份 AI 客服兩端 agent 的示範專案，所有品牌、知識庫（虛構家電公司知識庫，如 AI家電網、晴居家電）、文件與案件皆為虛構資料；原為實作練習題，出題原文與面試準備資料不公開。本系統預設僅綁本機執行（強制 Host／Origin 檢查；客服工作台 <code>/agent</code> 以隨機 session cookie 或顯式 token 保護，非完整的使用者登入系統）、案件僅存記憶體，不可直接對外部署。</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/tateru199988121-arch/appliance-cs-agent">查看 GitHub 原始碼</a>
         <a class="btn" href="#howto">本機離線試跑</a>
@@ -374,7 +374,7 @@
     <div class="wrap narrow">
       <p class="section-kicker">02 / Quickstart</p>
       <h2 id="howto-title">怎麼用</h2>
-      <p class="section-sub">本作品無線上展示，需於本機執行。可用離線決策表免金鑰試跑，或由設定持有人在 <code>.env</code> 配置後啟用真實模型（僅綁本機、沒有登入）。</p>
+      <p class="section-sub">本作品無線上展示，需於本機執行。可用離線決策表免金鑰試跑，或由設定持有人在 <code>.env</code> 配置後啟用真實模型（預設僅綁本機，強制 Host／Origin 檢查；沒有使用者登入系統）。</p>
 
       <ol class="steps-list">
         <li>

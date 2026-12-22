@@ -89,7 +89,7 @@
           <ol class="intro-points">
             <li><span class="intro-idx" aria-hidden="true">01</span><span><strong>資料全程留本機</strong>：Ollama（<code>127.0.0.1:11434</code>，搭 <code>OLLAMA_NO_CLOUD=1</code>）跑 <code>qwen3.6:27b</code> 與 <code>bge-m3</code>，Streamlit 只綁 <code>127.0.0.1:8501</code>，並關閉 LangChain／Chroma 遙測。</span></li>
             <li><span class="intro-idx" aria-hidden="true">02</span><span><strong>查資料必附出處，找不到直接拒答</strong>：查詢薪資、地點、經歷等細節時回傳原文摘句與檔案段落出處；文件裡沒寫就直接回答「資料裡沒有」，不編造答案。</span></li>
-            <li><span class="intro-idx" aria-hidden="true">03</span><span><strong>履歷逐項比對＋程式核對數字</strong>：逐條檢查職缺條件標示「符合」或「缺少」並附履歷原句，年資與分數等數字門檻交給程式驗證，不替使用者捏造經歷。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">03</span><span><strong>履歷逐項比對＋程式用原句覆核</strong>：逐條檢查職缺條件標示「符合」或「缺少」並附履歷原句；程式用原句覆核數字門檻，模型與原句矛盾時標為「待人工確認」而不自動改判，不替使用者捏造經歷。</span></li>
           </ol>
           <dl class="intro-impact">
             <dt>對企業的意義</dt>
@@ -126,16 +126,16 @@
 
         <figure class="shot-card">
           <div class="shot-frame shot-frame-full">
-            <img src="../assets/local-agent/02-resume-match.png" alt="地端求職助理履歷比對實機畫面：以虛構示範資料與本機 qwen3.6:27b 逐項比對銀鯨算力科技職缺與虛構履歷雲曉嵐，輸出條件、結果與履歷原句三欄表格，比對耗時 71.1 秒" width="841" height="791" loading="lazy" data-asset-preview>
+            <img src="../assets/local-agent/02-resume-match.png" alt="地端求職助理履歷比對實機畫面：以虛構示範資料與本機 qwen3.6:27b 逐項比對銀鯨算力科技職缺與虛構履歷雲曉嵐，輸出條件、結果與履歷原句三欄表格；第 1 列（3 年以上 B2B 軟體或 AI 產品經理經驗）顯示「待人工確認：程式發現履歷有符合此門檻的原句（4 年），模型判為缺少，請人工確認」，其餘列為符合或缺少，比對耗時 86.8 秒、呼叫模型 3 次" width="841" height="791" loading="lazy" data-asset-preview>
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 02</span><span>qwen3.6:27b</span></div>
-              <div class="media-placeholder-body"><strong>履歷逐項比對實機截圖</strong>條件、結果與履歷原句對照表（比對耗時 71.1 秒）</div>
+              <div class="media-placeholder-body"><strong>履歷逐項比對實機截圖</strong>條件、結果與履歷原句對照表，含一列「待人工確認」（比對耗時 86.8 秒）</div>
               <div class="media-placeholder-path">assets/local-agent/02-resume-match.png</div>
             </div>
           </div>
           <figcaption class="shot-body">
             <h3>2. 履歷條件差距比對（虛構示範資料 · 本機 <code>qwen3.6:27b</code>）</h3>
-            <p>選定虛構職缺「銀鯨算力科技｜資深地端 AI 產品經理」與虛構履歷「雲曉嵐」，以三欄表格列出條件、符合／缺少判定與履歷原句。<strong>實測比對耗時 71.1 秒</strong>（真實量測，單次多步驟推論確實偏慢；改用 <code>qwen3.5:9b</code> 較快但較易漏判或誤判，且 27B 仍可能判錯，結果務必對照右側履歷原句自行核對）。</p>
+            <p>選定虛構職缺「銀鯨算力科技｜資深地端 AI 產品經理」與虛構履歷「雲曉嵐」，以三欄表格列出條件、符合／缺少判定與履歷原句。<strong>實測比對耗時 86.8 秒、呼叫模型 3 次</strong>（真實量測，單次多步驟推論確實偏慢）。這次 27B 模型把「3 年以上」誤判為「缺少」，但履歷原句寫的是 4 年；程式的數字門檻檢查發現矛盾後，第 1 列標為<strong>「待人工確認」</strong>並附上原句，<strong>不會自動改成「符合」</strong>，交由使用者自行判斷。其餘列為符合或缺少。改用 <code>qwen3.5:9b</code> 較快但較易漏判或誤判，結果務必對照右側履歷原句自行核對。</p>
           </figcaption>
         </figure>
       </div>
@@ -178,7 +178,7 @@
             </div>
             <div class="challenge-row">
               <dt>結果</dt>
-              <dd>以三欄表格呈現「條件」、「結果（符合／缺少）」、「履歷原句」，年資與分數等數字門檻交由程式驗證，展開下方「完整結果與出處」可逐條核對檔案段落編號，絕不編造履歷沒寫過的經歷。</dd>
+              <dd>以三欄表格呈現「條件」、「結果（符合／缺少／待人工確認）」、「履歷原句」；有數字門檻時程式用原句覆核，模型判缺少但原句達標就標「待人工確認」，展開下方「完整結果與出處」可逐條核對檔案段落編號，絕不編造履歷沒寫過的經歷。</dd>
             </div>
           </dl>
         </article>
@@ -192,7 +192,7 @@
             </div>
             <div class="challenge-row">
               <dt>隔離</dt>
-              <dd><code>data/private/</code> 與本機索引 <code>.job-assistant/</code> 均列入 <code>.gitignore</code>，且儲存的檔案權限僅限本機目前帳號讀寫，不會進入公開網站或 Git 倉庫。</dd>
+              <dd><code>data/private/</code> 與舊版專案內 <code>.job-assistant/</code> 均列入 <code>.gitignore</code>；本機索引改放每帳號私有目錄（權限 0700／0600），儲存的檔案權限僅限本機目前帳號讀寫，不會進入公開網站或 Git 倉庫。</dd>
             </div>
           </dl>
         </article>
@@ -205,7 +205,7 @@
     <div class="wrap">
       <p class="section-kicker">Architecture</p>
       <h2 id="arch-title">地端系統架構與資料流</h2>
-      <p class="section-sub">所有服務均只監聽 <code>127.0.0.1</code>、關閉外部追蹤與遙測；LangGraph 負責路由，切段去重與數字門檻交給程式，模型僅在本機 Ollama 執行推論與向量化。</p>
+      <p class="section-sub">所有服務均只監聽 <code>127.0.0.1</code>、關閉外部追蹤與遙測；LangGraph 負責路由，切段去重與數字門檻覆核交給程式，模型僅在本機 Ollama 執行推論與向量化。</p>
       <div class="arch-svg-card">
         <svg class="arch-svg" role="img" viewBox="0 0 520 710" aria-labelledby="arch-local-title arch-local-desc">
           <title id="arch-local-title">地端求職助理系統架構圖</title>
@@ -243,7 +243,7 @@
           <!-- 3. Chroma 索引 + Ollama bge-m3 -->
           <rect x="20" y="246" width="232" height="88" rx="12" class="node-store"/>
           <text x="136" y="275" text-anchor="middle" class="svg-title">Chroma 本機索引</text>
-          <text x="136" y="299" text-anchor="middle" class="svg-mono">.job-assistant/</text>
+          <text x="136" y="299" text-anchor="middle" class="svg-mono">每帳號私有目錄 0700／0600</text>
           <text x="136" y="321" text-anchor="middle" class="svg-sub">關閉匿名遙測 · 不進 Git</text>
 
           <rect x="268" y="246" width="232" height="88" rx="12" class="node-llm"/>
@@ -267,7 +267,7 @@
           <!-- 5. 本機對話模型 + 確定性覆核 -->
           <rect x="20" y="488" width="232" height="92" rx="12" class="node-code"/>
           <text x="136" y="517" text-anchor="middle" class="svg-title">程式門檻驗證與出處</text>
-          <text x="136" y="541" text-anchor="middle" class="svg-sub">年資／分數門檻由程式核對</text>
+          <text x="136" y="541" text-anchor="middle" class="svg-sub">數字門檻由程式用原句覆核</text>
           <text x="136" y="564" text-anchor="middle" class="svg-sub">查無資料 → 資料裡沒有</text>
 
           <rect x="268" y="488" width="232" height="92" rx="12" class="node-llm"/>
@@ -305,7 +305,7 @@
           <li class="arch-step arch-step-store">
             <span class="arch-step-stage">STEP 04</span>
             <p class="arch-step-title">Chroma 本機索引</p>
-            <p class="arch-step-mono">.job-assistant/</p>
+            <p class="arch-step-mono">每帳號私有目錄 0700／0600</p>
             <p class="arch-step-sub">關閉匿名遙測 · 不進 Git</p>
           </li>
           <li class="arch-step arch-step-llm">
@@ -323,7 +323,7 @@
           <li class="arch-step arch-step-code">
             <span class="arch-step-stage">STEP 07</span>
             <p class="arch-step-title">程式門檻驗證與出處</p>
-            <p class="arch-step-sub">年資／分數門檻由程式核對</p>
+            <p class="arch-step-sub">數字門檻由程式用原句覆核</p>
             <p class="arch-step-sub">查無資料 → 資料裡沒有</p>
           </li>
           <li class="arch-step arch-step-llm">
@@ -347,8 +347,8 @@
       </div>
       <div class="arch-summary">
         <ul>
-          <li><strong>資料怎麼流</strong>：使用者透過 <code>啟動.command</code> 開啟 <code>ui/app.py</code>（或執行 <code>cli.py</code>），先將履歷與職缺切段去重並經本機 Ollama <code>bge-m3</code> 寫入 Chroma（<code>.job-assistant/</code>）；提問時由 LangGraph 路由至問答或比對分支，檢索段落後交由本機模型與程式覆核輸出。</li>
-          <li><strong>哪些由程式算</strong>：僅監聽 <code>127.0.0.1</code> 與檔案權限隔離、關閉 LangChain／Chroma 遙測、依「工作內容／條件要求／經歷」切段與「公司＋職稱」去重、LangGraph 流程狀態與工具路由，以及履歷比對中的年資／分數等數字門檻驗證皆由程式把關。</li>
+          <li><strong>資料怎麼流</strong>：使用者透過 <code>啟動.command</code> 開啟 <code>ui/app.py</code>（或執行 <code>cli.py</code>），先將履歷與職缺切段去重並經本機 Ollama <code>bge-m3</code> 寫入 Chroma（每帳號私有目錄，權限 0700／0600）；提問時由 LangGraph 路由至問答或比對分支，檢索段落後交由本機模型與程式覆核輸出。</li>
+          <li><strong>哪些由程式算</strong>：僅監聽 <code>127.0.0.1</code> 與檔案權限隔離、關閉 LangChain／Chroma 遙測、依「工作內容／條件要求／經歷」切段與「公司＋職稱」去重、LangGraph 流程狀態與工具路由，以及履歷比對中的數字門檻覆核（模型與原句矛盾時請人工確認，不自動改判）皆由程式處理。</li>
           <li><strong>哪些交給 LLM</strong>：文字向量化（<code>bge-m3</code>）與問答摘錄、條件語意比對、覆核（<code>qwen3.6:27b</code>，可切換較輕量的 <code>qwen3.5:9b</code>）皆在本機 Ollama 執行，完全不呼叫任何外部雲端 API。</li>
         </ul>
       </div>
@@ -398,9 +398,9 @@
       <ul class="feature-grid">
         <li><strong>附原文與段落出處的問答</strong>查詢職缺薪資、地點、條件或履歷經歷時，強制回傳原文摘句與檔案段落出處，方便人工一眼核對。</li>
         <li><strong>查無資料明確拒答</strong>針對文件裡未記載的細節（如虛構職缺沒寫員工宿舍），直接回覆「資料裡沒有」，避免地端模型亂編。</li>
-        <li><strong>履歷與職缺逐項差距比對</strong>拆解職缺條件逐項檢查，以表格標出「符合」或「缺少」並附上對應履歷原句，年資與分數等數字門檻由程式核對。</li>
+        <li><strong>履歷與職缺逐項差距比對</strong>拆解職缺條件逐項檢查，以表格標出「符合」或「缺少」並附上對應履歷原句；程式用原句覆核數字門檻，並在模型與原句矛盾時請人工確認。</li>
         <li><strong>多格式本機匯入與去重</strong>支援上傳 <code>.pdf</code>、<code>.docx</code>、<code>.md</code>、<code>.txt</code> 履歷與貼上職缺文字，依段落切段並依「公司＋職稱」避免重複儲存。</li>
-        <li><strong>全地端隱私隔離</strong>Ollama 與 Streamlit 皆只綁 <code>127.0.0.1</code>、關閉遙測與追蹤，<code>data/private/</code> 與 <code>.job-assistant/</code> 不進 Git 且限制本機帳號讀寫權限。</li>
+        <li><strong>全地端隱私隔離</strong>Ollama 與 Streamlit 皆只綁 <code>127.0.0.1</code>、關閉遙測與追蹤，<code>data/private/</code> 不進 Git，索引放每帳號私有目錄，皆限制本機帳號讀寫權限（0700／0600）。</li>
         <li><strong>25 題虛構資料評測腳本</strong>內建 20 題可答與 5 題「資料裡沒有」虛構評測集（<code>scripts/eval.py</code>），記錄每題回答、出處、耗時與初步檢查結果。</li>
       </ul>
     </div>
@@ -413,10 +413,10 @@
       <h2 id="stack-title">用了什麼</h2>
       <ul class="stack-list">
         <li><strong>Ollama（<code>qwen3.6:27b</code> / <code>qwen3.5:9b</code>、<code>bge-m3</code>）</strong>拿它在本機執行對話推論與多語文本向量化，全程不送資料到外部雲端。</li>
-        <li><strong>Chroma（本機持久化模式）</strong>拿它儲存切段後的履歷與職缺向量索引（<code>.job-assistant/</code>），免另架獨立資料庫伺服器並關閉匿名遙測。</li>
+        <li><strong>Chroma（本機持久化模式）</strong>拿它儲存切段後的履歷與職缺向量索引（每帳號私有目錄），免另架獨立資料庫伺服器並關閉匿名遙測。</li>
         <li><strong>LangGraph</strong>拿它實作問題路由與多步驟流程（區分「查資料」與「履歷差距比對」工具呼叫與覆核）。</li>
         <li><strong>Streamlit 與 <code>啟動.command</code></strong>拿它打造只綁定 <code>127.0.0.1:8501</code> 的本機網頁介面與一鍵環境檢查啟動器。</li>
-        <li><strong>Python（切段、數字核對與評測）</strong>拿它處理 PDF／DOCX／Markdown 切段、去重、數字門檻驗證與 <code>scripts/eval.py</code> 離線評測紀錄。</li>
+        <li><strong>Python（切段、數字核對與評測）</strong>拿它處理 PDF／DOCX／Markdown 切段、去重、數字門檻覆核與 <code>scripts/eval.py</code> 離線評測紀錄。</li>
       </ul>
     </div>
   </section>
@@ -464,7 +464,11 @@
             </div>
             <div class="challenge-row">
               <dt>推論速度</dt>
-              <dd>預設 <code>qwen3.6:27b</code> 跑完路由、檢索、比對與覆核，單題通常需要 1 分鐘以上；追求速度可於畫面切換 <code>qwen3.5:9b</code>，品質會隨模型大小變化。</dd>
+              <dd>預設 <code>qwen3.6:27b</code> 跑完路由、檢索、比對與覆核，單題約 100 秒（實測問答 100.4 秒、比對 86.8 秒）；9B（<code>qwen3.5:9b</code>）較快但較不準，品質會隨模型大小變化。</dd>
+            </div>
+            <div class="challenge-row">
+              <dt>清除索引</dt>
+              <dd>「清除索引」是一般檔案刪除，不是安全抹除；若需防範實體磁碟鑑識，請另用全碟加密。</dd>
             </div>
             <div class="challenge-row">
               <dt>PDF 限制</dt>

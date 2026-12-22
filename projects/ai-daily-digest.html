@@ -10,7 +10,7 @@
 <meta property="og:title" content="AI 每日日報（ai-daily-digest）｜游覺輝作品專頁">
 <meta property="og:description" content="AI 每日日報：24/7 零伺服器成本全自動 AI 情報引擎與 4 國語言雙人 Podcast 工廠，串接 33 個全球來源、Gemini 摘要與 Native Audio 語音合成，同步上架 Apple Podcasts、Spotify、YouTube 與 Pocket Casts。">
 <meta property="og:url" content="https://tateru199988121-arch.github.io/projects/ai-daily-digest.html">
-<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/partpilot/02.png">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/og-default.png">
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +68,7 @@
         <span class="pill-status">Python · Gemini Native Audio · GitHub Actions</span>
       </div>
       <h1 id="proj-title">AI 每日日報（ai-daily-digest）</h1>
-      <p class="one-liner"><strong>24/7 全自動、零伺服器月費（$0/月）</strong>的全球 AI 情報聚合網站與 <strong>4 國語言雙人 Podcast 工廠</strong>：整點／半點自動抓取 33 個全球 AI 來源，每天台灣時間 07:00 產出精選中文日報與中／日／韓／英四語真人感通勤 Podcast，並同步自動上架至 Apple Podcasts、Spotify、YouTube 與 Pocket Casts。</p>
+      <p class="one-liner"><strong>24/7 全自動、零伺服器月費（$0/月）</strong>的全球 AI 情報聚合網站與 <strong>4 國語言雙人 Podcast 工廠</strong>：每 30 分鐘自動抓取 33 個全球 AI 來源，每天台灣時間 07:00 產出精選中文日報與中／日／韓／英四語真人感通勤 Podcast，並同步自動上架至 Apple Podcasts、Spotify、YouTube 與 Pocket Casts。</p>
       <div class="actions">
         <a class="btn primary" href="https://aidailycast.com/" target="_blank" rel="noopener">📰 看每日 AI 新聞網站</a>
         <a class="btn" href="https://open.spotify.com/show/3vPeNPZL1DPqoxuaNOhAq9" target="_blank" rel="noopener">🎧 Spotify 中文版</a>
@@ -98,9 +98,9 @@
         <div class="intro-body">
           <p class="intro-lead">不是只有「寫程式跑一次」，而是完整打通「資料抓取 → 去重評分 → 多語音檔生成 → 自動化測試把關 → 雲端排程部署 → 跨國 Podcast 平台分發」的真實線上產品。</p>
           <ol class="intro-points">
-            <li><span class="intro-idx" aria-hidden="true">01</span><span><strong>確定性核心 × LLM 分工</strong>：網址正規化去重、24 小時時間窗、來源配額、同事件合併由純 Python（無網路依賴、282 項測試鎖定）把關；Gemini 專責中文摘要、分類、評分與多語口語改寫。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">01</span><span><strong>確定性核心 × LLM 分工</strong>：網址正規化去重、24 小時時間窗、來源配額、同事件合併由純 Python（無網路依賴、全部 487 項測試（含邊界、整合、品質測試）鎖定）把關；Gemini 專責中文摘要、分類、評分與多語口語改寫。</span></li>
             <li><span class="intro-idx" aria-hidden="true">02</span><span><strong>動態長度 4 國雙人 Podcast</strong>：每天 07:00 依高分新聞量動態調整片長（3～8 分鐘），以 Gemini Native Audio TTS 合成中／日／韓／英四語自然雙人對談，並具備 <code>edge-tts</code> 自動降級與 HTTP 503 模型切換備援。</span></li>
-            <li><span class="intro-idx" aria-hidden="true">03</span><span><strong>$0/月 Serverless 自動運維</strong>：Google Apps Script 精準對齊整點／半點觸發 GitHub Actions，每次部署前強制通過全部單元測試，產出靜態網站、JSON Feed 與 4 條標準 iTunes RSS 推送至 GitHub Pages。</span></li>
+            <li><span class="intro-idx" aria-hidden="true">03</span><span><strong>$0/月 Serverless 自動運維</strong>：GitHub Actions 排程每 30 分鐘（:13／:43）執行；另有 Google Apps Script 對齊整點觸發（腳本不在本 repo，無法於此核對）；每次部署前強制通過全部測試，產出靜態網站、JSON Feed 與 4 條標準 iTunes RSS 推送至 GitHub Pages。</span></li>
           </ol>
           <dl class="intro-impact">
             <dt>作品亮點</dt>
@@ -148,7 +148,7 @@
       <div class="arch-svg-card">
         <svg class="arch-svg" role="img" viewBox="0 0 520 710" aria-labelledby="arch-digest-title arch-digest-desc">
           <title id="arch-digest-title">AI 每日日報 24/7 自動化管線架構圖</title>
-          <desc id="arch-digest-desc">展示 Google Apps Script 精準排程觸發 GitHub Actions 後，依序經過 pytest 守門、33 來源抓取、core 確定性處理、Gemini 摘要與四語 TTS 生成、靜態建置並分發至網站與 Podcast 平台的流程。</desc>
+          <desc id="arch-digest-desc">展示 GitHub Actions 排程（另有 Google Apps Script 對齊整點觸發）啟動後，依序經過 pytest 守門、33 來源抓取、core 確定性處理、Gemini 摘要與四語 TTS 生成、靜態建置並分發至網站與 Podcast 平台的流程。</desc>
           <defs>
             <marker id="ad-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow"/>
@@ -160,16 +160,16 @@
 
           <!-- 1. 排程觸發 -->
           <rect x="30" y="16" width="460" height="76" rx="12" class="node-io"/>
-          <text x="260" y="45" text-anchor="middle" class="svg-title">Google Apps Script（對齊 :00 / :30 觸發）</text>
-          <text x="260" y="69" text-anchor="middle" class="svg-mono">POST workflow_dispatch · Fine-grained PAT</text>
+          <text x="260" y="45" text-anchor="middle" class="svg-title">GitHub Actions 排程（:13／:43，每 30 分鐘）</text>
+          <text x="260" y="69" text-anchor="middle" class="svg-mono">cron 排程 · 另有 Apps Script 整點觸發</text>
 
           <line x1="260" y1="92" x2="260" y2="122" class="arch-edge" marker-end="url(#ad-arrow)"/>
 
           <!-- 2. CI 守門與 33 來源收集 -->
           <rect x="20" y="124" width="232" height="88" rx="12" class="node-code"/>
           <text x="136" y="153" text-anchor="middle" class="svg-title">1. pytest 測試守門</text>
-          <text x="136" y="177" text-anchor="middle" class="svg-mono">test_boundaries.py</text>
-          <text x="136" y="199" text-anchor="middle" class="svg-sub">282 tests · AST 邊界檢查</text>
+          <text x="136" y="177" text-anchor="middle" class="svg-mono">含邊界、整合、品質測試</text>
+          <text x="136" y="199" text-anchor="middle" class="svg-sub">全部測試 487 項</text>
 
           <rect x="268" y="124" width="232" height="88" rx="12" class="node-code"/>
           <text x="384" y="153" text-anchor="middle" class="svg-title">2. 33 個 AI 來源收集</text>
@@ -224,14 +224,14 @@
         <ol class="arch-flow-mobile" aria-label="系統架構逐步流程">
           <li class="arch-step arch-step-io">
             <span class="arch-step-stage">STEP 01</span>
-            <p class="arch-step-title">Google Apps Script（對齊 :00 / :30 觸發）</p>
-            <p class="arch-step-mono">POST workflow_dispatch · Fine-grained PAT</p>
+            <p class="arch-step-title">GitHub Actions 排程（:13／:43，每 30 分鐘）</p>
+            <p class="arch-step-mono">cron 排程 · 另有 Apps Script 整點觸發</p>
           </li>
           <li class="arch-step arch-step-code">
             <span class="arch-step-stage">STEP 02</span>
             <p class="arch-step-title">1. pytest 測試守門</p>
-            <p class="arch-step-mono">test_boundaries.py</p>
-            <p class="arch-step-sub">282 tests · AST 邊界檢查</p>
+            <p class="arch-step-mono">含邊界、整合、品質測試</p>
+            <p class="arch-step-sub">全部測試 487 項</p>
           </li>
           <li class="arch-step arch-step-code">
             <span class="arch-step-stage">STEP 03</span>
@@ -284,9 +284,9 @@
       </div>
       <div class="arch-summary">
         <ul>
-          <li><strong>資料怎麼流</strong>：Google Apps Script 每逢 <code>:00</code>／<code>:30</code> 觸發 GitHub Actions（$0/月），先跑 282 項 <code>pytest</code> 守門，再由 <code>sources/</code> 收集 33 個 AI 來源、經 <code>core/</code> 去重配額與 Gemini 摘要語音生成，最後由 <code>site_builder/</code> 發布至 GitHub Pages 與四大 Podcast 平台。</li>
+          <li><strong>資料怎麼流</strong>：GitHub Actions 排程每 30 分鐘（<code>:13</code>／<code>:43</code>）執行（$0/月；另有 Google Apps Script 對齊整點觸發，腳本不在本 repo，無法於此核對），先跑全部 487 項 <code>pytest</code> 守門，再由 <code>sources/</code> 收集 33 個 AI 來源、經 <code>core/</code> 去重配額與 Gemini 摘要語音生成，最後由 <code>site_builder/</code> 發布至 GitHub Pages 與四大 Podcast 平台。</li>
           <li><strong>哪些由程式算</strong>：AST 邊界檢查（<code>tests/test_boundaries.py</code>、<code>test_http_boundary.py</code>）、統一 HTTP 邊界（<code>http.py</code>）、URL 正規化去重、24 小時時間窗、來源配額、同事件合併、<code>Decimal</code> 預算帳本與 <code>ffmpeg</code> 音訊／RSS 封裝全由 Python 確定性處理。</li>
-          <li><strong>哪些交給 LLM</strong>：Gemini REST API 負責批次摘要、分類、評分與在地化四語雙人對談腳本，Gemini Native Audio 負責合成語音；遇 HTTP 503 自動降級切換模型（<code>3.5-flash-lite → 2.5-flash-lite → 2.5-flash</code>），語音失敗自動退回 <code>edge-tts</code>。</li>
+          <li><strong>哪些交給 LLM</strong>：Gemini REST API 負責批次摘要、分類、評分與在地化四語雙人對談腳本，Gemini Native Audio 負責合成語音；遇 HTTP 503 自動降級切換模型（<code>3.5-flash-lite → 3.1-flash-lite → 3.5-flash → 3.6-flash</code>），語音失敗自動退回 <code>edge-tts</code>。</li>
         </ul>
       </div>
     </div>
@@ -301,7 +301,7 @@
         <article class="other-card" data-glow-card>
           <div class="other-top">
             <h3>嚴格分層與架構邊界測試</h3>
-            <span class="pill-status accent">282 tests</span>
+            <span class="pill-status accent">487 tests</span>
           </div>
           <p><code>tests/test_boundaries.py</code> 與 <code>tests/test_http_boundary.py</code> 以 AST 自動檢查匯入邊界，確保 <code>core/</code> 絕不依賴網路與 LLM、<code>sources/</code> 僅能透過統一的 <code>http.py</code> 發請求。</p>
         </article>
@@ -310,7 +310,7 @@
             <h3>多層 API 容錯與自動降級</h3>
             <span class="pill-status accent">高可用</span>
           </div>
-          <p>針對雲端免費額度與尖峰 HTTP 503：摘要器內建退避重試與 <code>gemini-3.5-flash-lite → 2.5-flash-lite → 2.5-flash</code> 自動切換；語音端內建 Gemini Native Audio 失敗自動降級至雙聲線 <code>edge-tts</code>。</p>
+          <p>針對雲端免費額度與尖峰 HTTP 503：摘要器內建退避重試與 <code>gemini-3.5-flash-lite → 3.1-flash-lite → 3.5-flash → 3.6-flash</code> 自動切換；語音端內建 Gemini Native Audio 失敗自動降級至雙聲線 <code>edge-tts</code>。</p>
         </article>
         <article class="other-card" data-glow-card>
           <div class="other-top">
@@ -341,7 +341,7 @@
           <p class="tags">
             <span>Python 3.12</span>
             <span>httpx</span>
-            <span>pytest (282 tests)</span>
+            <span>pytest (487 tests)</span>
             <span>AST 邊界測試</span>
             <span>ffmpeg</span>
             <span>RSS 2.0 / iTunes XML</span>
@@ -364,7 +364,7 @@
             <span>Vanilla HTML / CSS / JS</span>
             <span>60fps Canvas 互動光場</span>
             <span>GitHub Actions CI/CD</span>
-            <span>Google Apps Script 整點排程</span>
+            <span>GitHub Actions 排程（:13／:43）＋ Google Apps Script 整點觸發</span>
             <span>GitHub Pages</span>
           </p>
         </div>
@@ -396,7 +396,7 @@
             <h3>GitHub 免費排程延遲／丟包</h3>
             <span class="pill-status">已實測解決</span>
           </div>
-          <p>實測發現 GitHub Actions 免費版內建 <code>schedule</code> 在新倉庫容易被延遲數小時。改由 Google Apps Script 以自我排程函式對齊每小時 <code>:00</code> 與 <code>:30</code> 呼叫 <code>workflow_dispatch</code>，達到 24/7 電腦關機也準時更新。</p>
+          <p>實測發現 GitHub Actions 免費版內建 <code>schedule</code> 在新倉庫容易被延遲數小時。repo 內的排程改為避開尖峰的 <code>:13</code>／<code>:43</code>（每 30 分鐘一次）；另有 Google Apps Script 對齊整點呼叫 <code>workflow_dispatch</code>（腳本不在本 repo，無法於此核對），目標是 24/7 電腦關機也準時更新。</p>
         </article>
         <article class="other-card" data-glow-card>
           <div class="other-top">

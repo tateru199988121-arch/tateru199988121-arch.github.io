@@ -348,7 +348,7 @@ M026 attempt 3: empty response</pre>
           </div>
         </li>
         <li>
-          <strong>執行全部 268 項離線自動化測試</strong>
+          <strong>執行全部 311 項離線自動化測試</strong>
           <div class="terminal">
             <pre class="terminal-body"><span class="prompt">$ </span>.venv/bin/python -m pytest -q</pre>
           </div>
@@ -381,7 +381,7 @@ M026 attempt 3: empty response</pre>
         <li><strong>LLM 抽取與嚴格重試（<code>extract</code>）</strong>不信任模型輸出，嚴格驗證 JSON 與必填欄位，失敗自動重試並於 stderr 留下逐次紀錄；支援偵測非與會者負責人警告（如 <code>OWNER_NOT_ATTENDEE</code>）。</li>
         <li><strong>程式端相對期限換算</strong>將「下週五」這類相對期限交由 <code>actions/deadline.py</code> 依會議日期換算成標準 <code>YYYY-MM-DD</code>，不交給 LLM 猜。</li>
         <li><strong>依負責人逾期統計（<code>report</code>）</strong>依指定基準日 <code>--today</code> 統計每位負責人的總待辦、已逾期、7 天內到期與無期限項目，同時標記排除的失敗會議數。</li>
-        <li><strong>HTTP API 與簡易網頁（<code>serve</code>，B1）</strong>提供即時抽取 API 與內建 <code>GET /</code> 簡易操作網頁，檢查設定缺漏與 port 合法性。</li>
+        <li><strong>HTTP API 與簡易網頁（<code>serve</code>，B1）</strong>提供即時抽取 API 與內建 <code>GET /</code> 簡易操作網頁，檢查設定缺漏與 port 合法性；<code>serve</code> 預設綁定 <code>127.0.0.1</code>（可用 <code>--host</code> 調整），並提供 Bearer Token 驗證、跨站 <code>Origin</code> 檢查、每來源速率限制與併發上限。</li>
         <li><strong>快取、並行、用量紀錄與比對（B2–B5）</strong>支援本地結果快取（<code>--no-cache</code> 可關閉）、<code>--workers 1–8</code> 並行抽取、<code>--log</code> 記錄呼叫與 token 用量，以及 <code>diff</code> 比對兩份結果檔。</li>
       </ul>
     </div>
@@ -393,10 +393,10 @@ M026 attempt 3: empty response</pre>
       <p class="section-kicker">04 / Tech Stack</p>
       <h2 id="stack-title">用了什麼</h2>
       <ul class="stack-list">
-        <li><strong>Python（3.9+ 與標準函式庫）</strong>拿它實作驗證器、相對期限換算引擎、結果快取、多執行緒並行、統計報表與 HTTP 伺服器。</li>
+        <li><strong>Python（3.12+ 與標準函式庫）</strong>拿它實作驗證器、相對期限換算引擎、結果快取、多執行緒並行、統計報表與 HTTP 伺服器。</li>
         <li><strong>Anthropic／OpenAI Python SDK</strong>拿它封裝成單一 LLM 介面，支援切換 Anthropic 與任何 OpenAI 相容端點，且可於測試時抽換為 mock。</li>
         <li><strong>python-dotenv</strong>拿它讀取目前工作目錄的 <code>.env</code> 設定檔，同時維持已設定環境變數優先。</li>
-        <li><strong>pytest</strong>拿它建立 268 項全離線自動化測試，落實紅燈 → 綠燈 → 重構開發流程。</li>
+        <li><strong>pytest</strong>拿它建立 311 項全離線自動化測試，落實紅燈 → 綠燈 → 重構開發流程。</li>
       </ul>
     </div>
   </section>
@@ -465,7 +465,7 @@ M026 attempt 3: empty response</pre>
             </div>
             <div class="challenge-row">
               <dt>結果與依據</dt>
-              <dd>75 分鐘內完成全部需求與 B1–B5 加分項；真實 API 批次抽取以 <code>--workers 4</code> 從單執行緒約 63 秒縮短至約 22 秒；AI 評審另寫的 157 項隱藏測試通過 156 項（非正式成績），本 repo 自帶 268 項測試全過。</dd>
+              <dd>75 分鐘內完成全部需求與 B1–B5 加分項；真實 API 批次抽取以 <code>--workers 4</code> 從單執行緒約 63 秒縮短至約 22 秒；AI 評審另寫的 157 項隱藏測試通過 156 項（非正式成績），本 repo 自帶 311 項測試全過。</dd>
             </div>
           </dl>
         </article>
@@ -481,7 +481,7 @@ M026 attempt 3: empty response</pre>
       <div class="repo-box">
         <div>
           <h3>tateru199988121-arch / meeting-actions-extractor</h3>
-          <p>完整原始碼、268 項離線測試、mock 範例輸出、派工紀錄與紅燈到綠燈的完整 git 歷史。</p>
+          <p>完整原始碼、311 項離線測試、mock 範例輸出、派工紀錄與紅燈到綠燈的完整 git 歷史。</p>
         </div>
         <a class="btn primary" href="https://github.com/tateru199988121-arch/meeting-actions-extractor">前往 GitHub Repo →</a>
       </div>

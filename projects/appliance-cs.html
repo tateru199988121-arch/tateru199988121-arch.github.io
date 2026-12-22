@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 家電客服（兩端 agent）｜游覺輝作品專頁</title>
 <meta name="description" content="AI 家電客服（兩端 agent）：冷氣客服示範網站，涵蓋顧客端對話 agent 與客服工作台固定流程／模型選工具雙入口，由程式把關急件分流、工具權限、保固計算與引用出口，附離線決策表與真實模型盲測及消融評測。">
+<link rel="canonical" href="https://tateru199988121-arch.github.io/projects/appliance-cs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 家電客服（兩端 agent）｜游覺輝作品專頁">
+<meta property="og:description" content="AI 家電客服（兩端 agent）：冷氣客服示範網站，涵蓋顧客端對話 agent 與客服工作台固定流程／模型選工具雙入口，由程式把關急件分流、工具權限、保固計算與引用出口，附離線決策表與真實模型盲測及消融評測。">
+<meta property="og:url" content="https://tateru199988121-arch.github.io/projects/appliance-cs.html">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/appliance-cs/05.jpg">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +36,9 @@
         <a href="sop-rag-eval.html">SOP 評測台</a>
         <a href="meeting-actions.html">會議待辦</a>
         <a href="expense-audit.html">費用稽核</a>
+        <a href="local-agent.html">地端助理</a>
       </nav>
-      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="true">深色模式</button>
     </div>
   </div>
 </header>
@@ -62,6 +69,7 @@
       <nav class="toc-bar" aria-label="本頁目錄">
         <a href="#intro">一分鐘介紹</a>
         <a href="#demo">示範</a>
+        <a href="#architecture">架構圖</a>
         <a href="#howto">怎麼用</a>
         <a href="#features">功能</a>
         <a href="#stack">用了什麼</a>
@@ -118,7 +126,7 @@
       <div class="shots-grid">
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/appliance-cs/01.jpg" alt="AI家電網商店首頁，右下角有詢問 AI 客服按鈕" data-asset-preview>
+            <img src="../assets/appliance-cs/01.jpg" alt="AI家電網商店首頁，右下角有詢問 AI 客服按鈕" data-asset-preview width="480" height="323" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 01</span><span>/shop</span></div>
               <div class="media-placeholder-body"><strong>AI家電網商店首頁</strong>右下角「詢問 AI 客服」按鈕</div>
@@ -133,7 +141,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/appliance-cs/02.jpg" alt="顧客說冷氣開了很久都不冷，AI 追問型號、開始時間與顯示代碼" data-asset-preview>
+            <img src="../assets/appliance-cs/02.jpg" alt="顧客說冷氣開了很久都不冷，AI 追問型號、開始時間與顯示代碼" data-asset-preview width="800" height="537" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 02</span><span>顧客端追問</span></div>
               <div class="media-placeholder-body"><strong>資訊不足時主動追問</strong>追問型號、開始時間、顯示代碼</div>
@@ -148,7 +156,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/appliance-cs/03.jpg" alt="填入型號 QL-W28 後，AI 回覆安全檢查步驟並附文章卡 MAN-106" data-asset-preview>
+            <img src="../assets/appliance-cs/03.jpg" alt="填入型號 QL-W28 後，AI 回覆安全檢查步驟並附文章卡 MAN-106" data-asset-preview width="800" height="537" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 03</span><span>公開文章卡</span></div>
               <div class="media-placeholder-body"><strong>回覆檢查步驟並附文章卡</strong>填入型號 QL-W28 後附上 MAN-106</div>
@@ -163,7 +171,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/appliance-cs/04.jpg" alt="顧客說插頭冒煙，立即顯示紅色請先確保人身安全並轉客服表單" data-asset-preview>
+            <img src="../assets/appliance-cs/04.jpg" alt="顧客說插頭冒煙，立即顯示紅色請先確保人身安全並轉客服表單" data-asset-preview width="800" height="600" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 04</span><span>安全閘門</span></div>
               <div class="media-placeholder-body"><strong>急件安全攔截與轉客服</strong>顯示紅色「請先確保人身安全」並轉客服表單</div>
@@ -178,7 +186,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/appliance-cs/05.jpg" alt="客服工作台同一案的 AI 草稿（固定流程・建議）與讓 AI 選工具（agent 試驗）雙按鈕及產出草稿" data-asset-preview>
+            <img src="../assets/appliance-cs/05.jpg" alt="客服工作台同一案的 AI 草稿（固定流程・建議）與讓 AI 選工具（agent 試驗）雙按鈕及產出草稿" data-asset-preview width="800" height="537" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 05</span><span>/agent</span></div>
               <div class="media-placeholder-body"><strong>客服工作台雙按鈕草稿</strong>固定流程（建議）與 agent 試驗並存</div>
@@ -193,7 +201,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/appliance-cs/06.jpg" alt="AI 處理過程面板顯示程式固定查詢與 AI 選擇的工具、理由與耗時" data-asset-preview>
+            <img src="../assets/appliance-cs/06.jpg" alt="AI 處理過程面板顯示程式固定查詢與 AI 選擇的工具、理由與耗時" data-asset-preview width="800" height="900" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 06</span><span>AI 處理過程</span></div>
               <div class="media-placeholder-body"><strong>可稽核的處理過程面板</strong>呈現程式固定查詢、AI 選擇的工具、理由與耗時</div>
@@ -205,6 +213,158 @@
             <p>展開「AI 處理過程」面板可逐筆核對程式固定查詢與「AI 選擇」的工具、理由與耗時，方便客服審核草稿依據。</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 架構圖 -->
+  <section id="architecture" class="project-section" aria-labelledby="arch-title">
+    <div class="wrap">
+      <p class="section-kicker">Architecture</p>
+      <h2 id="arch-title">系統架構與資料流</h2>
+      <p class="section-sub">顧客端與客服端共用安全閘門、確定性工具與出口把關；急件直接繞過 Agent 迴圈，對外草稿只准引用取得過的公開證據。</p>
+      <div class="arch-svg-card">
+        <svg class="arch-svg" role="img" viewBox="0 0 520 710" aria-labelledby="arch-ac-title arch-ac-desc">
+          <title id="arch-ac-title">AI 家電客服兩端 Agent 系統架構圖</title>
+          <desc id="arch-ac-desc">展示顧客端與客服工作台進入 ac_server 後，經過安全閘門分流、fixed 或 model 工具迴圈、保固與知識庫查詢、出口把關以及處理過程面板的資料流。</desc>
+          <defs>
+            <marker id="ac-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow"/>
+            </marker>
+            <marker id="ac-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-accent"/>
+            </marker>
+          </defs>
+
+          <!-- 1. 兩端介面 -->
+          <rect x="20" y="16" width="232" height="76" rx="12" class="node-io"/>
+          <text x="136" y="45" text-anchor="middle" class="svg-title">顧客端（商店／對話）</text>
+          <text x="136" y="69" text-anchor="middle" class="svg-mono">ac_shop · ac_customer</text>
+
+          <rect x="268" y="16" width="232" height="76" rx="12" class="node-io"/>
+          <text x="384" y="45" text-anchor="middle" class="svg-title">客服工作台＋過程面板</text>
+          <text x="384" y="69" text-anchor="middle" class="svg-mono">ac_agent.html · ac_server</text>
+
+          <line x1="136" y1="92" x2="136" y2="124" class="arch-edge" marker-end="url(#ac-arrow)"/>
+          <line x1="384" y1="92" x2="384" y2="124" class="arch-edge" marker-end="url(#ac-arrow)"/>
+
+          <!-- 2. 安全閘門與急件分流 -->
+          <rect x="30" y="126" width="460" height="82" rx="12" class="node-code"/>
+          <text x="260" y="155" text-anchor="middle" class="svg-title">安全閘門與急件／人工分流（程式優先）</text>
+          <text x="260" y="179" text-anchor="middle" class="svg-mono">core/ac_triage.py · core/risk.py · pii.py</text>
+          <text x="260" y="201" text-anchor="middle" class="svg-sub">急件固定安全回覆並轉人工，直接繞過 Agent 迴圈</text>
+
+          <line x1="260" y1="208" x2="260" y2="240" class="arch-edge-accent" marker-end="url(#ac-arrow-accent)"/>
+
+          <!-- 3. 兩端服務 + Agent 迴圈 / LLM -->
+          <rect x="20" y="242" width="232" height="92" rx="12" class="node-code"/>
+          <text x="136" y="271" text-anchor="middle" class="svg-title">工具迴圈與策略分派</text>
+          <text x="136" y="295" text-anchor="middle" class="svg-mono">core/agent_loop.py</text>
+          <text x="136" y="318" text-anchor="middle" class="svg-sub">fixed（預設）｜model（試驗）</text>
+
+          <rect x="268" y="242" width="232" height="92" rx="12" class="node-llm"/>
+          <text x="384" y="271" text-anchor="middle" class="svg-title">LLM ／ 離線決策表</text>
+          <text x="384" y="295" text-anchor="middle" class="svg-mono">openai_client · ac_llm.py</text>
+          <text x="384" y="318" text-anchor="middle" class="svg-sub">選工具、分類與草擬回覆</text>
+
+          <line x1="252" y1="278" x2="266" y2="278" class="arch-edge" marker-end="url(#ac-arrow)"/>
+          <line x1="268" y1="298" x2="254" y2="298" class="arch-edge" marker-end="url(#ac-arrow)"/>
+
+          <line x1="136" y1="334" x2="136" y2="368" class="arch-edge-accent" marker-end="url(#ac-arrow-accent)"/>
+
+          <!-- 4. 確定性工具與知識庫 -->
+          <rect x="20" y="370" width="232" height="90" rx="12" class="node-code"/>
+          <text x="136" y="399" text-anchor="middle" class="svg-title">保固計算與權限檢查</text>
+          <text x="136" y="423" text-anchor="middle" class="svg-mono">warranty.py · permission.py</text>
+          <text x="136" y="446" text-anchor="middle" class="svg-sub">日期計算 · 工具白名單</text>
+
+          <rect x="268" y="370" width="232" height="90" rx="12" class="node-code"/>
+          <text x="384" y="399" text-anchor="middle" class="svg-title">公開／內部知識檢索</text>
+          <text x="384" y="423" text-anchor="middle" class="svg-mono">retrieval/bm25.py · loader.py</text>
+          <text x="384" y="446" text-anchor="middle" class="svg-sub">data/kb_ac 公開與內部區隔</text>
+
+          <line x1="136" y1="460" x2="220" y2="494" class="arch-edge-accent" marker-end="url(#ac-arrow-accent)"/>
+          <line x1="384" y1="460" x2="300" y2="494" class="arch-edge-accent" marker-end="url(#ac-arrow-accent)"/>
+
+          <!-- 5. 出口把關 -->
+          <rect x="30" y="496" width="460" height="82" rx="12" class="node-code"/>
+          <text x="260" y="525" text-anchor="middle" class="svg-title">出口把關：引用合法性、個資遮罩與用詞檢查</text>
+          <text x="260" y="549" text-anchor="middle" class="svg-mono">app/ac_service.py · app/ac_privacy.py</text>
+          <text x="260" y="571" text-anchor="middle" class="svg-sub">對外草稿禁引內部條文；違規清空並交由客服審核</text>
+
+          <line x1="260" y1="578" x2="260" y2="610" class="arch-edge" marker-end="url(#ac-arrow)"/>
+
+          <!-- 6. 追蹤與盲測評測 -->
+          <rect x="30" y="612" width="460" height="74" rx="12" class="node-store"/>
+          <text x="260" y="641" text-anchor="middle" class="svg-title">處理過程 Trace 面板與盲測對照評測</text>
+          <text x="260" y="665" text-anchor="middle" class="svg-mono">core/case_card.py · scripts/eval_agent.py</text>
+        </svg>
+        <ol class="arch-flow-mobile" aria-label="系統架構逐步流程">
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 01</span>
+            <p class="arch-step-title">顧客端（商店／對話）</p>
+            <p class="arch-step-mono">ac_shop · ac_customer</p>
+          </li>
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 02</span>
+            <p class="arch-step-title">客服工作台＋過程面板</p>
+            <p class="arch-step-mono">ac_agent.html · ac_server</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 03</span>
+            <p class="arch-step-title">安全閘門與急件／人工分流（程式優先）</p>
+            <p class="arch-step-mono">core/ac_triage.py · core/risk.py · pii.py</p>
+            <p class="arch-step-sub">急件固定安全回覆並轉人工，直接繞過 Agent 迴圈</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 04</span>
+            <p class="arch-step-title">工具迴圈與策略分派</p>
+            <p class="arch-step-mono">core/agent_loop.py</p>
+            <p class="arch-step-sub">fixed（預設）｜model（試驗）</p>
+          </li>
+          <li class="arch-step arch-step-llm">
+            <span class="arch-step-stage">STEP 05</span>
+            <p class="arch-step-title">LLM ／ 離線決策表</p>
+            <p class="arch-step-mono">openai_client · ac_llm.py</p>
+            <p class="arch-step-sub">選工具、分類與草擬回覆</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 06</span>
+            <p class="arch-step-title">保固計算與權限檢查</p>
+            <p class="arch-step-mono">warranty.py · permission.py</p>
+            <p class="arch-step-sub">日期計算 · 工具白名單</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 07</span>
+            <p class="arch-step-title">公開／內部知識檢索</p>
+            <p class="arch-step-mono">retrieval/bm25.py · loader.py</p>
+            <p class="arch-step-sub">data/kb_ac 公開與內部區隔</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 08</span>
+            <p class="arch-step-title">出口把關：引用合法性、個資遮罩與用詞檢查</p>
+            <p class="arch-step-mono">app/ac_service.py · app/ac_privacy.py</p>
+            <p class="arch-step-sub">對外草稿禁引內部條文；違規清空並交由客服審核</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 09</span>
+            <p class="arch-step-title">處理過程 Trace 面板與盲測對照評測</p>
+            <p class="arch-step-mono">core/case_card.py · scripts/eval_agent.py</p>
+          </li>
+        </ol>
+        <div class="arch-legend" aria-label="圖例">
+          <span class="arch-legend-item"><span class="arch-swatch io"></span>兩端網頁介面</span>
+          <span class="arch-legend-item"><span class="arch-swatch code"></span>程式閘門、工具與出口把關</span>
+          <span class="arch-legend-item"><span class="arch-swatch llm"></span>LLM ／ 離線決策介面</span>
+          <span class="arch-legend-item"><span class="arch-swatch store"></span>可稽核 Trace 與評測</span>
+        </div>
+      </div>
+      <div class="arch-summary">
+        <ul>
+          <li><strong>資料怎麼流</strong>：顧客訊息或客服案件由 <code>app/ac_server.py</code> 進入，先過 <code>core/ac_triage.py</code> 安全閘門；非急件進入 <code>app/ac_service.py</code> 與 <code>core/agent_loop.py</code> 查詢知識庫與保固，經出口把關後回覆並將每步理由與耗時回傳客服「AI 處理過程」面板。</li>
+          <li><strong>哪些由程式算</strong>：急件與安全規則分流、工具清單與參數權限驗證（<code>permission.py</code>）、<code>core/warranty.py</code> 保固到期計算、<code>retrieval/bm25.py</code> 公開／內部知識庫隔離、個資遮罩與對外引用合法性驗證皆由程式強制執行。</li>
+          <li><strong>哪些交給 LLM</strong>：由 <code>llm/openai_client.py</code> 負責理解提問、依 <code>policy="model"</code> 挑選工具（預設 <code>fixed</code> 則由程式固定安排檢索）及撰寫草稿；離線模式改由 <code>app/ac_llm.py</code> 決策表執行，不呼叫外部模型。</li>
+        </ul>
       </div>
     </div>
   </section>

@@ -1,10 +1,55 @@
-(function () {
+(function (globalScope) {
   "use strict";
 
+  function formatTaipeiSyncTime(input) {
+    if (input === null || input === undefined) return null;
+    var d;
+    if (input instanceof Date) {
+      d = input;
+    } else if (typeof input === "string") {
+      if (!input.trim()) return null;
+      d = new Date(input);
+    } else if (typeof input === "number" && Number.isFinite(input)) {
+      d = new Date(input);
+    } else {
+      return null;
+    }
+    if (isNaN(d.getTime())) return null;
+    try {
+      var fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Taipei",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      });
+      var parts = {};
+      fmt.formatToParts(d).forEach(function (part) {
+        parts[part.type] = part.value;
+      });
+      if (!parts.month || !parts.day || !parts.hour || !parts.minute) return null;
+      return (
+        "最新同步 " +
+        parts.month +
+        "/" +
+        parts.day +
+        " " +
+        parts.hour +
+        ":" +
+        parts.minute
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function initSite(window, document) {
   var root = document.documentElement;
-  var prefersReduced =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reducedMotionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
+  var prefersReduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
   // 1. Copy email buttons
   document.querySelectorAll(".copy-email").forEach(function (btn) {
@@ -55,7 +100,7 @@
 
   function getStoredTheme() {
     try {
-      return localStorage.getItem(storageKey);
+      return window.localStorage ? window.localStorage.getItem(storageKey) : null;
     } catch (e) {
       return null;
     }
@@ -70,8 +115,9 @@
   function updateThemeButtons() {
     var dark = currentTheme() === "dark";
     document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-label", "深色模式");
       btn.setAttribute("aria-pressed", String(dark));
-      btn.textContent = dark ? "☀️ 淺色" : "🌌 深色";
+      btn.textContent = "深色模式";
     });
   }
 
@@ -107,7 +153,9 @@
       var next = currentTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try {
-        localStorage.setItem(storageKey, next);
+        if (window.localStorage) {
+          window.localStorage.setItem(storageKey, next);
+        }
       } catch (e) {}
       updateThemeButtons();
     });
@@ -179,20 +227,9 @@
         if (!data || !data._ai_daily) return;
         var upd = data._ai_daily.updated_at;
         if (liveSyncEl && upd) {
-          var d = new Date(upd);
-          if (!isNaN(d.getTime())) {
-            var utcMs = d.getTime() + d.getTimezoneOffset() * 60000;
-            var tp = new Date(utcMs + 8 * 3600000);
-            var pad = function (n) { return n < 10 ? "0" + n : String(n); };
-            liveSyncEl.textContent =
-              "最新同步 " +
-              pad(tp.getMonth() + 1) +
-              "/" +
-              pad(tp.getDate()) +
-              " " +
-              pad(tp.getHours()) +
-              ":" +
-              pad(tp.getMinutes());
+          var formattedSync = formatTaipeiSyncTime(upd);
+          if (formattedSync) {
+            liveSyncEl.textContent = formattedSync;
           }
         }
         if (liveHeadlineEl && Array.isArray(data.items) && data.items.length > 0) {
@@ -206,23 +243,122 @@
   var fxStorageKey = "tateru-fx";
   var fxEnabled = !prefersReduced;
   try {
-    if (localStorage.getItem(fxStorageKey) === "off") fxEnabled = false;
+    if (window.localStorage && window.localStorage.getItem(fxStorageKey) === "off") {
+      fxEnabled = false;
+    }
   } catch (e) {}
 
-  function applyFxState() {
-    document.body.classList.toggle("fx-off", !fxEnabled);
-    document.querySelectorAll(".fx-toggle").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(fxEnabled));
-      btn.textContent = fxEnabled ? "✨ 光場開" : "✨ 光場關";
+  var canvas = document.getElementById("fx-canvas");
+  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  var rafId = null;
+  var width = 0;
+  var height = 0;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var pointer = {
+    x: (window.innerWidth || 0) * 0.5,
+    y: (window.innerHeight || 0) * 0.3,
+    active: false,
+  };
+  var nodes = [];
+  var sparks = [];
+  var ripples = [];
+  var canvasInitialized = false;
+
+  function isFxActive() {
+    return fxEnabled && !prefersReduced;
+  }
+
+  function shouldAnimate() {
+    return Boolean(canvas && ctx && isFxActive() && !document.hidden);
+  }
+
+  function stopAnimation(clearCanvas) {
+    if (rafId !== null) {
+      if (window.cancelAnimationFrame) {
+        window.cancelAnimationFrame(rafId);
+      }
+      rafId = null;
+    }
+    if (clearCanvas && ctx) {
+      ctx.clearRect(0, 0, width, height);
+    }
+  }
+
+  function ensureCanvasReady() {
+    if (!canvas || !ctx || canvasInitialized) return;
+    canvasInitialized = true;
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener(
+      "pointermove",
+      function (ev) {
+        if (!isFxActive() || document.hidden) return;
+        pointer.x = ev.clientX;
+        pointer.y = ev.clientY;
+        pointer.active = true;
+        root.style.setProperty("--mx", ev.clientX.toFixed(1) + "px");
+        root.style.setProperty("--my", ev.clientY.toFixed(1) + "px");
+        if (Math.random() < 0.55) {
+          var ang = Math.random() * Math.PI * 2;
+          var spd = 0.4 + Math.random() * 1.2;
+          sparks.push({
+            x: ev.clientX,
+            y: ev.clientY,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1 + Math.random() * 1.8,
+            life: 1,
+            hue: 188 + Math.random() * 95,
+          });
+          if (sparks.length > 80) sparks.shift();
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("pointerdown", function (ev) {
+      if (!isFxActive() || document.hidden) return;
+      ripples.push({ x: ev.clientX, y: ev.clientY, r: 8, maxR: 135, alpha: 0.65 });
     });
   }
-  applyFxState();
+
+  function startAnimation() {
+    if (!shouldAnimate()) return;
+    ensureCanvasReady();
+    if (rafId !== null) return;
+    if (window.requestAnimationFrame) {
+      rafId = window.requestAnimationFrame(frame);
+    }
+  }
+
+  function applyFxState() {
+    var active = isFxActive();
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle("fx-off", !active);
+    }
+    document.querySelectorAll(".fx-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-label", "背景光場特效");
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = "✨ 光場";
+    });
+    if (shouldAnimate()) {
+      startAnimation();
+    } else {
+      stopAnimation(!active);
+    }
+  }
 
   document.querySelectorAll(".fx-toggle").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (prefersReduced) {
+        fxEnabled = false;
+        applyFxState();
+        return;
+      }
       fxEnabled = !fxEnabled;
       try {
-        localStorage.setItem(fxStorageKey, fxEnabled ? "on" : "off");
+        if (window.localStorage) {
+          window.localStorage.setItem(fxStorageKey, fxEnabled ? "on" : "off");
+        }
       } catch (e) {}
       applyFxState();
     });
@@ -232,14 +368,14 @@
   document.querySelectorAll("[data-glow-card]").forEach(function (card) {
     var isTilt = card.hasAttribute("data-tilt-card") && !prefersReduced;
     card.addEventListener("pointermove", function (ev) {
-      if (!fxEnabled) return;
+      if (!isFxActive()) return;
       var rect = card.getBoundingClientRect();
       var x = ev.clientX - rect.left;
       var y = ev.clientY - rect.top;
       card.style.setProperty("--gx", x.toFixed(1) + "px");
       card.style.setProperty("--gy", y.toFixed(1) + "px");
       card.style.setProperty("--glow-op", "1");
-      if (isTilt && rect.width > 0 && rect.height > 0) {
+      if (isTilt && !prefersReduced && rect.width > 0 && rect.height > 0) {
         var rx = ((y / rect.height) - 0.5) * -4.2;
         var ry = ((x / rect.width) - 0.5) * 4.2;
         card.style.transform =
@@ -256,25 +392,14 @@
     });
   });
 
-  var canvas = document.getElementById("fx-canvas");
-  if (!canvas || !canvas.getContext || prefersReduced) return;
-
-  var ctx = canvas.getContext("2d");
-  var width = 0;
-  var height = 0;
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.3, active: false };
-  var nodes = [];
-  var sparks = [];
-  var ripples = [];
-
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    if (!canvas || !ctx) return;
+    width = window.innerWidth || 0;
+    height = window.innerHeight || 0;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!nodes.length) {
+    if (!nodes.length && width > 0 && height > 0) {
       var count = Math.max(28, Math.min(64, Math.floor((width * height) / 26000)));
       for (var i = 0; i < count; i++) {
         nodes.push({
@@ -288,126 +413,141 @@
       }
     }
   }
-  resize();
-  window.addEventListener("resize", resize);
-
-  window.addEventListener(
-    "pointermove",
-    function (ev) {
-      pointer.x = ev.clientX;
-      pointer.y = ev.clientY;
-      pointer.active = true;
-      root.style.setProperty("--mx", ev.clientX.toFixed(1) + "px");
-      root.style.setProperty("--my", ev.clientY.toFixed(1) + "px");
-      if (!fxEnabled) return;
-      if (Math.random() < 0.55) {
-        var ang = Math.random() * Math.PI * 2;
-        var spd = 0.4 + Math.random() * 1.2;
-        sparks.push({
-          x: ev.clientX,
-          y: ev.clientY,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          r: 1 + Math.random() * 1.8,
-          life: 1,
-          hue: 188 + Math.random() * 95,
-        });
-        if (sparks.length > 80) sparks.shift();
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener("pointerdown", function (ev) {
-    if (!fxEnabled) return;
-    ripples.push({ x: ev.clientX, y: ev.clientY, r: 8, maxR: 135, alpha: 0.65 });
-  });
 
   function frame() {
-    ctx.clearRect(0, 0, width, height);
-    if (fxEnabled) {
-      var isLight = currentTheme() === "light";
-      var lineBoost = isLight ? 0.45 : 1;
-
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-
-        if (pointer.active) {
-          var dx = pointer.x - n.x;
-          var dy = pointer.y - n.y;
-          var dist = Math.hypot(dx, dy);
-          if (dist < 175 && dist > 1) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle =
-              "hsla(" +
-              n.hue +
-              ", 90%, 66%, " +
-              (((1 - dist / 175) * 0.34) * lineBoost).toFixed(3) +
-              ")";
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-          }
-        }
-
-        for (var j = i + 1; j < nodes.length; j++) {
-          var m = nodes[j];
-          var d2 = Math.hypot(n.x - m.x, n.y - m.y);
-          if (d2 < 125) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle =
-              "rgba(56, 189, 248, " +
-              (((1 - d2 / 125) * 0.14) * lineBoost).toFixed(3) +
-              ")";
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = "hsla(" + n.hue + ", 92%, 68%, " + (0.6 * lineBoost) + ")";
-        ctx.fill();
+    rafId = null;
+    if (!shouldAnimate()) {
+      if (!isFxActive() && ctx) {
+        ctx.clearRect(0, 0, width, height);
       }
-
-      for (var s = sparks.length - 1; s >= 0; s--) {
-        var sp = sparks[s];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life -= 0.028;
-        if (sp.life <= 0) {
-          sparks.splice(s, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
-        ctx.fillStyle = "hsla(" + sp.hue + ", 95%, 72%, " + (sp.life * 0.75 * lineBoost).toFixed(3) + ")";
-        ctx.fill();
-      }
-
-      for (var r = ripples.length - 1; r >= 0; r--) {
-        var rp = ripples[r];
-        rp.r += 4.2;
-        rp.alpha *= 0.93;
-        if (rp.r >= rp.maxR || rp.alpha < 0.02) {
-          ripples.splice(r, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(56, 189, 248, " + (rp.alpha * 0.45 * lineBoost).toFixed(3) + ")";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      }
+      return;
     }
-    window.requestAnimationFrame(frame);
+
+    ctx.clearRect(0, 0, width, height);
+    var isLight = currentTheme() === "light";
+    var lineBoost = isLight ? 0.45 : 1;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > width) n.vx *= -1;
+      if (n.y < 0 || n.y > height) n.vy *= -1;
+
+      if (pointer.active) {
+        var dx = pointer.x - n.x;
+        var dy = pointer.y - n.y;
+        var dist = Math.hypot(dx, dy);
+        if (dist < 175 && dist > 1) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle =
+            "hsla(" +
+            n.hue +
+            ", 90%, 66%, " +
+            (((1 - dist / 175) * 0.34) * lineBoost).toFixed(3) +
+            ")";
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+
+      for (var j = i + 1; j < nodes.length; j++) {
+        var m = nodes[j];
+        var d2 = Math.hypot(n.x - m.x, n.y - m.y);
+        if (d2 < 125) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(m.x, m.y);
+          ctx.strokeStyle =
+            "rgba(56, 189, 248, " +
+            (((1 - d2 / 125) * 0.14) * lineBoost).toFixed(3) +
+            ")";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = "hsla(" + n.hue + ", 92%, 68%, " + (0.6 * lineBoost) + ")";
+      ctx.fill();
+    }
+
+    for (var s = sparks.length - 1; s >= 0; s--) {
+      var sp = sparks[s];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= 0.028;
+      if (sp.life <= 0) {
+        sparks.splice(s, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+      ctx.fillStyle = "hsla(" + sp.hue + ", 95%, 72%, " + (sp.life * 0.75 * lineBoost).toFixed(3) + ")";
+      ctx.fill();
+    }
+
+    for (var r = ripples.length - 1; r >= 0; r--) {
+      var rp = ripples[r];
+      rp.r += 4.2;
+      rp.alpha *= 0.93;
+      if (rp.r >= rp.maxR || rp.alpha < 0.02) {
+        ripples.splice(r, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(56, 189, 248, " + (rp.alpha * 0.45 * lineBoost).toFixed(3) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    if (shouldAnimate() && window.requestAnimationFrame) {
+      rafId = window.requestAnimationFrame(frame);
+    }
   }
-  window.requestAnimationFrame(frame);
-})();
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      stopAnimation(false);
+    } else {
+      startAnimation();
+    }
+  });
+
+  function handleReducedMotionChange(ev) {
+    prefersReduced = Boolean(ev && ev.matches);
+    if (prefersReduced) {
+      fxEnabled = false;
+    }
+    applyFxState();
+  }
+  if (reducedMotionQuery) {
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
+    } else if (reducedMotionQuery.addListener) {
+      reducedMotionQuery.addListener(handleReducedMotionChange);
+    }
+  }
+
+  applyFxState();
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      formatTaipeiSyncTime: formatTaipeiSyncTime,
+      initSite: initSite,
+    };
+  }
+
+  if (
+    globalScope &&
+    globalScope.document &&
+    globalScope.document.documentElement
+  ) {
+    initSite(globalScope, globalScope.document);
+  }
+})(typeof window !== "undefined" ? window : globalThis);

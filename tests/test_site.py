@@ -165,3 +165,181 @@ def test_homepage_project_links():
         str(path.relative_to(ROOT)) for path in PROJECTS if path.relative_to(ROOT) not in targets
     )
     assert not missing, f"首頁缺少作品頁連結: {missing}"
+
+
+SITE_ORIGIN = "https://tateru199988121-arch.github.io"
+PUBLIC_PAGES = sorted(
+    path
+    for path in ROOT.rglob("*.html")
+    if not {".git", ".venv"}.intersection(path.relative_to(ROOT).parts)
+)
+
+
+@pytest.mark.parametrize("page_path", PUBLIC_PAGES, ids=lambda p: str(p.relative_to(ROOT)))
+def test_page_seo_and_open_graph(page_path):
+    """W05：每頁須有 canonical、og:title、og:description、og:url 與站內絕對路徑 og:image。"""
+    page = Page(page_path)
+    rel = page_path.relative_to(ROOT).as_posix()
+    expected_url = f"{SITE_ORIGIN}/" if rel == "index.html" else f"{SITE_ORIGIN}/{rel}"
+
+    canonicals = [
+        (el.attrs.get("href") or "").strip()
+        for el in page.root.descendants("link")
+        if "canonical" in (el.attrs.get("rel") or "").lower().split()
+    ]
+    assert canonicals == [expected_url], f"{rel} canonical 不正確: {canonicals}"
+
+    og = {}
+    for meta in page.root.descendants("meta"):
+        prop = (meta.attrs.get("property") or "").strip().lower()
+        if prop.startswith("og:"):
+            og[prop] = (meta.attrs.get("content") or "").strip()
+
+    for field_name in ("og:title", "og:description", "og:url", "og:image"):
+        assert og.get(field_name), f"{rel} 缺少或為空: {field_name}"
+
+    assert og["og:url"] == expected_url, f"{rel} og:url 與 canonical 不一致: {og['og:url']}"
+    assert og["og:image"].startswith(f"{SITE_ORIGIN}/"), (
+        f"{rel} og:image 須為本站絕對網址: {og['og:image']}"
+    )
+    image_rel = og["og:image"][len(SITE_ORIGIN) + 1 :]
+    assert (ROOT / image_rel).is_file(), f"{rel} og:image 指向不存在的檔案: {image_rel}"
+
+
+def test_project_mobile_architecture_flow(project):
+    """W03：每個主打作品頁架構區須提供窄螢幕逐步流程版（<ol class="arch-flow-mobile">）。"""
+    sections = [
+        el for el in project.root.descendants() if el.attrs.get("id") == "architecture"
+    ]
+    assert sections, '缺少 id="architecture" 區塊'
+    flows = [
+        ol
+        for section in sections
+        for ol in section.descendants("ol")
+        if "arch-flow-mobile" in (ol.attrs.get("class") or "").split()
+    ]
+    assert flows, "架構區塊缺少窄螢幕逐步流程版 <ol class=\"arch-flow-mobile\">"
+    steps = [li for li in flows[0].descendants("li")]
+    assert len(steps) >= 3, f"逐步流程步驟數過少: {len(steps)}"
+
+
+@pytest.mark.parametrize("page_path", PUBLIC_PAGES, ids=lambda p: str(p.relative_to(ROOT)))
+def test_toggle_buttons_have_fixed_accessible_names(page_path):
+    """W04：主題與光場切換按鈕須有固定可存取名稱（aria-label）與有效 aria-pressed。"""
+    page = Page(page_path)
+    for btn in page.root.descendants("button"):
+        classes = set((btn.attrs.get("class") or "").split())
+        if "theme-toggle" in classes:
+            assert btn.attrs.get("aria-label") == "深色模式"
+            assert btn.attrs.get("aria-pressed") in {"true", "false"}
+        if "fx-toggle" in classes:
+            assert btn.attrs.get("aria-label") == "背景光場特效"
+            assert btn.attrs.get("aria-pressed") in {"true", "false"}
+
+
+@pytest.mark.parametrize("page_path", PUBLIC_PAGES, ids=lambda p: str(p.relative_to(ROOT)))
+def test_images_have_lazy_and_dimensions(page_path):
+    """W06：圖片須具備 loading="lazy" 以及正整數 width／height 以避免版面跳動。"""
+    page = Page(page_path)
+    for img in page.root.descendants("img"):
+        src = img.attrs.get("src")
+        assert img.attrs.get("loading") == "lazy", f"圖片缺少 loading='lazy': {src}"
+        w = img.attrs.get("width") or ""
+        h = img.attrs.get("height") or ""
+        assert w.isdigit() and int(w) > 0, f"圖片缺少有效 width: {src}"
+        assert h.isdigit() and int(h) > 0, f"圖片缺少有效 height: {src}"
+
+
+def test_project_navigation_consistency():
+    """W08：所有主打作品頁的跨作品導覽列連結集合與順序須完全一致。"""
+    expected_set = {path.name for path in PROJECTS}
+    reference_order = None
+    for path in PROJECTS:
+        page = Page(path)
+        navs = [
+            nav
+            for nav in page.root.descendants("nav")
+            if nav.attrs.get("aria-label") == "其他主打作品"
+        ]
+        assert len(navs) == 1, f"{path.name} 缺少唯一「其他主打作品」導覽列"
+        anchors = list(navs[0].descendants("a"))
+        hrefs = [a.attrs.get("href") for a in anchors]
+        assert set(hrefs) == expected_set, f"{path.name} 導覽連結集合不一致: {hrefs}"
+        if reference_order is None:
+            reference_order = hrefs
+        else:
+            assert hrefs == reference_order, f"{path.name} 導覽順序與基準頁不同: {hrefs}"
+        current = [
+            a.attrs.get("href")
+            for a in anchors
+            if a.attrs.get("aria-current") == "page"
+        ]
+        assert current == [path.name], f"{path.name} aria-current='page' 標記不正確: {current}"
+
+
+def test_tour_synced_with_projects():
+    """W08：tour.html 作品清單、標題計數與 meta description 須與實際主打作品數同步。"""
+    page = Page(ROOT / "tour.html")
+    tour_lists = [
+        ol for ol in page.root.descendants("ol") if ol.attrs.get("id") == "tour-list"
+    ]
+    assert len(tour_lists) == 1, "tour.html 缺少 #tour-list"
+    rows = [
+        li
+        for li in tour_lists[0].children
+        if li.tag == "li" and "tour-row" in (li.attrs.get("class") or "").split()
+    ]
+    assert len(rows) == len(PROJECTS), f"tour.html 作品數 ({len(rows)}) 與作品頁數 ({len(PROJECTS)}) 不符"
+
+    linked_projects = set()
+    for row in rows:
+        for a in row.descendants("a"):
+            href = (a.attrs.get("href") or "").split("#", 1)[0]
+            if href.startswith("projects/") and href.endswith(".html"):
+                linked_projects.add(PurePosixPath(href).name)
+    assert linked_projects == {p.name for p in PROJECTS}
+
+    desc = next(
+        (
+            (m.attrs.get("content") or "")
+            for m in page.root.descendants("meta")
+            if (m.attrs.get("name") or "").lower() == "description"
+        ),
+        "",
+    )
+    assert str(len(PROJECTS)) in desc, f"tour.html meta description 未反映作品數 {len(PROJECTS)}: {desc}"
+    assert "AI 每日日報" in desc and "地端求職助理" in desc, (
+        f"tour.html meta description 遺漏新增作品: {desc}"
+    )
+    assert f"01–{len(PROJECTS):02d}" in "".join(page.text)
+
+
+def test_html_structure_lint():
+    """W07：全站所有公開 HTML 必須通過標準庫結構與引用 lint。"""
+    import runpy
+
+    ns = runpy.run_path(str(ROOT / "scripts" / "lint_html.py"))
+    assert ns["lint_site"](ROOT) == 0
+
+
+def test_external_link_status_classification(monkeypatch):
+    """W07：外部連結檢查須區分 403／999（警告）與 404（壞連結）。"""
+    import runpy
+
+    ns = runpy.run_path(str(ROOT / "scripts" / "check_site.py"))
+    responses = {
+        "https://example.com/ok": (200, None),
+        "https://example.com/bot-403": (403, "HTTP 403"),
+        "https://www.linkedin.com/in/demo": (999, "HTTP 999"),
+        "https://example.com/missing": (404, "HTTP 404"),
+    }
+    monkeypatch.setitem(
+        ns["external_error"].__globals__,
+        "request_status",
+        lambda url, method: responses[url],
+    )
+
+    assert ns["external_error"]("https://example.com/ok") == (None, None)
+    assert ns["external_error"]("https://example.com/bot-403")[0] == "警告"
+    assert ns["external_error"]("https://www.linkedin.com/in/demo")[0] == "警告"
+    assert ns["external_error"]("https://example.com/missing")[0] == "壞連結"

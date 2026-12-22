@@ -3,3 +3,5 @@ handoff/
 .DS_Store
 GEMINI.md
 logs/
+__pycache__/
+*.pyc

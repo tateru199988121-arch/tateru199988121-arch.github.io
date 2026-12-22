@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOP 檢索評測台（sop-rag-eval）｜游覺輝作品專頁</title>
 <meta name="description" content="SOP 檢索評測台：以虛構設備 SOP 比較 BM25、Gemini 向量與 RRF 混合檢索，檢索與生成分開計分並保留可核對的 trace、bootstrap CI 與 McNemar 檢定。">
+<link rel="canonical" href="https://tateru199988121-arch.github.io/projects/sop-rag-eval.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOP 檢索評測台（sop-rag-eval）｜游覺輝作品專頁">
+<meta property="og:description" content="SOP 檢索評測台：以虛構設備 SOP 比較 BM25、Gemini 向量與 RRF 混合檢索，檢索與生成分開計分並保留可核對的 trace、bootstrap CI 與 McNemar 檢定。">
+<meta property="og:url" content="https://tateru199988121-arch.github.io/projects/sop-rag-eval.html">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/sop-rag-eval/01.png">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +36,9 @@
         <a href="sop-rag-eval.html" aria-current="page">SOP 評測台</a>
         <a href="meeting-actions.html">會議待辦</a>
         <a href="expense-audit.html">費用稽核</a>
+        <a href="local-agent.html">地端助理</a>
       </nav>
-      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="true">深色模式</button>
     </div>
   </div>
 </header>
@@ -58,6 +65,7 @@
       <nav class="toc-bar" aria-label="本頁目錄">
         <a href="#intro">一分鐘介紹</a>
         <a href="#demo">示範與實測數據</a>
+        <a href="#architecture">架構圖</a>
         <a href="#howto">怎麼用</a>
         <a href="#features">功能</a>
         <a href="#stack">用了什麼</a>
@@ -114,7 +122,7 @@
       <div class="shots-grid cols-3">
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/sop-rag-eval/01.png" alt="SOP 檢索評測台畫面 1：離線示範模式的問答頁與範例題目" data-asset-preview>
+            <img src="../assets/sop-rag-eval/01.png" alt="SOP 檢索評測台畫面 1：離線示範模式的問答頁與範例題目" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 01</span><span>OFFLINE DEMO</span></div>
               <div class="media-placeholder-body"><strong>離線示範模式的問答頁與範例題目</strong>免 API 金鑰即可在網頁點選範例題目進行查詢</div>
@@ -129,7 +137,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/sop-rag-eval/03.png" alt="SOP 檢索評測台畫面 2：回答附上文件出處，可展開原文核對" data-asset-preview>
+            <img src="../assets/sop-rag-eval/03.png" alt="SOP 檢索評測台畫面 2：回答附上文件出處，可展開原文核對" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 02</span><span>CITATIONS</span></div>
               <div class="media-placeholder-body"><strong>回答附上文件出處，可展開原文核對</strong>每則回答皆附來源文件並可展開對應片段</div>
@@ -144,7 +152,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/sop-rag-eval/05.png" alt="SOP 檢索評測台畫面 3：離線示範模式（雜湊向量，非真實模型）的三種檢索評測表 recall@k、95% CI、MRR@k" data-asset-preview>
+            <img src="../assets/sop-rag-eval/05.png" alt="SOP 檢索評測台畫面 3：離線示範模式（雜湊向量，非真實模型）的三種檢索評測表 recall@k、95% CI、MRR@k" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 03</span><span>OFFLINE METRICS</span></div>
               <div class="media-placeholder-body"><strong>離線示範模式三種檢索評測表</strong>雜湊向量（非真實模型）的 recall@k、95% CI 與 MRR@k</div>
@@ -207,6 +215,146 @@
         </table>
       </div>
       <p class="section-sub">三項生成 McNemar p 值均為 1.000000。字串檢查要求必要事實字串與合法引用，不等於語意正確率；<code>evidence_rate</code> 只檢查引用是否覆蓋 gold，不保證整句受支持。</p>
+    </div>
+  </section>
+
+  <!-- 架構圖 -->
+  <section id="architecture" class="project-section" aria-labelledby="arch-title">
+    <div class="wrap">
+      <p class="section-kicker">Architecture</p>
+      <h2 id="arch-title">系統架構與資料流</h2>
+      <p class="section-sub">API、CLI 與 MCP 共用檢索與向量組裝核心；評測管線將檢索指標與生成檢查分開計算，確保每個數字都能對應到逐題 JSONL trace。</p>
+      <div class="arch-svg-card">
+        <svg class="arch-svg" role="img" viewBox="0 0 520 670" aria-labelledby="arch-sop-title arch-sop-desc">
+          <title id="arch-sop-title">SOP 檢索評測台系統架構圖</title>
+          <desc id="arch-sop-desc">展示 SOP 語料切塊、共用向量與快取層、BM25 與 RRF 檢索核心、FastAPI 與 MCP 介面、生成容錯介面及評測統計輸出流程。</desc>
+          <defs>
+            <marker id="sop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow"/>
+            </marker>
+            <marker id="sop-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-accent"/>
+            </marker>
+          </defs>
+
+          <!-- 1. 介面入口 -->
+          <rect x="20" y="16" width="232" height="78" rx="12" class="node-io"/>
+          <text x="136" y="45" text-anchor="middle" class="svg-title">FastAPI 網頁與 API</text>
+          <text x="136" y="69" text-anchor="middle" class="svg-mono">api/app.py (search / ask)</text>
+
+          <rect x="268" y="16" width="232" height="78" rx="12" class="node-io"/>
+          <text x="384" y="45" text-anchor="middle" class="svg-title">MCP stdio ／ CLI 評測</text>
+          <text x="384" y="69" text-anchor="middle" class="svg-mono">mcp_server/server.py</text>
+
+          <line x1="136" y1="94" x2="210" y2="128" class="arch-edge" marker-end="url(#sop-arrow)"/>
+          <line x1="384" y1="94" x2="310" y2="128" class="arch-edge" marker-end="url(#sop-arrow)"/>
+
+          <!-- 2. 切塊與向量組裝 -->
+          <rect x="20" y="130" width="232" height="90" rx="12" class="node-code"/>
+          <text x="136" y="159" text-anchor="middle" class="svg-title">語料切塊與出處</text>
+          <text x="136" y="183" text-anchor="middle" class="svg-mono">ragbench/corpus.py</text>
+          <text x="136" y="206" text-anchor="middle" class="svg-sub">data/corpus/*.md 切段</text>
+
+          <rect x="268" y="130" width="232" height="90" rx="12" class="node-code"/>
+          <text x="384" y="159" text-anchor="middle" class="svg-title">共用向量器與快取</text>
+          <text x="384" y="183" text-anchor="middle" class="svg-mono">config.py · embed.py</text>
+          <text x="384" y="206" text-anchor="middle" class="svg-sub">Hash / HTTP · 磁碟＋LRU</text>
+
+          <line x1="136" y1="220" x2="220" y2="254" class="arch-edge-accent" marker-end="url(#sop-arrow-accent)"/>
+          <line x1="384" y1="220" x2="300" y2="254" class="arch-edge-accent" marker-end="url(#sop-arrow-accent)"/>
+
+          <!-- 3. 檢索核心 -->
+          <rect x="30" y="256" width="460" height="82" rx="12" class="node-code"/>
+          <text x="260" y="285" text-anchor="middle" class="svg-title">混合檢索核心：BM25 ／ Cosine ／ RRF</text>
+          <text x="260" y="309" text-anchor="middle" class="svg-mono">ragbench/retrieve.py</text>
+          <text x="260" y="331" text-anchor="middle" class="svg-sub">中文字元 bigram BM25 · numpy cosine · RRF 排名融合</text>
+
+          <line x1="150" y1="338" x2="150" y2="376" class="arch-edge-accent" marker-end="url(#sop-arrow-accent)"/>
+          <line x1="370" y1="338" x2="370" y2="376" class="arch-edge" marker-end="url(#sop-arrow)"/>
+
+          <!-- 4. 生成介面與評測 harness -->
+          <rect x="20" y="378" width="232" height="94" rx="12" class="node-code"/>
+          <text x="136" y="407" text-anchor="middle" class="svg-title">分離評測與統計</text>
+          <text x="136" y="431" text-anchor="middle" class="svg-mono">ragbench/harness.py</text>
+          <text x="136" y="454" text-anchor="middle" class="svg-sub">recall / MRR / CI / McNemar</text>
+
+          <rect x="268" y="378" width="232" height="94" rx="12" class="node-llm"/>
+          <text x="384" y="407" text-anchor="middle" class="svg-title">生成與容錯介面</text>
+          <text x="384" y="431" text-anchor="middle" class="svg-mono">ragbench/llm.py</text>
+          <text x="384" y="454" text-anchor="middle" class="svg-sub">DemoLLM / ResilientLLM</text>
+
+          <line x1="268" y1="425" x2="254" y2="425" class="arch-edge" marker-end="url(#sop-arrow)"/>
+
+          <line x1="260" y1="472" x2="260" y2="510" class="arch-edge" marker-end="url(#sop-arrow)"/>
+
+          <!-- 5. 題庫與留存產物 -->
+          <rect x="30" y="512" width="460" height="84" rx="12" class="node-store"/>
+          <text x="260" y="541" text-anchor="middle" class="svg-title">評測產物、快取與可核對紀錄</text>
+          <text x="260" y="565" text-anchor="middle" class="svg-mono">report.md · results.json · trace.jsonl</text>
+          <text x="260" y="587" text-anchor="middle" class="svg-sub">搭配 data/eval/questions.jsonl（32 可答＋8 不可答）</text>
+        </svg>
+        <ol class="arch-flow-mobile" aria-label="系統架構逐步流程">
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 01</span>
+            <p class="arch-step-title">FastAPI 網頁與 API</p>
+            <p class="arch-step-mono">api/app.py (search / ask)</p>
+          </li>
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 02</span>
+            <p class="arch-step-title">MCP stdio ／ CLI 評測</p>
+            <p class="arch-step-mono">mcp_server/server.py</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 03</span>
+            <p class="arch-step-title">語料切塊與出處</p>
+            <p class="arch-step-mono">ragbench/corpus.py</p>
+            <p class="arch-step-sub">data/corpus/*.md 切段</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 04</span>
+            <p class="arch-step-title">共用向量器與快取</p>
+            <p class="arch-step-mono">config.py · embed.py</p>
+            <p class="arch-step-sub">Hash / HTTP · 磁碟＋LRU</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 05</span>
+            <p class="arch-step-title">混合檢索核心：BM25 ／ Cosine ／ RRF</p>
+            <p class="arch-step-mono">ragbench/retrieve.py</p>
+            <p class="arch-step-sub">中文字元 bigram BM25 · numpy cosine · RRF 排名融合</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 06</span>
+            <p class="arch-step-title">分離評測與統計</p>
+            <p class="arch-step-mono">ragbench/harness.py</p>
+            <p class="arch-step-sub">recall / MRR / CI / McNemar</p>
+          </li>
+          <li class="arch-step arch-step-llm">
+            <span class="arch-step-stage">STEP 07</span>
+            <p class="arch-step-title">生成與容錯介面</p>
+            <p class="arch-step-mono">ragbench/llm.py</p>
+            <p class="arch-step-sub">DemoLLM / ResilientLLM</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 08</span>
+            <p class="arch-step-title">評測產物、快取與可核對紀錄</p>
+            <p class="arch-step-mono">report.md · results.json · trace.jsonl</p>
+            <p class="arch-step-sub">搭配 data/eval/questions.jsonl（32 可答＋8 不可答）</p>
+          </li>
+        </ol>
+        <div class="arch-legend" aria-label="圖例">
+          <span class="arch-legend-item"><span class="arch-swatch io"></span>API ／ MCP ／ CLI 入口</span>
+          <span class="arch-legend-item"><span class="arch-swatch code"></span>程式確定性檢索、快取與評分</span>
+          <span class="arch-legend-item"><span class="arch-swatch llm"></span>LLM 生成與容錯介面</span>
+          <span class="arch-legend-item"><span class="arch-swatch store"></span>評測產物與 Trace 留存</span>
+        </div>
+      </div>
+      <div class="arch-summary">
+        <ul>
+          <li><strong>資料怎麼流</strong>：12 份 Markdown SOP 經 <code>ragbench/corpus.py</code> 切塊並由 <code>config.py</code>／<code>embed.py</code> 建立向量快取後，進入 <code>retrieve.py</code> 執行檢索；FastAPI（<code>api/app.py</code>）、MCP（<code>mcp_server/server.py</code>）與評測腳本共用同一檢索核心。</li>
+          <li><strong>哪些由程式算</strong>：中文字元 bigram BM25、numpy cosine、RRF 融合排名、磁碟快取（每批 64 筆續傳）與 256 筆記憶體 LRU、以及 <code>harness.py</code> 的 recall@k、MRR@k、字串／引用／拒答檢查、bootstrap 95% CI 與配對 McNemar 檢定皆由程式計算。</li>
+          <li><strong>哪些交給 LLM</strong>：僅向量化（可切換離線 <code>HashEmbedder</code>）與回答生成（透過 <code>ragbench/llm.py</code> 的 <code>ResilientLLM</code> 控制逾時、429/5xx 退避與並行數，離線改由 <code>DemoLLM</code> 直接引用原文）交由模型介面處理。</li>
+        </ul>
+      </div>
     </div>
   </section>
 

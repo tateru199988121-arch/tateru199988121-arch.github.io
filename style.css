@@ -2901,3 +2901,340 @@ body.fx-off .fx-spotlight {
     text-overflow: clip;
   }
 }
+
+/* Architecture SVG Section */
+.arch-svg-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.arch-svg {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+}
+
+.arch-svg .svg-title {
+  fill: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.arch-svg .svg-sub {
+  fill: var(--text-secondary);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.arch-svg .svg-mono {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.arch-svg .svg-badge {
+  fill: var(--accent-soft-text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.arch-svg .svg-warn-text {
+  fill: var(--amber-text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.arch-svg .node-io {
+  fill: var(--surface-subtle);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.arch-svg .node-code {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.arch-svg .node-llm {
+  fill: var(--amber-bg);
+  stroke: var(--amber-border);
+  stroke-width: 1.8;
+}
+
+.arch-svg .node-store {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.arch-svg .arch-edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.arch-svg .arch-edge-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.arch-svg .arch-arrow {
+  fill: var(--line-strong);
+}
+
+.arch-svg .arch-arrow-accent {
+  fill: var(--accent);
+}
+
+.arch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.arch-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.arch-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.arch-swatch.io {
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--line-strong);
+}
+
+.arch-swatch.code {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+}
+
+.arch-swatch.llm {
+  background: var(--amber-bg);
+  border: 1.5px solid var(--amber-border);
+}
+
+.arch-swatch.store {
+  background: var(--surface);
+  border: 1.5px dashed var(--line-strong);
+}
+
+.arch-summary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.arch-summary ul {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 6px;
+}
+
+.arch-summary li {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.arch-summary strong {
+  color: var(--text);
+}
+
+@media (max-width: 680px) {
+  .arch-svg-card {
+    padding: 12px;
+    border-radius: var(--radius);
+  }
+}
+
+.arch-flow-mobile {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+}
+
+.arch-step {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.arch-step + .arch-step {
+  margin-top: 16px;
+}
+
+.arch-step + .arch-step::before {
+  content: "↓";
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.arch-step-io {
+  background: var(--surface-subtle);
+  border-color: var(--line-strong);
+}
+
+.arch-step-code {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.arch-step-llm {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+}
+
+.arch-step-store {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  border-style: dashed;
+}
+
+.arch-step-stage {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.arch-step-nodes {
+  display: grid;
+  gap: 8px;
+}
+
+.arch-step-node {
+  min-width: 0;
+}
+
+.arch-step-node + .arch-step-node {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.arch-step-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.arch-step-mono {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.arch-step-sub {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .arch-svg-card .arch-svg {
+    display: none;
+  }
+
+  .arch-svg-card .arch-flow-mobile {
+    display: block;
+  }
+
+  .arch-svg-card {
+    padding: 12px;
+  }
+
+  .arch-legend {
+    gap: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+figure.shot-card {
+  margin: 0;
+}
+
+.shot-frame.shot-frame-full {
+  aspect-ratio: auto;
+  background: #ffffff;
+}
+
+.shot-frame.shot-frame-full img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.shots-grid + .challenge-grid {
+  margin-top: 24px;
+}
+
+.theme-toggle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.theme-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.theme-toggle[aria-pressed="true"]::before {
+  background: var(--accent);
+}
+
+.fx-toggle[aria-pressed="false"] {
+  opacity: 0.78;
+}

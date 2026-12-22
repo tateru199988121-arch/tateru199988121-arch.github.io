@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 每日日報（ai-daily-digest）｜游覺輝作品專頁</title>
 <meta name="description" content="AI 每日日報：24/7 零伺服器成本全自動 AI 情報引擎與 4 國語言雙人 Podcast 工廠，串接 33 個全球來源、Gemini 摘要與 Native Audio 語音合成，同步上架 Apple Podcasts、Spotify、YouTube 與 Pocket Casts。">
+<link rel="canonical" href="https://tateru199988121-arch.github.io/projects/ai-daily-digest.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 每日日報（ai-daily-digest）｜游覺輝作品專頁">
+<meta property="og:description" content="AI 每日日報：24/7 零伺服器成本全自動 AI 情報引擎與 4 國語言雙人 Podcast 工廠，串接 33 個全球來源、Gemini 摘要與 Native Audio 語音合成，同步上架 Apple Podcasts、Spotify、YouTube 與 Pocket Casts。">
+<meta property="og:url" content="https://tateru199988121-arch.github.io/projects/ai-daily-digest.html">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/partpilot/02.png">
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,9 +43,10 @@
         <a href="sop-rag-eval.html">SOP 評測台</a>
         <a href="meeting-actions.html">會議待辦</a>
         <a href="expense-audit.html">費用稽核</a>
+        <a href="local-agent.html">地端助理</a>
       </nav>
-      <button type="button" class="fx-toggle" aria-pressed="true" title="切換滑鼠光場特效">✨ 光場</button>
-      <button type="button" class="theme-toggle" aria-pressed="true">淺色模式</button>
+      <button type="button" class="fx-toggle" aria-label="背景光場特效" aria-pressed="true" title="切換滑鼠互動光場特效">✨ 光場</button>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="true">深色模式</button>
     </div>
   </div>
 </header>
@@ -69,7 +76,8 @@
       </div>
       <nav class="toc-bar" aria-label="本頁目錄">
         <a href="#intro">一分鐘介紹</a>
-        <a href="#demo">線上成果與架構</a>
+        <a href="#demo">四語 Podcast 成果</a>
+        <a href="#architecture">架構圖</a>
         <a href="#features">核心工程設計</a>
         <a href="#stack">技術棧</a>
         <a href="#roles">我與 AI 的分工</a>
@@ -103,46 +111,183 @@
     </div>
   </section>
 
-  <!-- 2. 線上成果與架構 -->
+  <!-- 2. 線上成果 -->
   <section id="demo" class="project-section" aria-labelledby="demo-title">
     <div class="wrap">
-      <p class="section-kicker">01 / Live System &amp; Architecture</p>
-      <h2 id="demo-title">系統架構與四語 Podcast 成果</h2>
-      <p class="section-sub">嚴格分層架構（<code>core/</code> 純計算層不可依賴網路與 LLM、<code>sources/</code> 統一由 <code>http.py</code> 管理網路邊界、<code>site_builder/</code> 純靜態建置），並以邊界測試鎖死依賴方向。</p>
-
-      <div class="arch-box" data-glow-card>
-        <pre class="arch-diagram"><code>Google Apps Script (對齊 :00 / :30 精準觸發)
-        │  POST workflow_dispatch (最小權限 Fine-grained PAT)
-        ▼
-GitHub Actions (ubuntu-latest · $0/月)
-  ├── 1. pytest -q (282 tests 守門：邊界測試 / 去重 / 時間窗 / RSS / 容錯)
-  ├── 2. 33 個 AI 來源收集 (部落格 / 論文 / GitHub / HF / Bluesky / 科技媒體)
-  ├── 3. core/ 確定性處理 (URL 正規化去重 / 24h 時間窗 / 來源配額 / 同事件合併)
-  ├── 4. Gemini REST API (批次摘要評分 · HTTP 503 自動切換 2.5-flash-lite / 2.5-flash)
-  ├── 5. 每日 07:00 產出 4 國動態長度雙人 Podcast (Gemini Native Audio + ffmpeg)
-  └── 6. 靜態建置 HTML + feed.json + 4 條 Podcast RSS → 部署 GitHub Pages
-        │
-        ├──▶ 公開網站（首頁即時快訊 + 60fps 互動光場 + 4 語播放器）
-        └──▶ 自動同步至 Spotify / Apple Podcasts / YouTube / Pocket Casts</code></pre>
-      </div>
+      <p class="section-kicker">01 / Live System &amp; Podcasts</p>
+      <h2 id="demo-title">四語 Podcast 成果與公開網站</h2>
+      <p class="section-sub">每天台灣時間 07:00 全自動更新公開網站與四國語言雙人對談 Podcast，點擊封面即可直接收聽線上節目。</p>
 
       <div class="cover-showcase">
         <a class="cover-tile" href="https://open.spotify.com/show/3vPeNPZL1DPqoxuaNOhAq9" target="_blank" rel="noopener" data-glow-card>
-          <img src="https://aidailycast.com/assets/cover-zh.jpg" alt="AI 每日日報 中文 Podcast 封面" loading="lazy">
+          <img src="https://aidailycast.com/assets/cover-zh.jpg" alt="AI 每日日報 中文 Podcast 封面" loading="lazy" width="400" height="400">
           <span>🇹🇼 繁體中文 · Spotify / Apple</span>
         </a>
         <a class="cover-tile" href="https://open.spotify.com/show/4nj9H27TEg6J7uYamAebCq" target="_blank" rel="noopener" data-glow-card>
-          <img src="https://aidailycast.com/assets/cover-ja.jpg" alt="AI デイリー速報 日文 Podcast 封面" loading="lazy">
+          <img src="https://aidailycast.com/assets/cover-ja.jpg" alt="AI デイリー速報 日文 Podcast 封面" loading="lazy" width="400" height="400">
           <span>🇯🇵 日本語 · Spotify / Apple</span>
         </a>
         <a class="cover-tile" href="https://open.spotify.com/show/19Jkx6hXA3RGfncuAYrW8Z" target="_blank" rel="noopener" data-glow-card>
-          <img src="https://aidailycast.com/assets/cover-ko.jpg" alt="AI 데일리 브리핑 韓文 Podcast 封面" loading="lazy">
+          <img src="https://aidailycast.com/assets/cover-ko.jpg" alt="AI 데일리 브리핑 韓文 Podcast 封面" loading="lazy" width="400" height="400">
           <span>🇰🇷 한국어 · Spotify / Apple</span>
         </a>
         <a class="cover-tile" href="https://open.spotify.com/show/2zkmV9pxyEPgr4Mcg6KsT1" target="_blank" rel="noopener" data-glow-card>
-          <img src="https://aidailycast.com/assets/cover-en.jpg" alt="AI Daily Briefing 英文 Podcast 封面" loading="lazy">
+          <img src="https://aidailycast.com/assets/cover-en.jpg" alt="AI Daily Briefing 英文 Podcast 封面" loading="lazy" width="400" height="400">
           <span>🇺🇸 English · Spotify / Apple</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 架構圖 -->
+  <section id="architecture" class="project-section" aria-labelledby="arch-title">
+    <div class="wrap">
+      <p class="section-kicker">Architecture</p>
+      <h2 id="arch-title">系統架構與分層資料流</h2>
+      <p class="section-sub">嚴格分層設計（<code>core/</code> 純計算層不可依賴網路與 LLM、<code>sources/</code> 統一由 <code>http.py</code> 管理網路邊界、<code>site_builder/</code> 純靜態建置），以 AST 邊界測試鎖死依賴方向並實現 $0/月自動運維。</p>
+      <div class="arch-svg-card">
+        <svg class="arch-svg" role="img" viewBox="0 0 520 710" aria-labelledby="arch-digest-title arch-digest-desc">
+          <title id="arch-digest-title">AI 每日日報 24/7 自動化管線架構圖</title>
+          <desc id="arch-digest-desc">展示 Google Apps Script 精準排程觸發 GitHub Actions 後，依序經過 pytest 守門、33 來源抓取、core 確定性處理、Gemini 摘要與四語 TTS 生成、靜態建置並分發至網站與 Podcast 平台的流程。</desc>
+          <defs>
+            <marker id="ad-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow"/>
+            </marker>
+            <marker id="ad-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-accent"/>
+            </marker>
+          </defs>
+
+          <!-- 1. 排程觸發 -->
+          <rect x="30" y="16" width="460" height="76" rx="12" class="node-io"/>
+          <text x="260" y="45" text-anchor="middle" class="svg-title">Google Apps Script（對齊 :00 / :30 觸發）</text>
+          <text x="260" y="69" text-anchor="middle" class="svg-mono">POST workflow_dispatch · Fine-grained PAT</text>
+
+          <line x1="260" y1="92" x2="260" y2="122" class="arch-edge" marker-end="url(#ad-arrow)"/>
+
+          <!-- 2. CI 守門與 33 來源收集 -->
+          <rect x="20" y="124" width="232" height="88" rx="12" class="node-code"/>
+          <text x="136" y="153" text-anchor="middle" class="svg-title">1. pytest 測試守門</text>
+          <text x="136" y="177" text-anchor="middle" class="svg-mono">test_boundaries.py</text>
+          <text x="136" y="199" text-anchor="middle" class="svg-sub">282 tests · AST 邊界檢查</text>
+
+          <rect x="268" y="124" width="232" height="88" rx="12" class="node-code"/>
+          <text x="384" y="153" text-anchor="middle" class="svg-title">2. 33 個 AI 來源收集</text>
+          <text x="384" y="177" text-anchor="middle" class="svg-mono">sources/ · http.py</text>
+          <text x="384" y="199" text-anchor="middle" class="svg-sub">論文／GitHub／HF／社群</text>
+
+          <line x1="252" y1="168" x2="266" y2="168" class="arch-edge-accent" marker-end="url(#ad-arrow-accent)"/>
+          <line x1="384" y1="212" x2="260" y2="244" class="arch-edge-accent" marker-end="url(#ad-arrow-accent)"/>
+
+          <!-- 3. core/ 確定性處理 -->
+          <rect x="30" y="246" width="460" height="82" rx="12" class="node-code"/>
+          <text x="260" y="275" text-anchor="middle" class="svg-title">3. core/ 純確定性處理層（零網路、零 LLM 依賴）</text>
+          <text x="260" y="299" text-anchor="middle" class="svg-mono">URL 正規化去重 · 24h 時間窗 · 來源配額</text>
+          <text x="260" y="321" text-anchor="middle" class="svg-sub">同事件合併 · 動態選題篇幅判定</text>
+
+          <line x1="150" y1="328" x2="150" y2="362" class="arch-edge" marker-end="url(#ad-arrow)"/>
+          <line x1="370" y1="328" x2="370" y2="362" class="arch-edge" marker-end="url(#ad-arrow)"/>
+
+          <!-- 4. Gemini 摘要評分 + 四語 Podcast -->
+          <rect x="20" y="364" width="232" height="94" rx="12" class="node-llm"/>
+          <text x="136" y="393" text-anchor="middle" class="svg-title">4. Gemini 摘要評分</text>
+          <text x="136" y="417" text-anchor="middle" class="svg-mono">Gemini REST API</text>
+          <text x="136" y="441" text-anchor="middle" class="svg-sub">503 自動降級切換模型</text>
+
+          <rect x="268" y="364" width="232" height="94" rx="12" class="node-llm"/>
+          <text x="384" y="393" text-anchor="middle" class="svg-title">5. 四語雙人 Podcast</text>
+          <text x="384" y="417" text-anchor="middle" class="svg-mono">Native Audio · ffmpeg</text>
+          <text x="384" y="441" text-anchor="middle" class="svg-sub">07:00 產出 · edge-tts 備援</text>
+
+          <line x1="136" y1="458" x2="220" y2="492" class="arch-edge" marker-end="url(#ad-arrow)"/>
+          <line x1="384" y1="458" x2="300" y2="492" class="arch-edge" marker-end="url(#ad-arrow)"/>
+
+          <!-- 5. 靜態建置 -->
+          <rect x="30" y="494" width="460" height="78" rx="12" class="node-code"/>
+          <text x="260" y="523" text-anchor="middle" class="svg-title">6. site_builder/ 靜態建置與 GitHub Pages 部署</text>
+          <text x="260" y="547" text-anchor="middle" class="svg-mono">HTML · feed.json · 4 條 iTunes Podcast RSS</text>
+
+          <line x1="150" y1="572" x2="150" y2="606" class="arch-edge-accent" marker-end="url(#ad-arrow-accent)"/>
+          <line x1="370" y1="572" x2="370" y2="606" class="arch-edge-accent" marker-end="url(#ad-arrow-accent)"/>
+
+          <!-- 6. 雙重分發成果 -->
+          <rect x="20" y="608" width="232" height="82" rx="12" class="node-store"/>
+          <text x="136" y="637" text-anchor="middle" class="svg-title">aidailycast.com</text>
+          <text x="136" y="661" text-anchor="middle" class="svg-sub">即時快訊 · 60fps 光場</text>
+          <text x="136" y="682" text-anchor="middle" class="svg-sub">四語網頁播放器</text>
+
+          <rect x="268" y="608" width="232" height="82" rx="12" class="node-store"/>
+          <text x="384" y="637" text-anchor="middle" class="svg-title">跨國 Podcast 平台</text>
+          <text x="384" y="661" text-anchor="middle" class="svg-sub">Spotify · Apple Podcasts</text>
+          <text x="384" y="682" text-anchor="middle" class="svg-sub">YouTube · Pocket Casts</text>
+        </svg>
+        <ol class="arch-flow-mobile" aria-label="系統架構逐步流程">
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 01</span>
+            <p class="arch-step-title">Google Apps Script（對齊 :00 / :30 觸發）</p>
+            <p class="arch-step-mono">POST workflow_dispatch · Fine-grained PAT</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 02</span>
+            <p class="arch-step-title">1. pytest 測試守門</p>
+            <p class="arch-step-mono">test_boundaries.py</p>
+            <p class="arch-step-sub">282 tests · AST 邊界檢查</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 03</span>
+            <p class="arch-step-title">2. 33 個 AI 來源收集</p>
+            <p class="arch-step-mono">sources/ · http.py</p>
+            <p class="arch-step-sub">論文／GitHub／HF／社群</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 04</span>
+            <p class="arch-step-title">3. core/ 純確定性處理層（零網路、零 LLM 依賴）</p>
+            <p class="arch-step-mono">URL 正規化去重 · 24h 時間窗 · 來源配額</p>
+            <p class="arch-step-sub">同事件合併 · 動態選題篇幅判定</p>
+          </li>
+          <li class="arch-step arch-step-llm">
+            <span class="arch-step-stage">STEP 05</span>
+            <p class="arch-step-title">4. Gemini 摘要評分</p>
+            <p class="arch-step-mono">Gemini REST API</p>
+            <p class="arch-step-sub">503 自動降級切換模型</p>
+          </li>
+          <li class="arch-step arch-step-llm">
+            <span class="arch-step-stage">STEP 06</span>
+            <p class="arch-step-title">5. 四語雙人 Podcast</p>
+            <p class="arch-step-mono">Native Audio · ffmpeg</p>
+            <p class="arch-step-sub">07:00 產出 · edge-tts 備援</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 07</span>
+            <p class="arch-step-title">6. site_builder/ 靜態建置與 GitHub Pages 部署</p>
+            <p class="arch-step-mono">HTML · feed.json · 4 條 iTunes Podcast RSS</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 08</span>
+            <p class="arch-step-title">aidailycast.com</p>
+            <p class="arch-step-sub">即時快訊 · 60fps 光場</p>
+            <p class="arch-step-sub">四語網頁播放器</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 09</span>
+            <p class="arch-step-title">跨國 Podcast 平台</p>
+            <p class="arch-step-sub">Spotify · Apple Podcasts</p>
+            <p class="arch-step-sub">YouTube · Pocket Casts</p>
+          </li>
+        </ol>
+        <div class="arch-legend" aria-label="圖例">
+          <span class="arch-legend-item"><span class="arch-swatch io"></span>外部排程觸發</span>
+          <span class="arch-legend-item"><span class="arch-swatch code"></span>程式確定性處理、測試與建置</span>
+          <span class="arch-legend-item"><span class="arch-swatch llm"></span>Gemini 摘要與語音生成（含降級）</span>
+          <span class="arch-legend-item"><span class="arch-swatch store"></span>公開網站與四語分發</span>
+        </div>
+      </div>
+      <div class="arch-summary">
+        <ul>
+          <li><strong>資料怎麼流</strong>：Google Apps Script 每逢 <code>:00</code>／<code>:30</code> 觸發 GitHub Actions（$0/月），先跑 282 項 <code>pytest</code> 守門，再由 <code>sources/</code> 收集 33 個 AI 來源、經 <code>core/</code> 去重配額與 Gemini 摘要語音生成，最後由 <code>site_builder/</code> 發布至 GitHub Pages 與四大 Podcast 平台。</li>
+          <li><strong>哪些由程式算</strong>：AST 邊界檢查（<code>tests/test_boundaries.py</code>、<code>test_http_boundary.py</code>）、統一 HTTP 邊界（<code>http.py</code>）、URL 正規化去重、24 小時時間窗、來源配額、同事件合併、<code>Decimal</code> 預算帳本與 <code>ffmpeg</code> 音訊／RSS 封裝全由 Python 確定性處理。</li>
+          <li><strong>哪些交給 LLM</strong>：Gemini REST API 負責批次摘要、分類、評分與在地化四語雙人對談腳本，Gemini Native Audio 負責合成語音；遇 HTTP 503 自動降級切換模型（<code>3.5-flash-lite → 2.5-flash-lite → 2.5-flash</code>），語音失敗自動退回 <code>edge-tts</code>。</li>
+        </ul>
       </div>
     </div>
   </section>

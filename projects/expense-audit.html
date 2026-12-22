@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>費用報銷稽核工具｜游覺輝作品專頁</title>
 <meta name="description" content="費用報銷稽核工具：串流驗證並去重三份報銷匯出檔，用 LLM 分類並於失敗時自動降級規則判斷，換算新台幣稽核違規，提供冪等 HTTP API。100 萬行記憶體從 1,453 MB 降至 117 MB。">
+<link rel="canonical" href="https://tateru199988121-arch.github.io/projects/expense-audit.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="費用報銷稽核工具｜游覺輝作品專頁">
+<meta property="og:description" content="費用報銷稽核工具：串流驗證並去重三份報銷匯出檔，用 LLM 分類並於失敗時自動降級規則判斷，換算新台幣稽核違規，提供冪等 HTTP API。100 萬行記憶體從 1,453 MB 降至 117 MB。">
+<meta property="og:url" content="https://tateru199988121-arch.github.io/projects/expense-audit.html">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/meeting-actions/01.png">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +36,9 @@
         <a href="sop-rag-eval.html">SOP 評測台</a>
         <a href="meeting-actions.html">會議待辦</a>
         <a href="expense-audit.html" aria-current="page">費用稽核</a>
+        <a href="local-agent.html">地端助理</a>
       </nav>
-      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="true">深色模式</button>
     </div>
   </div>
 </header>
@@ -62,6 +69,7 @@
       <nav class="toc-bar" aria-label="本頁目錄">
         <a href="#intro">一分鐘介紹</a>
         <a href="#demo">終端機示範</a>
+        <a href="#architecture">架構圖</a>
         <a href="#howto">怎麼用</a>
         <a href="#features">功能</a>
         <a href="#stack">用了什麼</a>
@@ -106,17 +114,6 @@
 
       <div class="terminal">
         <div class="terminal-head">
-          <span>資料管線架構（CLI 與 HTTP API 共用核心邏輯）</span>
-          <span>Pipeline</span>
-        </div>
-        <pre class="terminal-body">expenses.jsonl ─┐
-employees.csv ──┼─&gt; load_all（單筆→跨檔→去重）─&gt; 有效申請 ─┬─&gt; categorize_claim（LLM ×3 → 規則降級）─&gt; categories.jsonl
-rates.csv ──────┘                                          └─&gt; build_report（換匯、違規、統計）&lt;─ categories.jsonl
-HTTP POST /v1/categorize ─&gt; 判定 404/405/413/415/400/冪等 ─&gt; check_claim ─&gt; categorize_claim ─&gt; 200</pre>
-      </div>
-
-      <div class="terminal">
-        <div class="terminal-head">
           <span>功能 1：validate（驗證三份檔案、跨時區換日判定與去重 · 結束碼 3）</span>
           <span>sample-output/validate.json</span>
         </div>
@@ -155,6 +152,139 @@ HTTP POST /v1/categorize ─&gt; 判定 404/405/413/415/400/冪等 ─&gt; check
             <tr><td><code>CMD serve --port &lt;N&gt; --employees &lt;檔&gt; --rates &lt;檔&gt; [--host]</code></td><td>即時分類單筆申請 HTTP API（支援冪等鍵）</td><td class="num">啟動失敗：1、2、4</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 架構圖 -->
+  <section id="architecture" class="project-section" aria-labelledby="arch-title">
+    <div class="wrap">
+      <p class="section-kicker">Architecture</p>
+      <h2 id="arch-title">資料管線架構與責任分工</h2>
+      <p class="section-sub">CLI 批次管線與 <code>POST /v1/categorize</code> HTTP API 共用同一套檢核與分類核心；LLM 僅負責費用分類，驗證、去重、換匯與違規稽核皆由確定性程式執行。</p>
+      <div class="arch-svg-card">
+        <svg class="arch-svg" role="img" viewBox="0 0 520 670" aria-labelledby="arch-exp-title arch-exp-desc">
+          <title id="arch-exp-title">費用報銷稽核工具資料管線架構圖</title>
+          <desc id="arch-exp-desc">展示三份報銷匯出檔與 HTTP 即時分類請求如何共用 load_all、check_claim、categorize_claim（LLM 重試與規則降級）及 build_report 換匯稽核管線。</desc>
+          <defs>
+            <marker id="ex-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow"/>
+            </marker>
+            <marker id="ex-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-accent"/>
+            </marker>
+          </defs>
+
+          <!-- 1. 雙入口 -->
+          <rect x="20" y="16" width="232" height="84" rx="12" class="node-io"/>
+          <text x="136" y="45" text-anchor="middle" class="svg-title">CLI 批次三檔輸入</text>
+          <text x="136" y="69" text-anchor="middle" class="svg-mono">expenses · employees · rates</text>
+          <text x="136" y="90" text-anchor="middle" class="svg-mono">cli.py · args.py</text>
+
+          <rect x="268" y="16" width="232" height="84" rx="12" class="node-io"/>
+          <text x="384" y="45" text-anchor="middle" class="svg-title">HTTP POST /v1/categorize</text>
+          <text x="384" y="69" text-anchor="middle" class="svg-mono">expense/server.py</text>
+          <text x="384" y="90" text-anchor="middle" class="svg-sub">400/404/405/413/415 · 冪等</text>
+
+          <line x1="136" y1="100" x2="136" y2="132" class="arch-edge" marker-end="url(#ex-arrow)"/>
+          <line x1="384" y1="100" x2="384" y2="132" class="arch-edge" marker-end="url(#ex-arrow)"/>
+
+          <!-- 2. 串流讀檔、驗證、關聯與去重 -->
+          <rect x="30" y="134" width="460" height="86" rx="12" class="node-code"/>
+          <text x="260" y="163" text-anchor="middle" class="svg-title">load_all / check_claim：單筆 → 跨檔關聯 → 串流去重</text>
+          <text x="260" y="187" text-anchor="middle" class="svg-mono">readers.py · text.py · employees.py · rates.py · claims.py</text>
+          <text x="260" y="210" text-anchor="middle" class="svg-sub">全形正規化 · tzdata 跨時區換日 · 同版本衝突全拒</text>
+
+          <line x1="150" y1="220" x2="150" y2="256" class="arch-edge-accent" marker-end="url(#ex-arrow-accent)"/>
+          <line x1="370" y1="220" x2="370" y2="256" class="arch-edge-accent" marker-end="url(#ex-arrow-accent)"/>
+
+          <!-- 3. 分類層 + LLM 介面 -->
+          <rect x="20" y="258" width="232" height="92" rx="12" class="node-code"/>
+          <text x="136" y="287" text-anchor="middle" class="svg-title">categorize_claim 分類</text>
+          <text x="136" y="311" text-anchor="middle" class="svg-mono">classify.py · categorize_cmd</text>
+          <text x="136" y="335" text-anchor="middle" class="svg-sub">嚴格驗證 ×3 → 規則降級</text>
+
+          <rect x="268" y="258" width="232" height="92" rx="12" class="node-llm"/>
+          <text x="384" y="287" text-anchor="middle" class="svg-title">LLM 介面注入</text>
+          <text x="384" y="311" text-anchor="middle" class="svg-mono">expense/llm.py</text>
+          <text x="384" y="335" text-anchor="middle" class="svg-sub">RealLLM / MockLLM</text>
+
+          <line x1="252" y1="294" x2="266" y2="294" class="arch-edge" marker-end="url(#ex-arrow)"/>
+          <line x1="268" y1="314" x2="254" y2="314" class="arch-edge" marker-end="url(#ex-arrow)"/>
+
+          <line x1="136" y1="350" x2="136" y2="386" class="arch-edge-accent" marker-end="url(#ex-arrow-accent)"/>
+
+          <!-- 4. categories.jsonl 產出 & 換匯稽核 -->
+          <rect x="30" y="388" width="460" height="84" rx="12" class="node-code"/>
+          <text x="260" y="417" text-anchor="middle" class="svg-title">build_report：換算新台幣、違規判定與統計</text>
+          <text x="260" y="441" text-anchor="middle" class="svg-mono">expense/audit.py（讀入 categories.jsonl）</text>
+          <text x="260" y="464" text-anchor="middle" class="svg-sub">依員工所屬時區與報銷規則檢查違規與超限</text>
+
+          <line x1="260" y1="472" x2="260" y2="510" class="arch-edge" marker-end="url(#ex-arrow)"/>
+
+          <!-- 5. 輸出契約 -->
+          <rect x="30" y="512" width="460" height="84" rx="12" class="node-store"/>
+          <text x="260" y="541" text-anchor="middle" class="svg-title">嚴格 JSON 輸出契約（G4）與結束碼／HTTP 200</text>
+          <text x="260" y="565" text-anchor="middle" class="svg-mono">jsonout.py · jsonparse.py · errors.py</text>
+          <text x="260" y="587" text-anchor="middle" class="svg-sub">stdout 僅單行緊湊 JSON · 警告與錯誤僅寫 stderr</text>
+        </svg>
+        <ol class="arch-flow-mobile" aria-label="系統架構逐步流程">
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 01</span>
+            <p class="arch-step-title">CLI 批次三檔輸入</p>
+            <p class="arch-step-mono">expenses · employees · rates</p>
+            <p class="arch-step-mono">cli.py · args.py</p>
+          </li>
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 02</span>
+            <p class="arch-step-title">HTTP POST /v1/categorize</p>
+            <p class="arch-step-mono">expense/server.py</p>
+            <p class="arch-step-sub">400/404/405/413/415 · 冪等</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 03</span>
+            <p class="arch-step-title">load_all / check_claim：單筆 → 跨檔關聯 → 串流去重</p>
+            <p class="arch-step-mono">readers.py · text.py · employees.py · rates.py · claims.py</p>
+            <p class="arch-step-sub">全形正規化 · tzdata 跨時區換日 · 同版本衝突全拒</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 04</span>
+            <p class="arch-step-title">categorize_claim 分類</p>
+            <p class="arch-step-mono">classify.py · categorize_cmd</p>
+            <p class="arch-step-sub">嚴格驗證 ×3 → 規則降級</p>
+          </li>
+          <li class="arch-step arch-step-llm">
+            <span class="arch-step-stage">STEP 05</span>
+            <p class="arch-step-title">LLM 介面注入</p>
+            <p class="arch-step-mono">expense/llm.py</p>
+            <p class="arch-step-sub">RealLLM / MockLLM</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 06</span>
+            <p class="arch-step-title">build_report：換算新台幣、違規判定與統計</p>
+            <p class="arch-step-mono">expense/audit.py（讀入 categories.jsonl）</p>
+            <p class="arch-step-sub">依員工所屬時區與報銷規則檢查違規與超限</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 07</span>
+            <p class="arch-step-title">嚴格 JSON 輸出契約（G4）與結束碼／HTTP 200</p>
+            <p class="arch-step-mono">jsonout.py · jsonparse.py · errors.py</p>
+            <p class="arch-step-sub">stdout 僅單行緊湊 JSON · 警告與錯誤僅寫 stderr</p>
+          </li>
+        </ol>
+        <div class="arch-legend" aria-label="圖例">
+          <span class="arch-legend-item"><span class="arch-swatch io"></span>CLI ／ HTTP 入口</span>
+          <span class="arch-legend-item"><span class="arch-swatch code"></span>程式確定性驗證、降級與稽核</span>
+          <span class="arch-legend-item"><span class="arch-swatch llm"></span>LLM 分類介面</span>
+          <span class="arch-legend-item"><span class="arch-swatch store"></span>輸出契約與錯誤碼</span>
+        </div>
+      </div>
+      <div class="arch-summary">
+        <ul>
+          <li><strong>資料怎麼流</strong>：三份匯出檔（<code>expenses.jsonl</code>、<code>employees.csv</code>、<code>rates.csv</code>）由 <code>readers.py</code> 串流讀入，經 <code>claims.py</code> 的 <code>load_all</code> 挑出有效申請，交給 <code>classify.py</code> 產出 <code>categories.jsonl</code>，再由 <code>audit.py</code> 彙整稽核；<code>server.py</code> 則直接重用 <code>check_claim</code> 與 <code>categorize_claim</code>。</li>
+          <li><strong>哪些由程式算</strong>：全形半形正規化（<code>text.py</code>）、<code>tzdata</code> 時區換日與 DST 邊界、串流去重與同版本衝突全拒、HTTP 狀態碼與冪等鍵檢查、分類失敗後的規則降級、新台幣換匯、違規判定及 G4 JSON 輸出格式全由程式執行。</li>
+          <li><strong>哪些交給 LLM</strong>：僅由 <code>expense/llm.py</code>（<code>RealLLM</code>／<code>MockLLM</code>）依描述判別費用類別；回應經嚴格驗證最多重試 3 次，仍失敗即自動降級為規則分類並標明來源，絕不中斷批次。</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -315,9 +445,9 @@ HTTP POST /v1/categorize ─&gt; 判定 404/405/413/415/400/冪等 ─&gt; check
           <span>← 上一個作品</span>
           <strong>會議待辦抽取工具</strong>
         </a>
-        <a href="../index.html#featured">
-          <span>返回首頁 →</span>
-          <strong>主打作品總覽</strong>
+        <a href="local-agent.html">
+          <span>下一個作品 →</span>
+          <strong>地端求職助理（local-agent）</strong>
         </a>
       </nav>
     </div>

@@ -3,6 +3,7 @@
 
 import argparse
 import os
+import time
 from html.parser import HTMLParser
 from http.client import HTTPException
 from pathlib import Path
@@ -86,17 +87,16 @@ def external_error(url):
     if status is not None and 200 <= status < 300:
         return None, None
 
-    host = urlsplit(url).hostname or ""
-    linkedin_blocked = status == 999 and (host == "linkedin.com" or host.endswith(".linkedin.com"))
-    if linkedin_blocked or (host == "pca.st" and status == 403):
-        return "警告", f"HTTP {status}（擋機器人）"
+    if status in {403, 999}:
+        return "警告", f"HTTP {status}（疑似擋機器人）"
     return "壞連結", error or f"HTTP {status}"
 
 
-def check_site(root, online):
+def check_site(root, online, delay=0.5):
     pages = {path: PageLinks(path) for path in html_paths(root)}
     external_results = {}
     broken = 0
+    warnings = 0
     for source, page in list(pages.items()):
         for line, link in page.links:
             label = "壞連結"
@@ -110,6 +110,8 @@ def check_site(root, online):
                         continue
                     key = url._replace(scheme=url.scheme or "https", fragment="").geturl()
                     if key not in external_results:
+                        if external_results and delay > 0:
+                            time.sleep(delay)
                         external_results[key] = external_error(key)
                     label, error = external_results[key]
                 elif url.scheme:
@@ -121,7 +123,12 @@ def check_site(root, online):
                         error = f"無法解析站內路徑：{exc}"
             if error:
                 print(f"{label}: {source.relative_to(root)}:{line} {link}（{error}）")
-                broken += label == "壞連結"
+                if label == "壞連結":
+                    broken += 1
+                elif label == "警告":
+                    warnings += 1
+    if online:
+        print(f"外部警告數: {warnings}")
     print(f"壞連結數: {broken}")
     return int(broken > 0)
 
@@ -129,7 +136,14 @@ def check_site(root, online):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--online", action="store_true", help="同時檢查外部 HTTP 連結")
-    return check_site(ROOT, parser.parse_args().online)
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=0.5,
+        help="外部連結檢查每次請求間隔秒數（預設 0.5 秒，僅於 --online 生效）",
+    )
+    args = parser.parse_args()
+    return check_site(ROOT, args.online, delay=max(0.0, args.delay))
 
 
 if __name__ == "__main__":

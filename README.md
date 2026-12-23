@@ -27,7 +27,7 @@ python3 -m http.server 8000
 
 ### 3. 新增作品頁面模板與同步清單
 
-新增主打作品頁 `projects/<slug>.html` 時，建議以現有作品頁（例如 `projects/local-agent.html` 或 `projects/partpilot.html`）為範本，並確認以下必備結構：
+新增主打作品頁 `projects/<slug>.html` 時，建議以現有作品頁（例如 `projects/partpilot.html`）為範本，並確認以下必備結構：
 
 1. **`<head>` 中繼資料**：
    - `<html lang="zh-Hant">`、`<meta name="viewport" content="width=device-width, initial-scale=1">`

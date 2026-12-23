@@ -308,7 +308,7 @@ def test_tour_synced_with_projects():
         "",
     )
     assert str(len(PROJECTS)) in desc, f"tour.html meta description 未反映作品數 {len(PROJECTS)}: {desc}"
-    assert "AI 每日日報" in desc and "地端求職助理" in desc, (
+    assert "AI 每日日報" in desc and "費用報銷稽核工具" in desc, (
         f"tour.html meta description 遺漏新增作品: {desc}"
     )
     assert f"01–{len(PROJECTS):02d}" in "".join(page.text)

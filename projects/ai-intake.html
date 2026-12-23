@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 需求評估助理｜游覺輝作品專頁</title>
 <meta name="description" content="AI 需求評估助理：以確定性規則引擎與可選 LLM 輔助，將單一痛點或訪談逐字稿整理成風險分級、阻擋條件、會簽部門、合規檢查清單、工時效益試算與優先順序。">
+<link rel="canonical" href="https://tateru199988121-arch.github.io/projects/ai-intake.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 需求評估助理｜游覺輝作品專頁">
+<meta property="og:description" content="AI 需求評估助理：以確定性規則引擎與可選 LLM 輔助，將單一痛點或訪談逐字稿整理成風險分級、阻擋條件、會簽部門、合規檢查清單、工時效益試算與優先順序。">
+<meta property="og:url" content="https://tateru199988121-arch.github.io/projects/ai-intake.html">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/ai-intake/01.png">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +37,7 @@
         <a href="meeting-actions.html">會議待辦</a>
         <a href="expense-audit.html">費用稽核</a>
       </nav>
-      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="true">深色模式</button>
     </div>
   </div>
 </header>
@@ -62,6 +68,7 @@
       <nav class="toc-bar" aria-label="本頁目錄">
         <a href="#intro">一分鐘介紹</a>
         <a href="#demo">示範</a>
+        <a href="#architecture">架構圖</a>
         <a href="#howto">怎麼用</a>
         <a href="#features">功能</a>
         <a href="#stack">用了什麼</a>
@@ -118,7 +125,7 @@
       <div class="shots-grid">
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/ai-intake/01.png" alt="AI 需求評估助理畫面 1：首頁輸入需求標題與痛點，或一鍵帶入虛構範例" data-asset-preview>
+            <img src="../assets/ai-intake/01.png" alt="AI 需求評估助理畫面 1：首頁輸入需求標題與痛點，或一鍵帶入虛構範例" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 01</span><span>demo/index.html</span></div>
               <div class="media-placeholder-body"><strong>首頁建立評估需求或一鍵帶入虛構範例</strong>填入標題與痛點，或直接點選內建範例開始評估</div>
@@ -136,7 +143,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/ai-intake/02.png" alt="AI 需求評估助理畫面 2：依序追問 9 項必填事實，缺資料時右側即時評估卡顯示資訊不足" data-asset-preview>
+            <img src="../assets/ai-intake/02.png" alt="AI 需求評估助理畫面 2：依序追問 9 項必填事實，缺資料時右側即時評估卡顯示資訊不足" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 02</span><span>9 項必填事實</span></div>
               <div class="media-placeholder-body"><strong>依序追問 9 項必填事實，缺資料不臆測</strong>右側即時評估卡顯示「資訊不足」，不硬判低風險</div>
@@ -154,7 +161,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/ai-intake/03.png" alt="AI 需求評估助理畫面 3：內規問答以關鍵字檢索回傳條文原文與條號出處" data-asset-preview>
+            <img src="../assets/ai-intake/03.png" alt="AI 需求評估助理畫面 3：內規問答以關鍵字檢索回傳條文原文與條號出處" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 03</span><span>P01–P10</span></div>
               <div class="media-placeholder-body"><strong>內規問答：關鍵字檢索回傳條文原文與出處</strong>中文雙字詞＋BM25＋3 組同義詞表，無關問題直接回覆查不到</div>
@@ -173,7 +180,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/ai-intake/04.png" alt="AI 需求評估助理畫面 4：訪談優先排序頁面的風險與月省時數矩陣（人工整理範例）" data-asset-preview>
+            <img src="../assets/ai-intake/04.png" alt="AI 需求評估助理畫面 4：訪談優先排序頁面的風險與月省時數矩陣（人工整理範例）" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 04</span><span>demo/interview.html</span></div>
               <div class="media-placeholder-body"><strong>訪談 → 優先順序：風險 × 月省時數矩陣</strong>人工整理範例，呈現排序清單與補問項目</div>
@@ -192,7 +199,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/ai-intake/05.png" alt="AI 需求評估助理畫面 5：簡報說明觸發 B1 紅線即阻擋，紅線優先於效益" data-asset-preview>
+            <img src="../assets/ai-intake/05.png" alt="AI 需求評估助理畫面 5：簡報說明觸發 B1 紅線即阻擋，紅線優先於效益" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 05</span><span>slides.html</span></div>
               <div class="media-placeholder-body"><strong>簡報重點：紅線優先於效益，觸發阻擋即調整方案</strong>高工時效益仍無法繞過 B1 阻擋與五部門會簽</div>
@@ -207,6 +214,158 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 架構圖 -->
+  <section id="architecture" class="project-section" aria-labelledby="arch-title">
+    <div class="wrap">
+      <p class="section-kicker">Architecture</p>
+      <h2 id="arch-title">系統架構與資料流</h2>
+      <p class="section-sub">確定性核心與語言協調層分離：風險等級、B1 紅線阻擋、會簽單位與月省時數全由規則引擎計算，LLM 僅負責可選的自然語言抽取與文字草擬。</p>
+      <div class="arch-svg-card">
+        <svg class="arch-svg" role="img" viewBox="0 0 520 650" aria-labelledby="arch-intake-title arch-intake-desc">
+          <title id="arch-intake-title">AI 需求評估助理系統架構圖</title>
+          <desc id="arch-intake-desc">展示瀏覽器端離線展示與本機伺服器入口如何連接語言協調層、可選 LLM 介面、確定性規則與查核核心及虛構知識庫。</desc>
+          <defs>
+            <marker id="ai-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow"/>
+            </marker>
+            <marker id="ai-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-accent"/>
+            </marker>
+          </defs>
+
+          <!-- 1. 前端與伺服器入口 -->
+          <rect x="20" y="16" width="232" height="78" rx="12" class="node-io"/>
+          <text x="136" y="45" text-anchor="middle" class="svg-title">本機 Web 伺服器</text>
+          <text x="136" y="69" text-anchor="middle" class="svg-mono">web/server.py · static/</text>
+
+          <rect x="268" y="16" width="232" height="78" rx="12" class="node-io"/>
+          <text x="384" y="45" text-anchor="middle" class="svg-title">瀏覽器離線展示版</text>
+          <text x="384" y="69" text-anchor="middle" class="svg-mono">web/demo/ · build_site.py</text>
+
+          <line x1="136" y1="94" x2="136" y2="128" class="arch-edge" marker-end="url(#ai-arrow)"/>
+          <line x1="384" y1="94" x2="384" y2="128" class="arch-edge" marker-end="url(#ai-arrow)"/>
+
+          <!-- 2. 個資遮罩與語言協調層 -->
+          <rect x="20" y="130" width="260" height="90" rx="12" class="node-code"/>
+          <text x="150" y="159" text-anchor="middle" class="svg-title">語言協調與狀態機</text>
+          <text x="150" y="183" text-anchor="middle" class="svg-mono">agent/session.py · qa.py</text>
+          <text x="150" y="206" text-anchor="middle" class="svg-mono">agent/interview.py</text>
+
+          <rect x="296" y="130" width="204" height="90" rx="12" class="node-llm"/>
+          <text x="398" y="159" text-anchor="middle" class="svg-title">可選 LLM 介面</text>
+          <text x="398" y="183" text-anchor="middle" class="svg-mono">agent/llm.py</text>
+          <text x="398" y="206" text-anchor="middle" class="svg-sub">無金鑰自動離線</text>
+
+          <line x1="280" y1="166" x2="294" y2="166" class="arch-edge" marker-end="url(#ai-arrow)"/>
+          <line x1="296" y1="186" x2="282" y2="186" class="arch-edge" marker-end="url(#ai-arrow)"/>
+
+          <line x1="150" y1="220" x2="150" y2="254" class="arch-edge-accent" marker-end="url(#ai-arrow-accent)"/>
+
+          <!-- 3. 個資遮罩與數字/原句查核 -->
+          <rect x="30" y="256" width="460" height="82" rx="12" class="node-code"/>
+          <text x="260" y="285" text-anchor="middle" class="svg-title">個資遮罩與原句／數字查核</text>
+          <text x="260" y="309" text-anchor="middle" class="svg-mono">core/redact.py · core/numbers.py</text>
+          <text x="260" y="331" text-anchor="middle" class="svg-sub">送 LLM 前遮罩身分證／手機／Email · 驗證原句與數值</text>
+
+          <line x1="150" y1="338" x2="150" y2="374" class="arch-edge-accent" marker-end="url(#ai-arrow-accent)"/>
+          <line x1="370" y1="338" x2="370" y2="374" class="arch-edge-accent" marker-end="url(#ai-arrow-accent)"/>
+
+          <!-- 4. 確定性規則引擎 + BM25 檢索 -->
+          <rect x="20" y="376" width="232" height="96" rx="12" class="node-code"/>
+          <text x="136" y="405" text-anchor="middle" class="svg-title">確定性規則引擎</text>
+          <text x="136" y="429" text-anchor="middle" class="svg-mono">core/rules.py · models.py</text>
+          <text x="136" y="453" text-anchor="middle" class="svg-sub">風險／B1／會簽／省時矩陣</text>
+
+          <rect x="268" y="376" width="232" height="96" rx="12" class="node-code"/>
+          <text x="384" y="405" text-anchor="middle" class="svg-title">內規關鍵字檢索</text>
+          <text x="384" y="429" text-anchor="middle" class="svg-mono">core/retrieval.py</text>
+          <text x="384" y="453" text-anchor="middle" class="svg-sub">中文雙字詞 BM25＋同義詞</text>
+
+          <line x1="136" y1="472" x2="136" y2="510" class="arch-edge" marker-end="url(#ai-arrow)"/>
+          <line x1="384" y1="472" x2="384" y2="510" class="arch-edge" marker-end="url(#ai-arrow)"/>
+
+          <!-- 5. 輸出與知識資料 -->
+          <rect x="20" y="512" width="232" height="92" rx="12" class="node-store"/>
+          <text x="136" y="542" text-anchor="middle" class="svg-title">評估卡與主管摘要</text>
+          <text x="136" y="566" text-anchor="middle" class="svg-sub">一頁式列印 · 優先排序</text>
+          <text x="136" y="589" text-anchor="middle" class="svg-sub">缺欄位明示資訊不足</text>
+
+          <rect x="268" y="512" width="232" height="92" rx="12" class="node-store"/>
+          <text x="384" y="542" text-anchor="middle" class="svg-title">虛構知識與範例</text>
+          <text x="384" y="566" text-anchor="middle" class="svg-mono">knowledge/policies.md</text>
+          <text x="384" y="589" text-anchor="middle" class="svg-mono">synonyms.md · interview_sample</text>
+        </svg>
+        <ol class="arch-flow-mobile" aria-label="系統架構逐步流程">
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 01</span>
+            <p class="arch-step-title">本機 Web 伺服器</p>
+            <p class="arch-step-mono">web/server.py · static/</p>
+          </li>
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 02</span>
+            <p class="arch-step-title">瀏覽器離線展示版</p>
+            <p class="arch-step-mono">web/demo/ · build_site.py</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 03</span>
+            <p class="arch-step-title">語言協調與狀態機</p>
+            <p class="arch-step-mono">agent/session.py · qa.py</p>
+            <p class="arch-step-mono">agent/interview.py</p>
+          </li>
+          <li class="arch-step arch-step-llm">
+            <span class="arch-step-stage">STEP 04</span>
+            <p class="arch-step-title">可選 LLM 介面</p>
+            <p class="arch-step-mono">agent/llm.py</p>
+            <p class="arch-step-sub">無金鑰自動離線</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 05</span>
+            <p class="arch-step-title">個資遮罩與原句／數字查核</p>
+            <p class="arch-step-mono">core/redact.py · core/numbers.py</p>
+            <p class="arch-step-sub">送 LLM 前遮罩身分證／手機／Email · 驗證原句與數值</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 06</span>
+            <p class="arch-step-title">確定性規則引擎</p>
+            <p class="arch-step-mono">core/rules.py · models.py</p>
+            <p class="arch-step-sub">風險／B1／會簽／省時矩陣</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 07</span>
+            <p class="arch-step-title">內規關鍵字檢索</p>
+            <p class="arch-step-mono">core/retrieval.py</p>
+            <p class="arch-step-sub">中文雙字詞 BM25＋同義詞</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 08</span>
+            <p class="arch-step-title">評估卡與主管摘要</p>
+            <p class="arch-step-sub">一頁式列印 · 優先排序</p>
+            <p class="arch-step-sub">缺欄位明示資訊不足</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 09</span>
+            <p class="arch-step-title">虛構知識與範例</p>
+            <p class="arch-step-mono">knowledge/policies.md</p>
+            <p class="arch-step-mono">synonyms.md · interview_sample</p>
+          </li>
+        </ol>
+        <div class="arch-legend" aria-label="圖例">
+          <span class="arch-legend-item"><span class="arch-swatch io"></span>前端／伺服器入口</span>
+          <span class="arch-legend-item"><span class="arch-swatch code"></span>程式確定性規則與查核</span>
+          <span class="arch-legend-item"><span class="arch-swatch llm"></span>可選 LLM 呼叫介面</span>
+          <span class="arch-legend-item"><span class="arch-swatch store"></span>輸出與虛構知識資料</span>
+        </div>
+      </div>
+      <div class="arch-summary">
+        <ul>
+          <li><strong>資料怎麼流</strong>：使用者由本機 <code>web/server.py</code> 或純 JS 移植的 <code>web/demo/</code> 輸入單案事實、內規問題或訪談逐字稿，經 <code>agent/</code> 協調層呼叫 <code>core/</code> 進行遮罩、檢索、查核與規則運算，再即時渲染評估卡與優先矩陣。</li>
+          <li><strong>哪些由程式算</strong>：<code>core/redact.py</code> 個資遮罩、<code>core/rules.py</code> 風險等級與 B1 阻擋判定、五部門會簽清單、月省時數算式與四象限排序、<code>core/retrieval.py</code> BM25 檢索，以及 <code>core/numbers.py</code> 原句與數字核對皆由程式決定。</li>
+          <li><strong>哪些交給 LLM</strong>：僅在有設定金鑰時透過 <code>agent/llm.py</code> 輔助抽取自由補充欄位、整理訪談痛點或依前 3 條命中內規撰寫說明；逾時、失敗或引用不實皆自動退回確定性原文，離線模式完全不呼叫 LLM。</li>
+        </ul>
       </div>
     </div>
   </section>

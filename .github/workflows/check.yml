@@ -1,0 +1,31 @@
+name: Website checks
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dev dependencies
+        run: python3 -m pip install -r requirements-dev.txt
+      - name: Test site content
+        run: python3 -m pytest -q
+      - name: Check internal links
+        if: success() || failure()
+        run: python3 scripts/check_site.py
+      - name: Lint HTML structure
+        if: success() || failure()
+        run: python3 scripts/lint_html.py
+      - name: Check JavaScript syntax
+        if: success() || failure()
+        run: node --check script.js
+      - name: Run Node tests
+        if: success() || failure()
+        run: node --test tests/test_script.mjs

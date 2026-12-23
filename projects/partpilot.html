@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PartPilot｜游覺輝作品專頁</title>
 <meta name="description" content="PartPilot 製造業料件智慧問答助理：自然語言查詢 BOM、庫存、在途採購、替代料與缺料試算，並在工具層執行角色與廠區權限過濾。">
+<link rel="canonical" href="https://tateru199988121-arch.github.io/projects/partpilot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PartPilot｜游覺輝作品專頁">
+<meta property="og:description" content="PartPilot 製造業料件智慧問答助理：自然語言查詢 BOM、庫存、在途採購、替代料與缺料試算，並在工具層執行角色與廠區權限過濾。">
+<meta property="og:url" content="https://tateru199988121-arch.github.io/projects/partpilot.html">
+<meta property="og:image" content="https://tateru199988121-arch.github.io/assets/partpilot/02.png">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +37,7 @@
         <a href="meeting-actions.html">會議待辦</a>
         <a href="expense-audit.html">費用稽核</a>
       </nav>
-      <button type="button" class="theme-toggle" aria-pressed="false">深色模式</button>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="true">深色模式</button>
     </div>
   </div>
 </header>
@@ -62,6 +68,7 @@
       <nav class="toc-bar" aria-label="本頁目錄">
         <a href="#intro">一分鐘介紹</a>
         <a href="#demo">示範</a>
+        <a href="#architecture">架構圖</a>
         <a href="#howto">怎麼用</a>
         <a href="#features">功能</a>
         <a href="#stack">用了什麼</a>
@@ -118,7 +125,7 @@
       <div class="shots-grid">
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/partpilot/01.png" alt="PartPilot 畫面 1：以產品線經理帳號 line_dc 登入後的空白問答頁" data-asset-preview>
+            <img src="../assets/partpilot/01.png" alt="PartPilot 畫面 1：以產品線經理帳號 line_dc 登入後的空白問答頁" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 01</span><span>line_dc</span></div>
               <div class="media-placeholder-body"><strong>以產品線經理帳號 line_dc 登入問答頁</strong>登入後依角色顯示權限範圍，準備開始自然語言提問</div>
@@ -133,7 +140,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/partpilot/02.png" alt="PartPilot 畫面 2：輸入 SA100101 的 BOM，展開 1 台需 5 種原料與用量" data-asset-preview>
+            <img src="../assets/partpilot/02.png" alt="PartPilot 畫面 2：輸入 SA100101 的 BOM，展開 1 台需 5 種原料與用量" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 02</span><span>line_dc</span></div>
               <div class="media-placeholder-body"><strong>輸入「SA100101 的 BOM」展開用料</strong>展開生產 1 台所需的 5 種原料與對應數量</div>
@@ -151,7 +158,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/partpilot/03.png" alt="PartPilot 畫面 3：只看現有庫存，PLANT-A 做 100 台 FGD101-01 最多可做 53 台、缺 4 種料" data-asset-preview>
+            <img src="../assets/partpilot/03.png" alt="PartPilot 畫面 3：只看現有庫存，PLANT-A 做 100 台 FGD101-01 最多可做 53 台、缺 4 種料" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 03</span><span>line_dc</span></div>
               <div class="media-placeholder-body"><strong>只看現有庫存的缺料試算</strong>PLANT-A 做 100 台 FGD101-01 最多可做 53 台、缺 4 種料</div>
@@ -169,7 +176,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/partpilot/04.png" alt="PartPilot 畫面 4：納入在途採購與合格替代料後，可做 100 台、無缺料" data-asset-preview>
+            <img src="../assets/partpilot/04.png" alt="PartPilot 畫面 4：納入在途採購與合格替代料後，可做 100 台、無缺料" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 04</span><span>line_dc</span></div>
               <div class="media-placeholder-body"><strong>納入在途採購與合格替代料後的試算</strong>可做 100 台、本次需求無缺料</div>
@@ -187,7 +194,7 @@
 
         <article class="shot-card">
           <div class="shot-frame">
-            <img src="../assets/partpilot/05.png" alt="PartPilot 畫面 5：line_dc 查跨產品線的 FGA101-01 BOM 被拒絕，顯示權限限制" data-asset-preview>
+            <img src="../assets/partpilot/05.png" alt="PartPilot 畫面 5：line_dc 查跨產品線的 FGA101-01 BOM 被拒絕，顯示權限限制" data-asset-preview width="1280" height="800" loading="lazy">
             <div class="media-placeholder" aria-hidden="true">
               <div class="media-placeholder-top"><span>SHOT 05</span><span>line_dc</span></div>
               <div class="media-placeholder-body"><strong>跨產品線查詢被拒，顯示權限限制</strong>line_dc 查 FGA101-01 BOM 遭攔截</div>
@@ -202,6 +209,148 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 架構圖 -->
+  <section id="architecture" class="project-section" aria-labelledby="arch-title">
+    <div class="wrap">
+      <p class="section-kicker">Architecture</p>
+      <h2 id="arch-title">系統架構與資料流</h2>
+      <p class="section-sub">所有料件數字皆由確定性 Python 引擎計算，權限過濾與敏感欄位遮罩在工具層完成後才交給 LLM 組織回答。</p>
+      <div class="arch-svg-card">
+        <svg class="arch-svg" role="img" viewBox="0 0 520 710" aria-labelledby="arch-partpilot-title arch-partpilot-desc">
+          <title id="arch-partpilot-title">PartPilot 系統架構圖</title>
+          <desc id="arch-partpilot-desc">展示使用者經由 Web 或 CLI 登入後，透過 Agent 迴圈、LLM 介面、帶權限過濾與遮罩的工具層、確定性計算引擎及稽核紀錄的完整資料流。</desc>
+          <defs>
+            <marker id="pp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow"/>
+            </marker>
+            <marker id="pp-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-accent"/>
+            </marker>
+          </defs>
+
+          <!-- 1. 使用者與入口 -->
+          <rect x="30" y="16" width="460" height="66" rx="12" class="node-io"/>
+          <text x="260" y="44" text-anchor="middle" class="svg-title">使用者 → Web / CLI 入口</text>
+          <text x="260" y="68" text-anchor="middle" class="svg-mono">partpilot/web.py · partpilot/__main__.py</text>
+
+          <line x1="260" y1="82" x2="260" y2="112" class="arch-edge" marker-end="url(#pp-arrow)"/>
+
+          <!-- 2. 登入與服務核心 -->
+          <rect x="30" y="114" width="460" height="66" rx="12" class="node-code"/>
+          <text x="260" y="142" text-anchor="middle" class="svg-title">登入驗證（PBKDF2）與服務核心</text>
+          <text x="260" y="166" text-anchor="middle" class="svg-mono">partpilot/auth.py · partpilot/service.py</text>
+
+          <line x1="260" y1="180" x2="260" y2="210" class="arch-edge-accent" marker-end="url(#pp-arrow-accent)"/>
+
+          <!-- 3. Agent 迴圈 + LLM 介面 -->
+          <rect x="20" y="212" width="232" height="84" rx="12" class="node-code"/>
+          <text x="136" y="241" text-anchor="middle" class="svg-title">Agent 迴圈與路由</text>
+          <text x="136" y="264" text-anchor="middle" class="svg-mono">agent.py · router.py</text>
+          <text x="136" y="286" text-anchor="middle" class="svg-sub">多輪工具呼叫控制</text>
+
+          <rect x="268" y="212" width="232" height="84" rx="12" class="node-llm"/>
+          <text x="384" y="241" text-anchor="middle" class="svg-title">LLM 單一介面</text>
+          <text x="384" y="264" text-anchor="middle" class="svg-mono">llm.py · demo.py</text>
+          <text x="384" y="286" text-anchor="middle" class="svg-sub">real / demo / fake 切換</text>
+
+          <line x1="252" y1="246" x2="266" y2="246" class="arch-edge" marker-end="url(#pp-arrow)"/>
+          <line x1="268" y1="266" x2="254" y2="266" class="arch-edge" marker-end="url(#pp-arrow)"/>
+
+          <line x1="136" y1="296" x2="136" y2="332" class="arch-edge-accent" marker-end="url(#pp-arrow-accent)"/>
+
+          <!-- 4. 工具層（權限檢查 + redact） -->
+          <rect x="30" y="334" width="460" height="82" rx="12" class="node-code"/>
+          <text x="260" y="363" text-anchor="middle" class="svg-title">工具層：角色權限檢查 ＋ 敏感欄位 redact</text>
+          <text x="260" y="387" text-anchor="middle" class="svg-mono">partpilot/tools.py · partpilot/authz.py</text>
+          <text x="260" y="408" text-anchor="middle" class="svg-sub">依產品線／廠區／物料群組過濾，隱藏單價與供應商</text>
+
+          <line x1="260" y1="416" x2="260" y2="450" class="arch-edge-accent" marker-end="url(#pp-arrow-accent)"/>
+
+          <!-- 5. 確定性引擎 -->
+          <rect x="30" y="452" width="460" height="84" rx="12" class="node-code"/>
+          <text x="260" y="481" text-anchor="middle" class="svg-title">確定性計算引擎與資料清理</text>
+          <text x="260" y="505" text-anchor="middle" class="svg-mono">partpilot/engine.py · partpilot/clean.py</text>
+          <text x="260" y="527" text-anchor="middle" class="svg-sub">BOM 展開 · 庫存 · 在途 · 替代料 · 缺料試算</text>
+
+          <line x1="150" y1="536" x2="150" y2="574" class="arch-edge" marker-end="url(#pp-arrow)"/>
+          <line x1="370" y1="536" x2="370" y2="574" class="arch-edge" marker-end="url(#pp-arrow)"/>
+
+          <!-- 6. 清理資料與稽核紀錄 -->
+          <rect x="20" y="576" width="232" height="96" rx="12" class="node-store"/>
+          <text x="136" y="606" text-anchor="middle" class="svg-title">清理後料件資料</text>
+          <text x="136" y="630" text-anchor="middle" class="svg-mono">data/sample/*.csv</text>
+          <text x="136" y="654" text-anchor="middle" class="svg-sub">＋ 人工確認佇列</text>
+
+          <rect x="268" y="576" width="232" height="96" rx="12" class="node-store"/>
+          <text x="384" y="606" text-anchor="middle" class="svg-title">稽核與 Token 用量</text>
+          <text x="384" y="630" text-anchor="middle" class="svg-mono">partpilot/audit.py</text>
+          <text x="384" y="654" text-anchor="middle" class="svg-sub">登入／提問／工具呼叫紀錄</text>
+        </svg>
+        <ol class="arch-flow-mobile" aria-label="系統架構逐步流程">
+          <li class="arch-step arch-step-io">
+            <span class="arch-step-stage">STEP 01</span>
+            <p class="arch-step-title">使用者 → Web / CLI 入口</p>
+            <p class="arch-step-mono">partpilot/web.py · partpilot/__main__.py</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 02</span>
+            <p class="arch-step-title">登入驗證（PBKDF2）與服務核心</p>
+            <p class="arch-step-mono">partpilot/auth.py · partpilot/service.py</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 03</span>
+            <p class="arch-step-title">Agent 迴圈與路由</p>
+            <p class="arch-step-mono">agent.py · router.py</p>
+            <p class="arch-step-sub">多輪工具呼叫控制</p>
+          </li>
+          <li class="arch-step arch-step-llm">
+            <span class="arch-step-stage">STEP 04</span>
+            <p class="arch-step-title">LLM 單一介面</p>
+            <p class="arch-step-mono">llm.py · demo.py</p>
+            <p class="arch-step-sub">real / demo / fake 切換</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 05</span>
+            <p class="arch-step-title">工具層：角色權限檢查 ＋ 敏感欄位 redact</p>
+            <p class="arch-step-mono">partpilot/tools.py · partpilot/authz.py</p>
+            <p class="arch-step-sub">依產品線／廠區／物料群組過濾，隱藏單價與供應商</p>
+          </li>
+          <li class="arch-step arch-step-code">
+            <span class="arch-step-stage">STEP 06</span>
+            <p class="arch-step-title">確定性計算引擎與資料清理</p>
+            <p class="arch-step-mono">partpilot/engine.py · partpilot/clean.py</p>
+            <p class="arch-step-sub">BOM 展開 · 庫存 · 在途 · 替代料 · 缺料試算</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 07</span>
+            <p class="arch-step-title">清理後料件資料</p>
+            <p class="arch-step-mono">data/sample/*.csv</p>
+            <p class="arch-step-sub">＋ 人工確認佇列</p>
+          </li>
+          <li class="arch-step arch-step-store">
+            <span class="arch-step-stage">STEP 08</span>
+            <p class="arch-step-title">稽核與 Token 用量</p>
+            <p class="arch-step-mono">partpilot/audit.py</p>
+            <p class="arch-step-sub">登入／提問／工具呼叫紀錄</p>
+          </li>
+        </ol>
+        <div class="arch-legend" aria-label="圖例">
+          <span class="arch-legend-item"><span class="arch-swatch io"></span>輸入／介面層</span>
+          <span class="arch-legend-item"><span class="arch-swatch code"></span>程式確定性處理與安全把關</span>
+          <span class="arch-legend-item"><span class="arch-swatch llm"></span>LLM 呼叫介面</span>
+          <span class="arch-legend-item"><span class="arch-swatch store"></span>資料與稽核留存</span>
+        </div>
+      </div>
+      <div class="arch-summary">
+        <ul>
+          <li><strong>資料怎麼流</strong>：使用者從 Web（<code>web.py</code>）或 CLI（<code>__main__.py</code>）登入 <code>auth.py</code> 後進入 <code>service.py</code>，由 <code>agent.py</code> 驅動工具迴圈查詢 <code>tools.py</code> 與 <code>engine.py</code>，並將結果與用量寫入 <code>audit.py</code>。</li>
+          <li><strong>哪些由程式算</strong>：PBKDF2 驗證、<code>authz.py</code> 角色權限過濾與單價／供應商遮罩（redact）、<code>clean.py</code> 料號格式清理，以及 <code>engine.py</code> 的 BOM 展開、可用庫存、在途、替代料與缺料試算全由 Python 決定。</li>
+          <li><strong>哪些交給 LLM</strong>：僅透過 <code>llm.py</code> 單一介面負責理解自然語言問題、挑選工具參數與組織最終文字回答；支援 <code>real</code>／<code>demo</code>／<code>fake</code> 模式，且模型永遠看不到權限外資料。</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -272,7 +421,7 @@
       <p class="section-kicker">04 / Tech Stack</p>
       <h2 id="stack-title">用了什麼</h2>
       <ul class="stack-list">
-        <li><strong>Python（3.9 與標準函式庫）</strong>拿它實作所有料件計算引擎、權限過濾、PBKDF2 密碼安全雜湊登入與內建網頁介面。</li>
+        <li><strong>Python（3.12 以上與標準函式庫）</strong>拿它實作所有料件計算引擎、權限過濾、PBKDF2 密碼安全雜湊登入與內建網頁介面。</li>
         <li><strong>Anthropic Python SDK</strong>拿它串接真實大型語言模型（LLM），負責理解自然語言問題、挑選查詢工具與整理回覆。</li>
         <li><strong>python-dotenv</strong>拿它從環境設定檔讀取模型與執行模式設定，避免把金鑰寫進程式碼。</li>
         <li><strong>pytest</strong>拿它在本機跑自動化測試，確保改動不會破壞計算或權限規則。</li>

@@ -1,0 +1,17 @@
+name: Weekly external link check
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check internal and external links (throttled)
+        run: python3 scripts/check_site.py --online --delay 0.5

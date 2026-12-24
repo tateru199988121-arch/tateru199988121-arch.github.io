@@ -129,3 +129,10 @@ def test_mode_rechecked_after_loading():
     """交接「上線前要過的關」：慢速網路下載入中改變視窗寬度，載完要重新判斷模式。"""
     main = (ROOT / "home" / "js" / "main.js").read_text(encoding="utf-8")
     assert "if (wantedMode() !== next) configure();" in main
+
+
+def test_reading_section_survives_late_3d():
+    """交接「上線前要過的關」網速慢仍看得到內容。實測：停在「做法」「聯絡」時 3D 才載完，該區段整段消失。"""
+    main = (ROOT / "home" / "js" / "main.js").read_text(encoding="utf-8")
+    assert "const reading = next === 'full' ?" in main
+    assert "jump({ target: '#' + reading.id, node: reading.id })" in main

@@ -153,8 +153,15 @@ import { readGalaxyModel } from './galaxy-config.js';
         onNetLive: live => root.classList.toggle('net-live', live),
         onNetReady: api => { netApi = api; }
       });
+      // 3D 版會把下方內容收進節點網：使用者正在看某一段時，切換後改用抽屜接著顯示
+      const middle = window.innerHeight / 2;
+      const reading = next === 'full' ? [...vaultItems.values()].find(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= middle && rect.bottom >= middle;
+      }) : null;
       setModeClasses(next);
       scene.resize();
+      if (reading) jump({ target: '#' + reading.id, node: reading.id });
     } catch (error) {
       console.warn('3D 場景無法啟動，改用靜態內容：', error);
       scene?.destroy();

@@ -25,6 +25,17 @@ python3 -m http.server 8000
   - 優點：零建置步驟、零執行期後端依賴、可完全離線驗收，維護與除錯成本低。
   - 代價：各作品專頁各自維護完整 HTML 骨架與導覽列；為避免新增作品時漏改他頁，由自動化一致性測試（`tests/test_site.py`）強制檢查全站導覽列、`index.html` 與 `tour.html` 同步。
 
+### 首頁作品清單
+
+首頁的主打卡、各作品站、右側導覽、編號與作品數量都由 `home/works.json` 生成。新增、移除或排序作品只改這個檔案，再執行：
+
+```bash
+python3 scripts/build_home.py          # 寫入 index.html
+python3 scripts/build_home.py --check  # 只檢查是否同步（CI 使用）
+```
+
+不要手改 `index.html` 裡 `<!-- build:* -->` 之間的內容。作品專頁導覽與 `tour.html` 仍照下面的清單手動同步。`tests/test_home.py` 寫有目前的作品清單，增減作品時一併更新。
+
 ### 3. 新增作品頁面模板與同步清單
 
 新增主打作品頁 `projects/<slug>.html` 時，建議以現有作品頁（例如 `projects/partpilot.html`）為範本，並確認以下必備結構：

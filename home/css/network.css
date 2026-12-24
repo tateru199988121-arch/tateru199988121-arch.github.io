@@ -1,0 +1,97 @@
+/* 分類星系：投影到畫面上的標籤（這段是 Claude 寫的）。色調：琥珀＝專案、薄荷＝多 Agent、象牙＝關於我 */
+.network-labels-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.2s ease-out;
+}
+
+.node-label,
+.galaxy-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-9999px, -9999px, 0) translate(-50%, -125%);
+  pointer-events: auto;
+  margin: 0;
+  background: rgba(7, 12, 12, 0.84);
+  color: #f4efe3;
+  font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
+}
+
+.node-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid rgba(244, 239, 227, 0.18);
+  border-radius: 2px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.node-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone, #ffc878);
+  flex-shrink: 0;
+}
+
+.node-label[data-tone="amber"], .galaxy-title[data-tone="amber"] { --tone: #ffc878; }
+.node-label[data-tone="mint"], .galaxy-title[data-tone="mint"] { --tone: #7fe8c4; }
+.node-label[data-tone="ivory"], .galaxy-title[data-tone="ivory"] { --tone: #f1ecde; }
+.node-label { border-color: color-mix(in srgb, var(--tone) 38%, transparent); }
+.node-label[data-kind="big"] { font-weight: 700; font-size: 0.84rem; border-color: var(--tone); }
+.node-label[data-kind="moon"]::before { width: 5px; height: 5px; }
+.node-label[data-flagship="true"] { font-weight: 650; border-color: color-mix(in srgb, var(--tone) 70%, transparent); }
+
+/* 星系名稱：遠看時最醒目 */
+.galaxy-title {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 16px 6px;
+  border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent);
+  border-bottom: 3px solid var(--tone);
+  border-radius: 2px;
+  line-height: 1.2;
+}
+.galaxy-title b { font-size: 1.1rem; letter-spacing: 0.06em; color: var(--tone); }
+.galaxy-title span { font-size: 0.72rem; color: rgba(244, 239, 227, 0.78); font-weight: 400; }
+.galaxy-title.is-dim { opacity: 0.45; }
+
+/* 小行星名稱：遠看時不顯示，但仍可用鍵盤聚焦（聚焦時會浮現） */
+.node-label.is-quiet { opacity: 0; }
+.node-label.is-quiet:focus-visible { opacity: 1; }
+
+.node-label:hover,
+.node-label:focus-visible,
+.galaxy-title:hover,
+.galaxy-title:focus-visible {
+  border-color: var(--tone);
+  background: rgba(20, 30, 28, 0.95);
+  z-index: 20;
+  outline: none;
+}
+.node-label:focus-visible, .galaxy-title:focus-visible { box-shadow: 0 0 0 2px var(--tone); }
+
+@media (max-width: 768px) {
+  .node-label { font-size: 0.7rem; padding: 3px 7px; gap: 5px; }
+}
+
+/* 看全部星系按鈕（這段是 Claude 寫的） */
+.net-reset { margin-top: .6rem; padding: .35rem .8rem; font: inherit; font-size: .8rem; color: #f3e6c8; background: rgba(232,180,92,.14); border: 1px solid rgba(232,180,92,.6); border-radius: 8px; cursor: pointer; }
+.net-reset:hover, .net-reset:focus-visible { background: rgba(232,180,92,.28); }
+.net-reset[hidden] { display: none; }

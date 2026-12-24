@@ -79,7 +79,7 @@ python3 scripts/check_site.py --online --delay 0.5
 ```
 
 GitHub Actions 亦配置了兩條工作流程：
-- `.github/workflows/check.yml`：每次 `push`／`pull_request` 自動執行上述第 1–4 項離線檢查。
+- `.github/workflows/check.yml`：每次 `push`／`pull_request` 自動執行上述第 1–4 項離線檢查，另檢查 `home/js/*.js` 語法與首頁是否和 `home/works.json` 同步。
 - `.github/workflows/external-links.yml`：每週一定期以節流方式執行外部連結檢查（亦支援手動 `workflow_dispatch`）。
 
 ### 5. 已知檢查範圍

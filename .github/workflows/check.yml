@@ -26,6 +26,13 @@ jobs:
       - name: Check JavaScript syntax
         if: success() || failure()
         run: node --check script.js
+      - name: Check homepage modules syntax
+        if: success() || failure()
+        run: |
+          for file in home/js/*.js; do node --input-type=module --check < "$file" || exit 1; done
+      - name: Check homepage is generated from config
+        if: success() || failure()
+        run: python3 scripts/build_home.py --check
       - name: Run Node tests
         if: success() || failure()
         run: node --test tests/test_script.mjs

@@ -107,3 +107,11 @@ def test_vault_jump_scrolls_instantly():
     main = (ROOT / "home" / "js" / "main.js").read_text(encoding="utf-8")
     calls = re.findall(r"#network'\)\.scrollIntoView\(\{ behavior: '(\w+)'", main)
     assert calls == ["instant", "instant"]
+
+
+def test_scene_transitions_follow_net_station():
+    """補充 3：節點網的轉場要跟著站數走。實測：寫死 8.55（原本第 9 站）時，剩 7 個作品星系永遠不出現。"""
+    scene = (ROOT / "home" / "js" / "scene.js").read_text(encoding="utf-8")
+    # 進度值超過 1.5 的門檻只能寫成相對節點網站號的算式
+    fixed = re.findall(r"(?:progress\s*[<>]=?\s*|smooth\()((?:[2-9]|\d\d)(?:\.\d+)?)[\s,;)]", scene)
+    assert not fixed, f"寫死的站號：{fixed}"

@@ -1155,16 +1155,16 @@ export function createExperience(opts) {
     });
 
     // 隧道盡頭門環
-    const gateOn = progress > 7.2 && !lite;
+    const gateOn = progress > NET_STATION - 1.8 && !lite;
     gateGroup.visible = gateOn;
     if (gateOn) gateGroup.children.forEach(r => { r.rotation.z += r.userData.spin * dtSec; });
 
     // 過場：隧道收進墨色，節點網浮現
-    const veilA = lite ? 0 : smooth(8.35, 8.85, progress);
-    const flash = lite ? 0 : Math.sin(Math.PI * smooth(8.5, 8.95, progress)) * 0.5;
+    const veilA = lite ? 0 : smooth(NET_STATION - 0.65, NET_STATION - 0.15, progress);
+    const flash = lite ? 0 : Math.sin(Math.PI * smooth(NET_STATION - 0.5, NET_STATION - 0.05, progress)) * 0.5;
     veilMat.uniforms.uA.value = veilA;
     veilMat.uniforms.uFlash.value = flash;
-    const netMix = lite ? 0 : smooth(8.55, 8.95, progress);
+    const netMix = lite ? 0 : smooth(NET_STATION - 0.45, NET_STATION - 0.05, progress);
     const live = netMix > 0.92;
     if (live !== netLive) {
       netLive = live;

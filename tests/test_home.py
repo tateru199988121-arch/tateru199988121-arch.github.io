@@ -115,3 +115,17 @@ def test_scene_transitions_follow_net_station():
     # 進度值超過 1.5 的門檻只能寫成相對節點網站號的算式
     fixed = re.findall(r"(?:progress\s*[<>]=?\s*|smooth\()((?:[2-9]|\d\d)(?:\.\d+)?)[\s,;)]", scene)
     assert not fixed, f"寫死的站號：{fixed}"
+
+
+def test_other_works_orbit_follows_work_count():
+    """補充 3：加回兩個作品也不能讓星球互撞（Opus 審查：寫死 10.2 時，9 個作品的軌道 10.3 會重疊）。"""
+    config = (ROOT / "home" / "js" / "galaxy-config.js").read_text(encoding="utf-8")
+    other = next(line for line in config.splitlines() if "id: 'other'" in line)
+    assert "orbit:" not in other
+    assert "Math.max(...nodes.map(n => n.orbit || 0)) + 1.3" in config
+
+
+def test_mode_rechecked_after_loading():
+    """交接「上線前要過的關」：慢速網路下載入中改變視窗寬度，載完要重新判斷模式。"""
+    main = (ROOT / "home" / "js" / "main.js").read_text(encoding="utf-8")
+    assert "if (wantedMode() !== next) configure();" in main

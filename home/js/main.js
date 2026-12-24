@@ -163,6 +163,8 @@ import { readGalaxyModel } from './galaxy-config.js';
     } finally {
       loading = false;
       measure();
+      // 載入途中視窗跨過斷點時，當時的呼叫被略過，這裡補跑一次
+      if (wantedMode() !== next) configure();
     }
   }
 

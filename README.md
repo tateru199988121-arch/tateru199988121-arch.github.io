@@ -34,7 +34,7 @@ python3 scripts/build_home.py          # 寫入 index.html
 python3 scripts/build_home.py --check  # 只檢查是否同步（CI 使用）
 ```
 
-不要手改 `index.html` 裡 `<!-- build:* -->` 之間的內容。作品專頁導覽與 `tour.html` 仍照下面的清單手動同步。`tests/test_home.py` 寫有目前的作品清單，增減作品時一併更新。
+不要手改 `index.html` 裡 `<!-- build:* -->` 之間的內容。作品專頁導覽、`tour.html` 與首頁「關於」裡手寫的「主打方向」仍需手動同步。`tests/test_home.py` 寫有目前的作品清單，增減作品時一併更新。
 
 ### 3. 新增作品頁面模板與同步清單
 

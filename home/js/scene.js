@@ -988,7 +988,11 @@ export function createExperience(opts) {
       net.resize(stageWidth, stageHeight);
       opts.onNetReady?.(net);
       start();
-    }).catch(() => { net = null; opts.onNetReady?.(null); });
+    }).catch(() => {
+      net = null;
+      document.documentElement.classList.add('net-failed');   // 節點網載不到：內容改回頁面上直接顯示
+      opts.onNetReady?.(null);
+    });
   }
 
   let target = 0;

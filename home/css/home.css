@@ -887,6 +887,7 @@ summary:hover { color: var(--gold-strong); }
 /* 後段內容（vault）：3D 時收進節點網，用抽屜顯示；其他模式照一般版面排列 */
 .vault { position: relative; z-index: 2; display: grid; gap: clamp(28px, 5vw, 56px); padding: clamp(28px, 6vw, 72px) var(--gutter) 72px; }
 .mode-full .vault { display: none; }
+.mode-full.net-failed .vault { display: grid; }
 .vault-item { scroll-margin-top: calc(var(--nav-h) + 12px); }
 .vault-item .panel-shell { max-width: min(1080px, 100%); }
 
@@ -976,6 +977,10 @@ html:not(.js) .nav-skip { display: none; }
 }
 @media (max-width: 430px) {
   .masthead nav a[href="#contact"] { display: none; }
+}
+/* 中等寬度：右下角星圖鈕會蓋到首屏底部說明的行尾，右側留白 */
+@media (min-width: 769px) and (max-width: 1279px) {
+  .hero-base { padding-right: 150px; }
 }
 @media (min-width: 769px) {
   .drawer-open .starmap-btn { right: calc(min(620px, 48vw) + 18px); }

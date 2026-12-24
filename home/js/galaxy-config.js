@@ -15,7 +15,7 @@ export const GALAXIES = [
     bigRadius: 2.15,
     extras: [
       { id: 'podcast', label: 'Podcast', vault: 'podcast', role: 'moon', parent: 'BIG', radius: 0.24, orbit: 3.15, speed: 0.55, tex: 'rock' },
-      { id: 'other', label: '其他作品', vault: 'other', role: 'planet', radius: 0.5, orbit: 10.2, speed: 0.045, tex: 'ice' }
+      { id: 'other', label: '其他作品', vault: 'other', role: 'planet', radius: 0.5, speed: 0.045, tex: 'ice' }
     ]
   },
   {
@@ -81,7 +81,9 @@ export function readGalaxyModel(doc = document) {
         const tex = ['rock', 'ice', 'rock', 'ice', 'rock'][i % 5];
         nodes.push({ ...base, id: w.id, label: w.label, role: 'planet', radius: 0.46 + (i % 3) * 0.04, orbit: 6.8 + i * 0.7, speed: 0.1 - i * 0.006, tex, work: w.index });
       });
-      def.extras.forEach(extra => nodes.push({ ...base, ...extra, parent: extra.parent === 'BIG' ? bigWork.id : extra.parent }));
+      // 沒指定軌道的（其他作品）排在最外層作品之外，作品數增加也不會互撞
+      const outer = Math.max(...nodes.map(n => n.orbit || 0)) + 1.3;
+      def.extras.forEach(extra => nodes.push({ ...base, orbit: outer, ...extra, parent: extra.parent === 'BIG' ? bigWork.id : extra.parent }));
     } else {
       nodes.push({ ...base, id: def.big.id, label: def.big.label, role: 'big', radius: def.bigRadius, tex: def.big.tex, ring: def.id === 'agents', vault: def.big.vault });
       def.planets.forEach(p => nodes.push({ ...base, ...p, role: 'planet' }));

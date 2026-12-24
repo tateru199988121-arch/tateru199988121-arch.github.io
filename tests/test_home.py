@@ -100,3 +100,10 @@ def test_scripts_have_no_hardcoded_station_numbers():
 def test_three_license_shipped():
     """交接 4：「three.js 的授權檔要保留」。"""
     assert (ROOT / "home" / "vendor" / "three" / "LICENSE").is_file()
+
+
+def test_vault_jump_scrolls_instantly():
+    """交接 3：首頁「做法」要能用。實測：平滑捲動時抽屜在捲到節點網前開啟，隨即被關掉。"""
+    main = (ROOT / "home" / "js" / "main.js").read_text(encoding="utf-8")
+    calls = re.findall(r"#network'\)\.scrollIntoView\(\{ behavior: '(\w+)'", main)
+    assert calls == ["instant", "instant"]

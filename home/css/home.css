@@ -925,7 +925,10 @@ html:not(.js) .net-stage { display: none; }
   .starmap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .drawer { width: 100%; top: auto; height: 78svh; border-left: 0; border-top: 1.5px solid rgba(255, 206, 128, .7); }
   .drawer-open .skip-motion, .drawer-open .starmap-btn { display: none; }
-  .starmap-btn { right: 12px; bottom: 12px; }
+  /* 手機版星圖鈕改成貼底工具列，並在頁面底部預留同樣高度，不浮在卡片文字上 */
+  html.js { --starmap-bar: 52px; scroll-padding-bottom: var(--starmap-bar); }
+  html.js body { padding-bottom: var(--starmap-bar); }
+  .starmap-btn { left: 0; right: 0; bottom: 0; height: var(--starmap-bar, 52px); justify-content: center; background: var(--background); border-width: 1px 0 0; }
 }
 
 .webgl .screen-open { opacity: 0; pointer-events: none; transition: opacity .2s; }

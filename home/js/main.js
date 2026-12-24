@@ -293,7 +293,8 @@ import { readGalaxyModel } from './galaxy-config.js';
   function jump(item) {
     const vaultTarget = vaultItems.has(item.target.slice(1));
     if (mode === 'full' && vaultTarget) {
-      document.querySelector('#network').scrollIntoView({ behavior: 'auto', block: 'start' });
+      // 用 instant：'auto' 會沿用 CSS 的平滑捲動，抽屜開啟時還沒捲到節點網，會立刻被關掉
+      document.querySelector('#network').scrollIntoView({ behavior: 'instant', block: 'start' });
       setTimeout(() => {
         if (item.node) { netApi?.focusNode?.(item.node); openNode(item.node); }
       }, 900);
@@ -301,7 +302,7 @@ import { readGalaxyModel } from './galaxy-config.js';
     }
     let target = item.target;
     if (target === '#network' && mode === 'full') {
-      document.querySelector('#network').scrollIntoView({ behavior: 'auto', block: 'start' });
+      document.querySelector('#network').scrollIntoView({ behavior: 'instant', block: 'start' });
       closeDrawer(false);
       netApi?.resetCamera?.();
       return;
